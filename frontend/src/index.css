@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-devanagari: 'Noto Sans Devanagari', sans-serif;
+  }
+
+  * {
+    @apply border-sage-200;
+  }
+
+  body {
+    @apply font-sans text-sage-900 bg-sage-50 antialiased;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-ayurveda-600 text-white hover:bg-ayurveda-700 focus:ring-ayurveda-500 shadow-lg shadow-ayurveda-500/25;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white text-sage-700 border border-sage-300 hover:bg-sage-50 focus:ring-sage-400;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-sage-600 hover:bg-sage-100 focus:ring-sage-400;
+  }
+
+  .btn-dosha-vata {
+    @apply btn bg-dosha-vata text-white hover:bg-dosha-vata/90 focus:ring-dosha-vata;
+  }
+
+  .btn-dosha-pitta {
+    @apply btn bg-dosha-pitta text-white hover:bg-dosha-pitta/90 focus:ring-dosha-pitta;
+  }
+
+  .btn-dosha-kapha {
+    @apply btn bg-dosha-kapha text-white hover:bg-dosha-kapha/90 focus:ring-dosha-kapha;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl border border-sage-200 shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+
+  .card-elevated {
+    @apply bg-white rounded-2xl border border-sage-200 shadow-lg shadow-sage-200/50;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-sage-300 bg-white px-4 py-3 text-sage-900 placeholder:text-sage-400 transition-all duration-200 focus:border-ayurveda-500 focus:ring-2 focus:ring-ayurveda-500/20 focus:outline-none;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-sage-700 mb-1.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+  }
+
+  .badge-vata {
+    @apply badge bg-dosha-vata/10 text-dosha-vata border border-dosha-vata/20;
+  }
+
+  .badge-pitta {
+    @apply badge bg-dosha-pitta/10 text-dosha-pitta border border-dosha-pitta/20;
+  }
+
+  .badge-kapha {
+    @apply badge bg-dosha-kapha/10 text-dosha-kapha border border-dosha-kapha/20;
+  }
+
+  .section {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  .container-main {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-sage-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-sage-300 rounded-full hover:bg-sage-400;
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  @apply outline-none ring-2 ring-ayurveda-500 ring-offset-2 ring-offset-white;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

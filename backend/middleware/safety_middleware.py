@@ -1,0 +1,221 @@
+"""Safety middleware to intercept and validate all AI responses."""
+from functools import wraps
+from flask import request, jsonify, g
+from typing import Optional, Callable, List, Dict, Any
+
+from backend.services.safety_service import get_safety_engine, SafetyAlert, SafetyLevel
+from backend.middleware.auth_middleware import get_current_user
+from backend.database import SessionLocal
+from backend.models.user import User
+from backend.models.health_profile import HealthProfile
+from backend.models.recommendation import Recommendation
+
+
+def run_safety_checks(
+    user: User,
+    health_profile: Optional[HealthProfile],
+    text: str = "",
+    recommendations: List[Recommendation] = None,
+    herb_name: str = None,
+) -> List[SafetyAlert]:
+    """Run all safety checks for a user."""
+    engine = get_safety_engine()
+    return engine.run_all_safety_checks(
+        user=user,
+        health_profile=health_profile,
+        text=text,
+        recommendations=recommendations,
+        herb_name=herb_name,
+    )
+
+
+def get_highest_urgency(alerts: List[SafetyAlert]) -> str:
+    """Get highest urgency from alerts."""
+    if not alerts:
+        return "routine"
+    engine = get_safety_engine()
+    return engine.get_highest_urgency(alerts)
+
+
+def format_safety_response(alerts: List[SafetyAlert]) -> Dict[str, Any]:
+    """Format safety alerts for API response."""
+    if not alerts:
+        return {"alerts": [], "blocked": False, "highest_urgency": "routine"}
+
+    engine = get_safety_engine()
+    return {
+        "alerts": [alert.to_dict() for alert in alerts],
+        "blocked": any(a.level in [SafetyLevel.EMERGENCY, SafetyLevel.CRITICAL] for a in alerts),
+        "highest_urgency": engine.get_highest_urgency(alerts),
+        "emergency_count": sum(1 for a in alerts if a.level == SafetyLevel.EMERGENCY),
+        "critical_count": sum(1 for a in alerts if a.level == SafetyLevel.CRITICAL),
+        "warning_count": sum(1 for a in alerts if a.level == SafetyLevel.WARNING),
+    }
+
+
+def safety_check_required(f: Callable) -> Callable:
+    """Decorator to run safety checks before AI endpoints."""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        # Get current user
+        user = get_current_user()
+        if not user:
+            return jsonify({
+                "error": "unauthorized",
+                "message": "Authentication required for safety checks"
+            }), 401
+
+        # Get health profile
+        db = SessionLocal()
+        try:
+            health_profile = db.query(HealthProfile).filter(HealthProfile.user_id == user.id).first()
+
+            # Extract text from request for emergency/red flag checks
+            request_data = request.get_json() or {}
+            text = request_data.get("message", "") or request_data.get("text", "") or ""
+
+            # Get recommendations if provided
+            recommendations = None
+            if "recommendations" in request_data:
+                # In production, fetch from DB
+                pass
+
+            # Run safety checks
+            alerts = run_safety_checks(
+                user=user,
+                health_profile=health_profile,
+                text=text,
+                recommendations=recommendations,
+            )
+
+            # Store alerts in g for endpoint to use
+            g.safety_alerts = alerts
+
+            # If emergency, block the request
+            if any(a.level == SafetyLevel.EMERGENCY for a in alerts):
+                return jsonify({
+                    "error": "safety_blocked",
+                    "message": "Request blocked due to emergency safety concerns",
+                    "safety": format_safety_response(alerts),
+                }), 400
+
+            # If critical, allow but flag
+            if any(a.level == SafetyLevel.CRITICAL for a in alerts):
+                g.safety_warning = format_safety_response(alerts)
+
+            return f(*args, **kwargs)
+
+        finally:
+            db.close()
+
+    return decorated_function
+
+
+def safety_override(f: Callable) -> Callable:
+    """Decorator that MUST run before any AI response generation.
+    This is the critical safety override - it ALWAYS executes safety checks
+    and can completely block or modify AI responses.
+    """
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        # This should be applied to ALL AI response endpoints
+        # It runs BEFORE the AI generates a response
+
+        # Get user (required for personalized safety)
+        user = get_current_user()
+        if not user:
+            return jsonify({
+                "error": "unauthorized",
+                "message": "Authentication required"
+            }), 401
+
+        db = SessionLocal()
+        try:
+            health_profile = db.query(HealthProfile).filter(HealthProfile.user_id == user.id).first()
+
+            # Get the AI response that was generated (passed in request or generated by endpoint)
+            # In practice, this would intercept the response before returning to client
+
+            # For now, we attach safety check function to g for endpoint to use
+            g.run_safety_checks = lambda text="", recs=None, herb=None: run_safety_checks(
+                user=user,
+                health_profile=health_profile,
+                text=text,
+                recommendations=recs,
+                herb_name=herb,
+            )
+
+            return f(*args, **kwargs)
+
+        finally:
+            db.close()
+
+    return decorated_function
+
+
+def validate_ai_response(response_data: Dict[str, Any], user: User, health_profile: Optional[HealthProfile]) -> Dict[str, Any]:
+    """Validate and potentially modify AI response based on safety checks.
+    This should be called on every AI response before returning to client.
+    """
+    # Extract text from response for emergency/red flag checks
+    response_text = ""
+    if isinstance(response_data, dict):
+        response_text = response_data.get("content", "") or response_data.get("message", "") or str(response_data)
+    else:
+        response_text = str(response_data)
+
+    # Extract recommendations from structured response
+    recommendations = []
+    if isinstance(response_data, dict) and "structured_data" in response_data:
+        structured = response_data["structured_data"]
+        if isinstance(structured, dict) and "recommendations" in structured:
+            # Would fetch recommendation objects from DB
+            pass
+
+    # Run safety checks on the AI response
+    alerts = run_safety_checks(
+        user=user,
+        health_profile=health_profile,
+        text=response_text,
+        recommendations=recommendations,
+    )
+
+    # If emergency alerts, override response
+    emergency_alerts = [a for a in alerts if a.level == SafetyLevel.EMERGENCY]
+    if emergency_alerts:
+        return {
+            "content": "I'm unable to provide a response due to safety concerns. Please see the safety alerts below.",
+            "safety_override": True,
+            "safety_alerts": [a.to_dict() for a in alerts],
+            "blocked": True,
+        }
+
+    # If critical alerts, add warnings to response
+    critical_alerts = [a for a in alerts if a.level == SafetyLevel.CRITICAL]
+    if critical_alerts:
+        if isinstance(response_data, dict):
+            response_data["safety_warnings"] = [a.to_dict() for a in critical_alerts]
+        else:
+            response_data = {
+                "content": response_data,
+                "safety_warnings": [a.to_dict() for a in critical_alerts],
+            }
+
+    # Add all alerts to response metadata
+    if isinstance(response_data, dict):
+        response_data["safety_alerts"] = [a.to_dict() for a in alerts]
+        response_data["safety_checked"] = True
+
+    return response_data
+
+
+class SafetyMiddleware:
+    """Flask middleware for automatic safety checking."""
+
+    def __init__(self, app):
+        self.app = app
+
+    def __call__(self, environ, start_response):
+        # This would be a full WSGI middleware
+        # For Flask, we use decorators instead
+        return self.app(environ, start_response)

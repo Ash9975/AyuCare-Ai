@@ -1,0 +1,1269 @@
+{
+  "rows": 4920,
+  "features": 132,
+  "classes": 41,
+  "unique_vectors": 304,
+  "duplicate_rows": 4616,
+  "contradictions": 0,
+  "rows_per_class": 120,
+  "symptoms_per_row": {
+    "min": 3,
+    "median": 6,
+    "max": 17
+  },
+  "dead_features": [
+    "fluid_overload"
+  ],
+  "signature_features": 80,
+  "longform_truncated": true,
+  "provenance": null,
+  "per_disease": {
+    "(vertigo) Paroymsal  Positional Vertigo": {
+      "rows": 120,
+      "unique_combinations": 7,
+      "duplicate_rows": 113,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "headache",
+        "loss_of_balance",
+        "nausea",
+        "spinning_movements",
+        "unsteadiness",
+        "vomiting"
+      ],
+      "common_symptoms": [
+        "headache",
+        "loss_of_balance",
+        "nausea",
+        "spinning_movements",
+        "unsteadiness",
+        "vomiting"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Malaria",
+      "jaccard": 0.273
+    },
+    "AIDS": {
+      "rows": 120,
+      "unique_combinations": 5,
+      "duplicate_rows": 115,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "extra_marital_contacts",
+        "high_fever",
+        "muscle_wasting",
+        "patches_in_throat"
+      ],
+      "common_symptoms": [
+        "extra_marital_contacts",
+        "high_fever",
+        "muscle_wasting",
+        "patches_in_throat"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Impetigo",
+      "jaccard": 0.125
+    },
+    "Acne": {
+      "rows": 120,
+      "unique_combinations": 5,
+      "duplicate_rows": 115,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "blackheads",
+        "pus_filled_pimples",
+        "scurring",
+        "skin_rash"
+      ],
+      "common_symptoms": [
+        "blackheads",
+        "pus_filled_pimples",
+        "scurring",
+        "skin_rash"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Fungal infection",
+      "jaccard": 0.143
+    },
+    "Alcoholic hepatitis": {
+      "rows": 120,
+      "unique_combinations": 8,
+      "duplicate_rows": 112,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "abdominal_pain",
+        "distention_of_abdomen",
+        "fluid_overload.1",
+        "history_of_alcohol_consumption",
+        "swelling_of_stomach",
+        "vomiting",
+        "yellowish_skin"
+      ],
+      "common_symptoms": [
+        "abdominal_pain",
+        "distention_of_abdomen",
+        "fluid_overload.1",
+        "history_of_alcohol_consumption",
+        "swelling_of_stomach",
+        "vomiting",
+        "yellowish_skin"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Chronic cholestasis",
+      "jaccard": 0.273
+    },
+    "Allergy": {
+      "rows": 120,
+      "unique_combinations": 5,
+      "duplicate_rows": 115,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "chills",
+        "continuous_sneezing",
+        "shivering",
+        "watering_from_eyes"
+      ],
+      "common_symptoms": [
+        "chills",
+        "continuous_sneezing",
+        "shivering",
+        "watering_from_eyes"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Common Cold",
+      "jaccard": 0.105
+    },
+    "Arthritis": {
+      "rows": 120,
+      "unique_combinations": 6,
+      "duplicate_rows": 114,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "movement_stiffness",
+        "muscle_weakness",
+        "painful_walking",
+        "stiff_neck",
+        "swelling_joints"
+      ],
+      "common_symptoms": [
+        "movement_stiffness",
+        "muscle_weakness",
+        "painful_walking",
+        "stiff_neck",
+        "swelling_joints"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Osteoarthristis",
+      "jaccard": 0.222
+    },
+    "Bronchial Asthma": {
+      "rows": 120,
+      "unique_combinations": 7,
+      "duplicate_rows": 113,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "breathlessness",
+        "cough",
+        "family_history",
+        "fatigue",
+        "high_fever",
+        "mucoid_sputum"
+      ],
+      "common_symptoms": [
+        "breathlessness",
+        "cough",
+        "family_history",
+        "fatigue",
+        "high_fever",
+        "mucoid_sputum"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Pneumonia",
+      "jaccard": 0.308
+    },
+    "Cervical spondylosis": {
+      "rows": 120,
+      "unique_combinations": 6,
+      "duplicate_rows": 114,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "back_pain",
+        "dizziness",
+        "loss_of_balance",
+        "neck_pain",
+        "weakness_in_limbs"
+      ],
+      "common_symptoms": [
+        "back_pain",
+        "dizziness",
+        "loss_of_balance",
+        "neck_pain",
+        "weakness_in_limbs"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Hypertension ",
+      "jaccard": 0.25
+    },
+    "Chicken pox": {
+      "rows": 120,
+      "unique_combinations": 10,
+      "duplicate_rows": 110,
+      "core_symptoms": [
+        "malaise",
+        "red_spots_over_body"
+      ],
+      "symptom_pool": [
+        "fatigue",
+        "headache",
+        "high_fever",
+        "itching",
+        "lethargy",
+        "loss_of_appetite",
+        "malaise",
+        "mild_fever",
+        "red_spots_over_body",
+        "skin_rash",
+        "swelled_lymph_nodes"
+      ],
+      "common_symptoms": [
+        "fatigue",
+        "headache",
+        "high_fever",
+        "itching",
+        "lethargy",
+        "loss_of_appetite",
+        "malaise",
+        "mild_fever",
+        "red_spots_over_body",
+        "skin_rash",
+        "swelled_lymph_nodes"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Dengue",
+      "jaccard": 0.389
+    },
+    "Chronic cholestasis": {
+      "rows": 120,
+      "unique_combinations": 8,
+      "duplicate_rows": 112,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "abdominal_pain",
+        "itching",
+        "loss_of_appetite",
+        "nausea",
+        "vomiting",
+        "yellowing_of_eyes",
+        "yellowish_skin"
+      ],
+      "common_symptoms": [
+        "abdominal_pain",
+        "itching",
+        "loss_of_appetite",
+        "nausea",
+        "vomiting",
+        "yellowing_of_eyes",
+        "yellowish_skin"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Hepatitis D",
+      "jaccard": 0.6
+    },
+    "Common Cold": {
+      "rows": 120,
+      "unique_combinations": 9,
+      "duplicate_rows": 111,
+      "core_symptoms": [
+        "chest_pain",
+        "congestion",
+        "loss_of_smell",
+        "muscle_pain",
+        "phlegm",
+        "redness_of_eyes",
+        "runny_nose",
+        "sinus_pressure",
+        "throat_irritation"
+      ],
+      "symptom_pool": [
+        "chest_pain",
+        "chills",
+        "congestion",
+        "continuous_sneezing",
+        "cough",
+        "fatigue",
+        "headache",
+        "high_fever",
+        "loss_of_smell",
+        "malaise",
+        "muscle_pain",
+        "phlegm",
+        "redness_of_eyes",
+        "runny_nose",
+        "sinus_pressure",
+        "swelled_lymph_nodes",
+        "throat_irritation"
+      ],
+      "common_symptoms": [
+        "chest_pain",
+        "chills",
+        "congestion",
+        "continuous_sneezing",
+        "cough",
+        "fatigue",
+        "headache",
+        "high_fever",
+        "loss_of_smell",
+        "malaise",
+        "muscle_pain",
+        "phlegm",
+        "redness_of_eyes",
+        "runny_nose",
+        "sinus_pressure",
+        "swelled_lymph_nodes",
+        "throat_irritation"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Pneumonia",
+      "jaccard": 0.333
+    },
+    "Dengue": {
+      "rows": 120,
+      "unique_combinations": 10,
+      "duplicate_rows": 110,
+      "core_symptoms": [
+        "back_pain",
+        "headache",
+        "loss_of_appetite",
+        "nausea",
+        "pain_behind_the_eyes"
+      ],
+      "symptom_pool": [
+        "back_pain",
+        "chills",
+        "fatigue",
+        "headache",
+        "high_fever",
+        "joint_pain",
+        "loss_of_appetite",
+        "malaise",
+        "muscle_pain",
+        "nausea",
+        "pain_behind_the_eyes",
+        "red_spots_over_body",
+        "skin_rash",
+        "vomiting"
+      ],
+      "common_symptoms": [
+        "back_pain",
+        "chills",
+        "fatigue",
+        "headache",
+        "high_fever",
+        "joint_pain",
+        "loss_of_appetite",
+        "malaise",
+        "muscle_pain",
+        "nausea",
+        "pain_behind_the_eyes",
+        "red_spots_over_body",
+        "skin_rash",
+        "vomiting"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Chicken pox",
+      "jaccard": 0.389
+    },
+    "Diabetes ": {
+      "rows": 120,
+      "unique_combinations": 9,
+      "duplicate_rows": 111,
+      "core_symptoms": [
+        "increased_appetite",
+        "polyuria"
+      ],
+      "symptom_pool": [
+        "blurred_and_distorted_vision",
+        "excessive_hunger",
+        "fatigue",
+        "increased_appetite",
+        "irregular_sugar_level",
+        "lethargy",
+        "obesity",
+        "polyuria",
+        "restlessness",
+        "weight_loss"
+      ],
+      "common_symptoms": [
+        "blurred_and_distorted_vision",
+        "excessive_hunger",
+        "fatigue",
+        "increased_appetite",
+        "irregular_sugar_level",
+        "lethargy",
+        "obesity",
+        "polyuria",
+        "restlessness",
+        "weight_loss"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Hyperthyroidism",
+      "jaccard": 0.235
+    },
+    "Dimorphic hemmorhoids(piles)": {
+      "rows": 120,
+      "unique_combinations": 6,
+      "duplicate_rows": 114,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "bloody_stool",
+        "constipation",
+        "irritation_in_anus",
+        "pain_during_bowel_movements",
+        "pain_in_anal_region"
+      ],
+      "common_symptoms": [
+        "bloody_stool",
+        "constipation",
+        "irritation_in_anus",
+        "pain_during_bowel_movements",
+        "pain_in_anal_region"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Typhoid",
+      "jaccard": 0.067
+    },
+    "Drug Reaction": {
+      "rows": 120,
+      "unique_combinations": 6,
+      "duplicate_rows": 114,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "burning_micturition",
+        "itching",
+        "skin_rash",
+        "spotting_ urination",
+        "stomach_pain"
+      ],
+      "common_symptoms": [
+        "burning_micturition",
+        "itching",
+        "skin_rash",
+        "spotting_ urination",
+        "stomach_pain"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Fungal infection",
+      "jaccard": 0.286
+    },
+    "Fungal infection": {
+      "rows": 120,
+      "unique_combinations": 5,
+      "duplicate_rows": 115,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "dischromic _patches",
+        "itching",
+        "nodal_skin_eruptions",
+        "skin_rash"
+      ],
+      "common_symptoms": [
+        "dischromic _patches",
+        "itching",
+        "nodal_skin_eruptions",
+        "skin_rash"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Drug Reaction",
+      "jaccard": 0.286
+    },
+    "GERD": {
+      "rows": 120,
+      "unique_combinations": 7,
+      "duplicate_rows": 113,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "acidity",
+        "chest_pain",
+        "cough",
+        "stomach_pain",
+        "ulcers_on_tongue",
+        "vomiting"
+      ],
+      "common_symptoms": [
+        "acidity",
+        "chest_pain",
+        "cough",
+        "stomach_pain",
+        "ulcers_on_tongue",
+        "vomiting"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Heart attack",
+      "jaccard": 0.25
+    },
+    "Gastroenteritis": {
+      "rows": 120,
+      "unique_combinations": 5,
+      "duplicate_rows": 115,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "dehydration",
+        "diarrhoea",
+        "sunken_eyes",
+        "vomiting"
+      ],
+      "common_symptoms": [
+        "dehydration",
+        "diarrhoea",
+        "sunken_eyes",
+        "vomiting"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Malaria",
+      "jaccard": 0.2
+    },
+    "Heart attack": {
+      "rows": 120,
+      "unique_combinations": 5,
+      "duplicate_rows": 115,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "breathlessness",
+        "chest_pain",
+        "sweating",
+        "vomiting"
+      ],
+      "common_symptoms": [
+        "breathlessness",
+        "chest_pain",
+        "sweating",
+        "vomiting"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "GERD",
+      "jaccard": 0.25
+    },
+    "Hepatitis B": {
+      "rows": 120,
+      "unique_combinations": 9,
+      "duplicate_rows": 111,
+      "core_symptoms": [
+        "malaise",
+        "receiving_blood_transfusion",
+        "receiving_unsterile_injections",
+        "yellowing_of_eyes"
+      ],
+      "symptom_pool": [
+        "abdominal_pain",
+        "dark_urine",
+        "fatigue",
+        "itching",
+        "lethargy",
+        "loss_of_appetite",
+        "malaise",
+        "receiving_blood_transfusion",
+        "receiving_unsterile_injections",
+        "yellow_urine",
+        "yellowing_of_eyes",
+        "yellowish_skin"
+      ],
+      "common_symptoms": [
+        "abdominal_pain",
+        "dark_urine",
+        "fatigue",
+        "itching",
+        "lethargy",
+        "loss_of_appetite",
+        "malaise",
+        "receiving_blood_transfusion",
+        "receiving_unsterile_injections",
+        "yellow_urine",
+        "yellowing_of_eyes",
+        "yellowish_skin"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Hepatitis D",
+      "jaccard": 0.4
+    },
+    "Hepatitis C": {
+      "rows": 120,
+      "unique_combinations": 7,
+      "duplicate_rows": 113,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "family_history",
+        "fatigue",
+        "loss_of_appetite",
+        "nausea",
+        "yellowing_of_eyes",
+        "yellowish_skin"
+      ],
+      "common_symptoms": [
+        "family_history",
+        "fatigue",
+        "loss_of_appetite",
+        "nausea",
+        "yellowing_of_eyes",
+        "yellowish_skin"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Hepatitis D",
+      "jaccard": 0.5
+    },
+    "Hepatitis D": {
+      "rows": 120,
+      "unique_combinations": 10,
+      "duplicate_rows": 110,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "abdominal_pain",
+        "dark_urine",
+        "fatigue",
+        "joint_pain",
+        "loss_of_appetite",
+        "nausea",
+        "vomiting",
+        "yellowing_of_eyes",
+        "yellowish_skin"
+      ],
+      "common_symptoms": [
+        "abdominal_pain",
+        "dark_urine",
+        "fatigue",
+        "joint_pain",
+        "loss_of_appetite",
+        "nausea",
+        "vomiting",
+        "yellowing_of_eyes",
+        "yellowish_skin"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Hepatitis E",
+      "jaccard": 0.692
+    },
+    "Hepatitis E": {
+      "rows": 120,
+      "unique_combinations": 9,
+      "duplicate_rows": 111,
+      "core_symptoms": [
+        "abdominal_pain",
+        "coma",
+        "loss_of_appetite",
+        "stomach_bleeding",
+        "yellowing_of_eyes"
+      ],
+      "symptom_pool": [
+        "abdominal_pain",
+        "acute_liver_failure",
+        "coma",
+        "dark_urine",
+        "fatigue",
+        "high_fever",
+        "joint_pain",
+        "loss_of_appetite",
+        "nausea",
+        "stomach_bleeding",
+        "vomiting",
+        "yellowing_of_eyes",
+        "yellowish_skin"
+      ],
+      "common_symptoms": [
+        "abdominal_pain",
+        "acute_liver_failure",
+        "coma",
+        "dark_urine",
+        "fatigue",
+        "high_fever",
+        "joint_pain",
+        "loss_of_appetite",
+        "nausea",
+        "stomach_bleeding",
+        "vomiting",
+        "yellowing_of_eyes",
+        "yellowish_skin"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Hepatitis D",
+      "jaccard": 0.692
+    },
+    "Hypertension ": {
+      "rows": 120,
+      "unique_combinations": 6,
+      "duplicate_rows": 114,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "chest_pain",
+        "dizziness",
+        "headache",
+        "lack_of_concentration",
+        "loss_of_balance"
+      ],
+      "common_symptoms": [
+        "chest_pain",
+        "dizziness",
+        "headache",
+        "lack_of_concentration",
+        "loss_of_balance"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Cervical spondylosis",
+      "jaccard": 0.25
+    },
+    "Hyperthyroidism": {
+      "rows": 120,
+      "unique_combinations": 9,
+      "duplicate_rows": 111,
+      "core_symptoms": [
+        "abnormal_menstruation",
+        "irritability",
+        "muscle_weakness"
+      ],
+      "symptom_pool": [
+        "abnormal_menstruation",
+        "diarrhoea",
+        "excessive_hunger",
+        "fast_heart_rate",
+        "fatigue",
+        "irritability",
+        "mood_swings",
+        "muscle_weakness",
+        "restlessness",
+        "sweating",
+        "weight_loss"
+      ],
+      "common_symptoms": [
+        "abnormal_menstruation",
+        "diarrhoea",
+        "excessive_hunger",
+        "fast_heart_rate",
+        "fatigue",
+        "irritability",
+        "mood_swings",
+        "muscle_weakness",
+        "restlessness",
+        "sweating",
+        "weight_loss"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Diabetes ",
+      "jaccard": 0.235
+    },
+    "Hypoglycemia": {
+      "rows": 120,
+      "unique_combinations": 9,
+      "duplicate_rows": 111,
+      "core_symptoms": [
+        "excessive_hunger",
+        "irritability",
+        "palpitations",
+        "slurred_speech"
+      ],
+      "symptom_pool": [
+        "anxiety",
+        "blurred_and_distorted_vision",
+        "drying_and_tingling_lips",
+        "excessive_hunger",
+        "fatigue",
+        "headache",
+        "irritability",
+        "nausea",
+        "palpitations",
+        "slurred_speech",
+        "sweating",
+        "vomiting"
+      ],
+      "common_symptoms": [
+        "anxiety",
+        "blurred_and_distorted_vision",
+        "drying_and_tingling_lips",
+        "excessive_hunger",
+        "fatigue",
+        "headache",
+        "irritability",
+        "nausea",
+        "palpitations",
+        "slurred_speech",
+        "sweating",
+        "vomiting"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Malaria",
+      "jaccard": 0.25
+    },
+    "Hypothyroidism": {
+      "rows": 120,
+      "unique_combinations": 8,
+      "duplicate_rows": 112,
+      "core_symptoms": [
+        "abnormal_menstruation",
+        "brittle_nails",
+        "depression",
+        "enlarged_thyroid",
+        "irritability",
+        "swollen_extremeties"
+      ],
+      "symptom_pool": [
+        "abnormal_menstruation",
+        "brittle_nails",
+        "cold_hands_and_feets",
+        "depression",
+        "dizziness",
+        "enlarged_thyroid",
+        "fatigue",
+        "irritability",
+        "lethargy",
+        "mood_swings",
+        "puffy_face_and_eyes",
+        "swollen_extremeties",
+        "weight_gain"
+      ],
+      "common_symptoms": [
+        "abnormal_menstruation",
+        "brittle_nails",
+        "cold_hands_and_feets",
+        "depression",
+        "dizziness",
+        "enlarged_thyroid",
+        "fatigue",
+        "irritability",
+        "lethargy",
+        "mood_swings",
+        "puffy_face_and_eyes",
+        "swollen_extremeties",
+        "weight_gain"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Hyperthyroidism",
+      "jaccard": 0.2
+    },
+    "Impetigo": {
+      "rows": 120,
+      "unique_combinations": 6,
+      "duplicate_rows": 114,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "blister",
+        "high_fever",
+        "red_sore_around_nose",
+        "skin_rash",
+        "yellow_crust_ooze"
+      ],
+      "common_symptoms": [
+        "blister",
+        "high_fever",
+        "red_sore_around_nose",
+        "skin_rash",
+        "yellow_crust_ooze"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Chicken pox",
+      "jaccard": 0.143
+    },
+    "Jaundice": {
+      "rows": 120,
+      "unique_combinations": 9,
+      "duplicate_rows": 111,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "abdominal_pain",
+        "dark_urine",
+        "fatigue",
+        "high_fever",
+        "itching",
+        "vomiting",
+        "weight_loss",
+        "yellowish_skin"
+      ],
+      "common_symptoms": [
+        "abdominal_pain",
+        "dark_urine",
+        "fatigue",
+        "high_fever",
+        "itching",
+        "vomiting",
+        "weight_loss",
+        "yellowish_skin"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Hepatitis D",
+      "jaccard": 0.417
+    },
+    "Malaria": {
+      "rows": 120,
+      "unique_combinations": 8,
+      "duplicate_rows": 112,
+      "core_symptoms": [
+        "muscle_pain"
+      ],
+      "symptom_pool": [
+        "chills",
+        "diarrhoea",
+        "headache",
+        "high_fever",
+        "muscle_pain",
+        "nausea",
+        "sweating",
+        "vomiting"
+      ],
+      "common_symptoms": [
+        "chills",
+        "diarrhoea",
+        "headache",
+        "high_fever",
+        "muscle_pain",
+        "nausea",
+        "sweating",
+        "vomiting"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Typhoid",
+      "jaccard": 0.462
+    },
+    "Migraine": {
+      "rows": 120,
+      "unique_combinations": 10,
+      "duplicate_rows": 110,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "acidity",
+        "blurred_and_distorted_vision",
+        "depression",
+        "excessive_hunger",
+        "headache",
+        "indigestion",
+        "irritability",
+        "stiff_neck",
+        "visual_disturbances"
+      ],
+      "common_symptoms": [
+        "acidity",
+        "blurred_and_distorted_vision",
+        "depression",
+        "excessive_hunger",
+        "headache",
+        "indigestion",
+        "irritability",
+        "stiff_neck",
+        "visual_disturbances"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Hypoglycemia",
+      "jaccard": 0.235
+    },
+    "Osteoarthristis": {
+      "rows": 120,
+      "unique_combinations": 7,
+      "duplicate_rows": 113,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "hip_joint_pain",
+        "joint_pain",
+        "knee_pain",
+        "neck_pain",
+        "painful_walking",
+        "swelling_joints"
+      ],
+      "common_symptoms": [
+        "hip_joint_pain",
+        "joint_pain",
+        "knee_pain",
+        "neck_pain",
+        "painful_walking",
+        "swelling_joints"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Arthritis",
+      "jaccard": 0.222
+    },
+    "Paralysis (brain hemorrhage)": {
+      "rows": 120,
+      "unique_combinations": 5,
+      "duplicate_rows": 115,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "altered_sensorium",
+        "headache",
+        "vomiting",
+        "weakness_of_one_body_side"
+      ],
+      "common_symptoms": [
+        "altered_sensorium",
+        "headache",
+        "vomiting",
+        "weakness_of_one_body_side"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "(vertigo) Paroymsal  Positional Vertigo",
+      "jaccard": 0.25
+    },
+    "Peptic ulcer diseae": {
+      "rows": 120,
+      "unique_combinations": 7,
+      "duplicate_rows": 113,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "abdominal_pain",
+        "indigestion",
+        "internal_itching",
+        "loss_of_appetite",
+        "passage_of_gases",
+        "vomiting"
+      ],
+      "common_symptoms": [
+        "abdominal_pain",
+        "indigestion",
+        "internal_itching",
+        "loss_of_appetite",
+        "passage_of_gases",
+        "vomiting"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Chronic cholestasis",
+      "jaccard": 0.3
+    },
+    "Pneumonia": {
+      "rows": 120,
+      "unique_combinations": 9,
+      "duplicate_rows": 111,
+      "core_symptoms": [
+        "chest_pain",
+        "fast_heart_rate",
+        "rusty_sputum"
+      ],
+      "symptom_pool": [
+        "breathlessness",
+        "chest_pain",
+        "chills",
+        "cough",
+        "fast_heart_rate",
+        "fatigue",
+        "high_fever",
+        "malaise",
+        "phlegm",
+        "rusty_sputum",
+        "sweating"
+      ],
+      "common_symptoms": [
+        "breathlessness",
+        "chest_pain",
+        "chills",
+        "cough",
+        "fast_heart_rate",
+        "fatigue",
+        "high_fever",
+        "malaise",
+        "phlegm",
+        "rusty_sputum",
+        "sweating"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Tuberculosis",
+      "jaccard": 0.5
+    },
+    "Psoriasis": {
+      "rows": 120,
+      "unique_combinations": 7,
+      "duplicate_rows": 113,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "inflammatory_nails",
+        "joint_pain",
+        "silver_like_dusting",
+        "skin_peeling",
+        "skin_rash",
+        "small_dents_in_nails"
+      ],
+      "common_symptoms": [
+        "inflammatory_nails",
+        "joint_pain",
+        "silver_like_dusting",
+        "skin_peeling",
+        "skin_rash",
+        "small_dents_in_nails"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Acne",
+      "jaccard": 0.111
+    },
+    "Tuberculosis": {
+      "rows": 120,
+      "unique_combinations": 9,
+      "duplicate_rows": 111,
+      "core_symptoms": [
+        "blood_in_sputum",
+        "chest_pain",
+        "loss_of_appetite",
+        "malaise",
+        "mild_fever",
+        "phlegm",
+        "swelled_lymph_nodes",
+        "yellowing_of_eyes"
+      ],
+      "symptom_pool": [
+        "blood_in_sputum",
+        "breathlessness",
+        "chest_pain",
+        "chills",
+        "cough",
+        "fatigue",
+        "high_fever",
+        "loss_of_appetite",
+        "malaise",
+        "mild_fever",
+        "phlegm",
+        "sweating",
+        "swelled_lymph_nodes",
+        "vomiting",
+        "weight_loss",
+        "yellowing_of_eyes"
+      ],
+      "common_symptoms": [
+        "blood_in_sputum",
+        "breathlessness",
+        "chest_pain",
+        "chills",
+        "cough",
+        "fatigue",
+        "high_fever",
+        "loss_of_appetite",
+        "malaise",
+        "mild_fever",
+        "phlegm",
+        "sweating",
+        "swelled_lymph_nodes",
+        "vomiting",
+        "weight_loss",
+        "yellowing_of_eyes"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Pneumonia",
+      "jaccard": 0.5
+    },
+    "Typhoid": {
+      "rows": 120,
+      "unique_combinations": 9,
+      "duplicate_rows": 111,
+      "core_symptoms": [
+        "chills",
+        "fatigue",
+        "high_fever"
+      ],
+      "symptom_pool": [
+        "abdominal_pain",
+        "belly_pain",
+        "chills",
+        "constipation",
+        "diarrhoea",
+        "fatigue",
+        "headache",
+        "high_fever",
+        "nausea",
+        "toxic_look_(typhos)",
+        "vomiting"
+      ],
+      "common_symptoms": [
+        "abdominal_pain",
+        "belly_pain",
+        "chills",
+        "constipation",
+        "diarrhoea",
+        "fatigue",
+        "headache",
+        "high_fever",
+        "nausea",
+        "toxic_look_(typhos)",
+        "vomiting"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Malaria",
+      "jaccard": 0.462
+    },
+    "Urinary tract infection": {
+      "rows": 120,
+      "unique_combinations": 5,
+      "duplicate_rows": 115,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "bladder_discomfort",
+        "burning_micturition",
+        "continuous_feel_of_urine",
+        "foul_smell_of urine"
+      ],
+      "common_symptoms": [
+        "bladder_discomfort",
+        "burning_micturition",
+        "continuous_feel_of_urine",
+        "foul_smell_of urine"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Drug Reaction",
+      "jaccard": 0.125
+    },
+    "Varicose veins": {
+      "rows": 120,
+      "unique_combinations": 8,
+      "duplicate_rows": 112,
+      "core_symptoms": [],
+      "symptom_pool": [
+        "bruising",
+        "cramps",
+        "fatigue",
+        "obesity",
+        "prominent_veins_on_calf",
+        "swollen_blood_vessels",
+        "swollen_legs"
+      ],
+      "common_symptoms": [
+        "bruising",
+        "cramps",
+        "fatigue",
+        "obesity",
+        "prominent_veins_on_calf",
+        "swollen_blood_vessels",
+        "swollen_legs"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Diabetes ",
+      "jaccard": 0.133
+    },
+    "hepatitis A": {
+      "rows": 120,
+      "unique_combinations": 9,
+      "duplicate_rows": 111,
+      "core_symptoms": [
+        "mild_fever",
+        "muscle_pain",
+        "yellowing_of_eyes"
+      ],
+      "symptom_pool": [
+        "abdominal_pain",
+        "dark_urine",
+        "diarrhoea",
+        "joint_pain",
+        "loss_of_appetite",
+        "mild_fever",
+        "muscle_pain",
+        "nausea",
+        "vomiting",
+        "yellowing_of_eyes",
+        "yellowish_skin"
+      ],
+      "common_symptoms": [
+        "abdominal_pain",
+        "dark_urine",
+        "diarrhoea",
+        "joint_pain",
+        "loss_of_appetite",
+        "mild_fever",
+        "muscle_pain",
+        "nausea",
+        "vomiting",
+        "yellowing_of_eyes",
+        "yellowish_skin"
+      ],
+      "rare_symptoms": [],
+      "most_confusable_with": "Hepatitis D",
+      "jaccard": 0.667
+    }
+  }
+}
