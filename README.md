@@ -1,66 +1,64 @@
-🌿 Personalized Medical Recommendation System with Machine Learning
+# AyuCare AI 🌿
+### AI-Powered Symptom Assessment & Personalized Health Guidance
 
-Welcome to our cutting-edge Personalized Medical Recommendation System, a powerful platform designed to assist users in understanding and managing their health.
-Leveraging the capabilities of Machine Learning, this system analyzes user-input symptoms to predict potential diseases accurately and provide personalized recommendations.
+AyuCare AI is a full-stack healthcare assistance platform that helps users explore possible health conditions based on their reported symptoms, understand assessment results, and access personalized general health guidance.
 
-🚀 Features
-🧑‍💻 User-Friendly Interface
-Simple and intuitive UI
-Easy symptom input for seamless user experience
+The project combines Machine Learning, AI-powered explanations, symptom assessment, and safety-focused health information in a single web application.
 
-🤖 Advanced Machine Learning Models
-Predicts diseases based on symptoms
-High accuracy and reliable outputs
+> **Medical Disclaimer:** AyuCare AI is an experimental health assistance platform, not a medical diagnostic tool. Its ML model has not been clinically validated. It cannot replace professional medical advice, diagnosis, or treatment.
 
-💊 Tailored Recommendations
-Top 5 medicines suggestions
-Prescription guidance
-Personalized workout routines
+---
 
-🌐 Flask Web Application
-Built using Flask
-Accessible from anywhere via browser
+## 🚀 Key Features
 
-🔒 Privacy & Security
-User data is handled securely
-Ensures confidentiality and safe usage
+### 🩺 Symptom Assessment
+- Searchable symptom catalog containing 132 symptom features.
+- Guided symptom selection and assessment workflow.
+- Symptom-specific questions about duration, severity, and progression.
+- Structured symptom review before assessment submission.
 
-📈 Continuous Improvement
-Models improve over time with more data
-Better accuracy and smarter recommendations
+### 🧠 Machine Learning Prediction
+- ML-based exploration of possible conditions.
+- Evidence-gated candidate ranking.
+- Symptom relevance analysis.
+- Identification of matching and missing information.
+- Abstention when evidence is insufficient.
+- Avoids forcing a condition prediction for every assessment.
 
-🌱 Ayurvedic Herbs Recommendation & Disease Recognition
-This system also integrates Ayurvedic insights, helping users:
+### 🛡️ Safety Screening
+- Early screening for emergency symptoms and red flags.
+- Urgent-care escalation when concerning symptoms are reported.
+- Separation of safety screening from ordinary ML predictions.
+- Restrictions against presenting predictions as confirmed diagnoses.
 
-Identify diseases
-Get herbal recommendations
-Explore natural healing options
+### 🤖 AI Health Assistant
+- AI-generated explanations using OpenRouter.
+- Simplified explanations of assessment results.
+- Context-aware follow-up conversations.
+- Medical safety restrictions to reduce unsupported claims.
 
-🛠️ Tech Stack
-Python 🐍
-Flask 🌐
-Machine Learning (Scikit-learn / Pandas / NumPy)
-HTML, CSS, JavaScript
+### 🌱 Personalized Health Guidance
+- General lifestyle and wellness suggestions.
+- Diet, sleep, activity, and symptom monitoring guidance.
+- Guidance on when to seek professional medical evaluation.
+- Optional Ayurveda-inspired wellness information.
 
-📦 Installation
-git clone https://github.com/Ash9975/Ayurvedic-Herbs-Recommendation-and-Disease-Recognition-System.git
-cd your-repo-name
-pip install -r requirements.txt
-python app.py
+### 📊 Assessment History
+- User assessment records.
+- Previous assessment results.
+- Symptom outcome follow-ups.
+- Assessment tracking and progress information.
 
-▶️ Usage
-Run the Flask app
-Open browser at:
-http://127.0.0.1:5000/
-Enter symptoms
-Get disease prediction + recommendations
-🔗 Live Demo
+---
 
-👉 Deployed Link:
-(Add your deployed link here)
+## 🏗️ System Architecture
 
-📌 Future Improvements
-More accurate ML models
-Integration with real-time health APIs
-Mobile app version
-Multi-language support
+```mermaid
+flowchart TD
+    A[React Frontend] --> B[Flask REST API]
+    B --> C[Symptom Assessment Service]
+    C --> D[Safety Screening]
+    D --> E[Symptom Feature Mapping]
+    E --> F[Machine Learning Predictor]
+    F --> G[Evidence-Gated Ranking]
+    G --> H{S
