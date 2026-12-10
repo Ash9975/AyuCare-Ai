@@ -9,8 +9,12 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 export const Card = forwardRef<HTMLDivElement, CardProps>(
   ({ children, variant = 'default', padding = 'md', className = '', ...props }, ref) => {
     const variantClasses = {
-      default: 'bg-card rounded-2xl border border-sage-200 shadow-sm hover:shadow-md transition-shadow duration-200',
-      elevated: 'bg-card rounded-2xl border border-sage-200 shadow-lg shadow-sage-200/50',
+      // In dark mode a drop shadow is invisible against the #212121 page, so
+      // elevation falls back to the border and the #333333 hover step.
+      default:
+        'bg-card rounded-2xl border border-sage-200 shadow-sm hover:shadow-md transition-shadow duration-200 dark:shadow-none dark:hover:bg-sage-100',
+      elevated:
+        'bg-card rounded-2xl border border-sage-200 shadow-lg shadow-sage-200/50 dark:shadow-none dark:bg-sage-100',
       outlined: 'bg-card rounded-2xl border-2 border-sage-300',
     };
 

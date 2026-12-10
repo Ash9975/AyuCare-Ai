@@ -819,7 +819,7 @@ export function ChatPage() {
         animate={{ opacity: 1, y: 0 }}
         className="space-y-6"
       >
-        <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 flex items-center justify-center mx-auto">
+        <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 dark:bg-none dark:bg-ayurveda-600 flex items-center justify-center mx-auto">
           <Sparkles className="w-10 h-10 text-white" />
         </div>
         <h2 className="font-display text-2xl font-bold text-sage-900">How can I help you today?</h2>
@@ -875,7 +875,7 @@ export function ChatPage() {
         animate={{ opacity: 1, y: 0 }}
         className="space-y-6"
       >
-        <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 flex items-center justify-center mx-auto">
+        <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 dark:bg-none dark:bg-ayurveda-600 flex items-center justify-center mx-auto">
           <Sparkles className="w-10 h-10 text-white" />
         </div>
         <h2 className="font-display text-2xl font-bold text-sage-900">Welcome to AyuCare AI</h2>
@@ -952,7 +952,7 @@ export function ChatPage() {
 
           {/* Message Bubble */}
           <div className={`flex-1 max-w-[70%] ${message.role === 'user' ? 'text-right' : ''}`}>
-            <div className={`rounded-2xl px-4 py-3 ${message.role === 'user' ? 'bg-ayurveda-600 text-white' : 'bg-card border border-sage-200 text-sage-900'}`}>
+            <div className={`rounded-2xl px-4 py-3 ${message.role === 'user' ? 'bg-ayurveda-600 text-white dark:bg-sage-100 dark:text-sage-900' : 'bg-card border border-sage-200 text-sage-900'}`}>
               {message.is_streaming ? (
                 <div className="flex items-center gap-2 text-sm">
                   <span className="relative h-2 w-2 bg-current animate-pulse rounded-full" />
@@ -1108,7 +1108,7 @@ export function ChatPage() {
             aria-current={isActive ? 'true' : undefined}
             className={`w-full text-left p-3 pr-9 rounded-xl transition-all ${
               isActive
-                ? 'bg-ayurveda-50 dark:bg-ayurveda-950 border border-ayurveda-200 dark:border-ayurveda-900'
+                ? 'bg-ayurveda-50 dark:bg-ayurveda-900 border border-ayurveda-200 dark:border-transparent'
                 : 'hover:bg-sage-100 border border-transparent'
             }`}
           >
@@ -1267,14 +1267,14 @@ export function ChatPage() {
     <div className="h-screen bg-sage-50 flex overflow-hidden">
       {/* Sidebar */}
       <aside
-        className={`fixed lg:relative left-0 top-0 z-40 h-full w-80 bg-card border-r border-sage-200 transform transition-transform duration-300 lg:translate-x-0 ${showSidebar ? 'translate-x-0' : '-translate-x-full'}`}
+        className={`fixed lg:relative left-0 top-0 z-40 h-full w-80 bg-sidebar border-r border-sage-200 transform transition-transform duration-300 lg:translate-x-0 ${showSidebar ? 'translate-x-0' : '-translate-x-full'}`}
         aria-label="Conversation history"
       >
         <div className="flex flex-col h-full">
           {/* Header */}
-          <div className="p-4 border-b border-sage-100 flex items-center justify-between">
+          <div className="p-4 border-b border-sage-100 dark:border-sage-200 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 dark:bg-none dark:bg-ayurveda-600 flex items-center justify-center">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
               <span className="font-display font-bold text-xl text-sage-900">AyuCare AI</span>
@@ -1415,7 +1415,7 @@ export function ChatPage() {
         </div>
 
         {/* Input Area */}
-        <div className="bg-card border-t border-sage-100 p-4 lg:p-6">
+        <div className="bg-card dark:bg-sage-50 border-t border-sage-100 dark:border-sage-200 p-4 lg:p-6">
           <form onSubmit={handleSubmit(handleSendMessage)} className="max-w-4xl mx-auto">
             <div className="flex items-end gap-3">
               <div className="relative flex-1">

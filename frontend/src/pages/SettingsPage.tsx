@@ -472,12 +472,12 @@ function AppearanceSettings() {
                   }`}
                 >
                   <div className={`w-12 h-12 rounded-xl mx-auto mb-2 flex items-center justify-center ${
-                    t === 'light' ? 'bg-sage-100' :
-                    t === 'dark' ? 'bg-sage-800' :
-                    'bg-gradient-to-br from-sage-100 to-sage-800'
+                    t === 'light' ? 'bg-sage-100 dark:bg-sage-900' :
+                    t === 'dark' ? 'bg-sage-800 dark:bg-sage-50' :
+                    'bg-gradient-to-br from-sage-100 to-sage-800 dark:from-sage-900 dark:to-sage-50'
                   }`}>
-                    {t === 'light' && <Sun className="w-6 h-6 text-amber-600 dark:text-amber-400" />}
-                    {t === 'dark' && <Moon className="w-6 h-6 text-sage-300" />}
+                    {t === 'light' && <Sun className="w-6 h-6 text-amber-600 dark:text-amber-900" />}
+                    {t === 'dark' && <Moon className="w-6 h-6 text-sage-300 dark:text-sage-400" />}
                     {t === 'system' && <Monitor className="w-6 h-6 text-ayurveda-600 dark:text-ayurveda-400" />}
                   </div>
                   <p className="font-medium capitalize">{t}</p>

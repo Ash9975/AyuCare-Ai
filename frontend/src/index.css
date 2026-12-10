@@ -16,12 +16,18 @@
     before this audit, i.e. effectively invisible muted text);
   · light sage-300 is ~3:1 — it is only used for input borders and
     decorative icons (non-text contrast);
-  · in dark mode sage inverts: 50 = page background, 900 = headline text,
-    600 = body text (≈9.8:1 on the card), 400 = muted text (≈5.6:1);
-  · ayurveda tints become dark brown surfaces so text on them stays light;
+  · dark mode is a four-step charcoal ladder — #171717 sidebar, #212121 page,
+    #2a2a2a card, #333333 hover/elevated — with #3a3a3a hairlines;
+  · the sage ramp inverts: 50 = page background, 900 = headline text (13:1),
+    700 = body (9.1:1), 600 = secondary (6.8:1), 500 = 5:1, 400 = muted
+    (3.8:1, placeholder/disabled/decorative only);
+  · the ayurveda ramp inverts too and swaps the brand orange for a botanical
+    green family: 400 #7bae86 accent text/icons (5.6:1), 500 #5bb8b0 teal for
+    focus rings and selected states (6:1), 600 #3f7a55 filled surfaces with
+    white text (5.1:1), 700 hover (6.4:1), 900/950 the tinted panels;
   · dosha colors lighten so vata/pitta labels stay ≥4.5:1 on dark cards;
-  · ayurveda-600 (buttons, white text) is 4.5:1 in light and 5.1:1 in dark
-    because the button background is the static brand orange.
+  · red/amber/green follow the same inversion, landing on error #e47777,
+    warning #e6b566 and success #73b98a (all ≥4.4:1 on their dark tint).
   ─────────────────────────────────────────────────────────────────────────────
 */
 @layer base {
@@ -32,6 +38,7 @@
 
     /* ── Light theme ─────────────────────────────────────────────── */
     --c-card: 255 255 255;          /* #ffffff */
+    --c-sidebar: 255 255 255;       /* #ffffff — same layer as the card */
     --c-on: 255 255 255;            /* ink on saturated accents */
 
     --sage-50: 246 247 244;         /* #f6f7f4 page background */
@@ -50,31 +57,91 @@
     --ayurveda-200: 250 216 173;    /* #fad8ad */
     --ayurveda-300: 246 188 122;    /* #f6bc7a */
 
+    /* The rest of the brand ramp, spelled out as tokens so `.dark` can
+       re-point it. Values match the previous hardcoded hex exactly — the
+       light theme is unchanged. */
+    --ayurveda-400: 241 151 69;     /* #f19745 */
+    --ayurveda-500: 217 100 19;     /* #d96413 */
+    --ayurveda-600: 200 81 16;      /* #c85110 */
+    --ayurveda-700: 185 68 19;      /* #b94413 */
+    --ayurveda-800: 148 55 22;      /* #943716 */
+    --ayurveda-900: 119 48 20;      /* #773014 */
+    --ayurveda-950: 64 20 8;        /* #401408 */
+
     --dosha-vata: 109 40 217;       /* #6d28d9 */
     --dosha-pitta: 220 38 38;       /* #dc2626 */
     --dosha-kapha: 22 163 74;       /* #16a34a */
   }
 
   .dark {
-    /* ── Dark theme ──────────────────────────────────────────────── */
-    --c-card: 29 31 24;             /* #1d1f18 panels on the page bg */
+    /* ── Dark theme: charcoal ladder + botanical green ────────────── */
+    /* Surfaces, from deepest to most elevated */
+    --c-sidebar: 23 23 23;          /* #171717 navigation rail */
+    --c-card: 42 42 42;             /* #2a2a2a cards & panels */
     --c-on: 20 21 15;               /* #14150f ink on lightened accents */
 
-    --sage-50: 20 21 15;            /* #14150f page background */
-    --sage-100: 38 41 33;           /* #262921 subtle surfaces / hover */
-    --sage-200: 51 54 43;           /* #33362b borders, dividers */
-    --sage-300: 103 109 85;         /* #676d55 input borders (≈3:1) */
-    --sage-400: 139 146 113;        /* #8b9271 muted text (5.6:1) */
-    --sage-500: 154 162 122;        /* #9aa27a secondary text (6.8:1) */
-    --sage-600: 188 192 166;        /* #bcc0a6 body text (9.8:1) */
-    --sage-700: 215 217 203;        /* #d7d9cb strong text */
-    --sage-800: 235 236 228;        /* #ebece4 */
-    --sage-900: 246 247 244;        /* #f6f7f4 headlines */
+    --sage-50: 33 33 33;            /* #212121 page background */
+    --sage-100: 51 51 51;           /* #333333 hover / elevated surface */
+    --sage-200: 58 58 58;           /* #3a3a3a hairlines, dividers */
+    --sage-300: 118 118 118;        /* #767676 control borders (3.1:1) */
+    --sage-400: 133 133 133;        /* #858585 muted text & placeholders */
+    --sage-500: 154 154 154;        /* #9a9a9a (5:1) */
+    --sage-600: 180 180 180;        /* #b4b4b4 secondary text (6.8:1) */
+    --sage-700: 207 207 207;        /* #cfcfcf body text (9.1:1) */
+    --sage-800: 232 232 232;        /* #e8e8e8 */
+    --sage-900: 245 245 245;        /* #f5f5f5 headlines (13:1) */
 
-    --ayurveda-50: 42 21 8;         /* #2a1508 dark brown tint */
-    --ayurveda-100: 53 26 11;       /* #351a0b */
-    --ayurveda-200: 74 36 16;       /* #4a2410 */
-    --ayurveda-300: 107 58 26;      /* #6b3a1a */
+    /* Botanical green family — 50/100/900/950 are the tinted panels,
+       200/300 the light accent text, 400 the accent, 500 the teal focus
+       colour, 600–800 the filled surfaces (dark enough for white text). */
+    --ayurveda-50: 42 58 49;        /* #2a3a31 */
+    --ayurveda-100: 47 74 58;       /* #2f4a3a */
+    --ayurveda-200: 184 224 196;    /* #b8e0c4 */
+    --ayurveda-300: 158 212 174;    /* #9ed4ae */
+    --ayurveda-400: 123 174 134;    /* #7bae86 botanical green (5.6:1) */
+    --ayurveda-500: 91 184 176;     /* #5bb8b0 teal — focus & selection */
+    --ayurveda-600: 63 122 85;      /* #3f7a55 (white text 5.1:1) */
+    --ayurveda-700: 53 105 74;      /* #35694a hover (white text 6.4:1) */
+    --ayurveda-800: 44 87 64;       /* #2c5740 */
+    --ayurveda-900: 47 74 58;       /* #2f4a3a tinted panel / border */
+    --ayurveda-950: 42 58 49;       /* #2a3a31 */
+
+    /* Status scales — same inversion, muted for the charcoal surface */
+    --red-50: 42 29 29;             /* #2a1d1d */
+    --red-100: 74 43 43;            /* #4a2b2b */
+    --red-200: 242 201 201;         /* #f2c9c9 */
+    --red-300: 233 168 168;         /* #e9a8a8 */
+    --red-400: 228 119 119;         /* #e47777 error */
+    --red-500: 228 119 119;         /* #e47777 */
+    --red-600: 184 85 85;           /* #b85555 (white text 4.7:1) */
+    --red-700: 158 71 71;           /* #9e4747 */
+    --red-800: 125 57 57;           /* #7d3939 */
+    --red-900: 74 43 43;            /* #4a2b2b */
+    --red-950: 42 29 29;            /* #2a1d1d */
+
+    --amber-50: 43 36 25;           /* #2b2419 */
+    --amber-100: 74 59 34;          /* #4a3b22 */
+    --amber-200: 242 221 184;       /* #f2ddb8 */
+    --amber-300: 233 201 138;       /* #e9c98a */
+    --amber-400: 230 181 102;       /* #e6b566 warning */
+    --amber-500: 230 181 102;       /* #e6b566 */
+    --amber-600: 201 154 77;        /* #c99a4d */
+    --amber-700: 160 124 62;        /* #a07c3e */
+    --amber-800: 126 98 49;         /* #7e6231 */
+    --amber-900: 74 59 34;          /* #4a3b22 */
+    --amber-950: 43 36 25;          /* #2b2419 */
+
+    --green-50: 30 42 34;           /* #1e2a22 */
+    --green-100: 39 64 47;          /* #27402f */
+    --green-200: 200 232 213;       /* #c8e8d5 */
+    --green-300: 165 217 187;       /* #a5d9bb */
+    --green-400: 115 185 138;       /* #73b98a success */
+    --green-500: 115 185 138;       /* #73b98a */
+    --green-600: 95 168 119;        /* #5fa877 */
+    --green-700: 74 143 102;        /* #4a8f66 */
+    --green-800: 58 112 81;         /* #3a7051 */
+    --green-900: 39 64 47;          /* #27402f */
+    --green-950: 30 42 34;          /* #1e2a22 */
 
     --dosha-vata: 167 139 250;      /* #a78bfa */
     --dosha-pitta: 248 113 113;     /* #f87171 */
@@ -100,7 +167,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-ayurveda-600 text-white hover:bg-ayurveda-700 focus:ring-ayurveda-500 shadow-lg shadow-ayurveda-500/25;
+    @apply btn bg-ayurveda-600 text-white hover:bg-ayurveda-700 focus:ring-ayurveda-500;
   }
 
   .btn-secondary {

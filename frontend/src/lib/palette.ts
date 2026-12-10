@@ -23,7 +23,7 @@ const TILE_BG: Record<string, string> = {
 
 const TILE_INK: Record<string, string> = {
   ayurveda: 'text-ayurveda-700 dark:text-ayurveda-300',
-  sage: 'text-sage-700 dark:text-sage-300',
+  sage: 'text-sage-700 dark:text-sage-400',
   vata: 'text-dosha-vata',
   pitta: 'text-dosha-pitta',
   kapha: 'text-dosha-kapha',

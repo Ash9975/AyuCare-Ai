@@ -12,7 +12,7 @@ export function NotFoundPage() {
         animate={{ opacity: 1, y: 0 }}
         className="text-center max-w-md"
       >
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 flex items-center justify-center mx-auto mb-6">
+        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 dark:bg-none dark:bg-ayurveda-600 flex items-center justify-center mx-auto mb-6">
           <Compass className="w-8 h-8 text-white" />
         </div>
         <p className="text-sm font-semibold text-ayurveda-600 dark:text-ayurveda-400 tracking-wide uppercase mb-2">404</p>

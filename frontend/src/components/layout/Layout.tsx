@@ -68,16 +68,16 @@ export function Layout({ children }: { children: ReactNode }) {
       {/* Sidebar */}
       <aside
         className={clsx(
-          'fixed lg:left-0 top-0 z-50 h-full w-64 bg-card border-r border-sage-200 transform transition-transform duration-300 ease-out',
+          'fixed lg:left-0 top-0 z-50 h-full w-64 bg-sidebar border-r border-sage-200 transform transition-transform duration-300 ease-out',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         )}
         aria-label="Main navigation"
       >
         <div className="flex flex-col h-full">
           {/* Logo */}
-          <div className="flex items-center justify-between h-16 px-4 border-b border-sage-100">
+          <div className="flex items-center justify-between h-16 px-4 border-b border-sage-100 dark:border-sage-200">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 dark:bg-none dark:bg-ayurveda-600 flex items-center justify-center">
                 <Leaf className="w-5 h-5 text-white" />
               </div>
               <span className="font-display font-bold text-xl text-sage-900">AyuCare</span>
@@ -120,7 +120,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </nav>
 
           {/* Footer */}
-          <div className="p-3 border-t border-sage-100">
+          <div className="p-3 border-t border-sage-100 dark:border-sage-200">
             <NavLink
               to="/settings"
               className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-sage-600 hover:bg-sage-50 hover:text-sage-900 transition-all"
@@ -135,7 +135,7 @@ export function Layout({ children }: { children: ReactNode }) {
       {/* Main content */}
       <div className="lg:ml-64 min-h-screen">
         {/* Top header */}
-        <header className="sticky top-0 z-30 bg-card/80 backdrop-blur-sm border-b border-sage-100">
+        <header className="sticky top-0 z-30 bg-card/80 backdrop-blur-sm border-b border-sage-100 dark:border-sage-200">
           <div className="flex items-center justify-between h-16 px-4 lg:px-6">
             {/* Mobile menu button */}
             <button
@@ -173,7 +173,7 @@ export function Layout({ children }: { children: ReactNode }) {
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
-                  <div className="px-4 py-2 border-b border-sage-100">
+                  <div className="px-4 py-2 border-b border-sage-100 dark:border-sage-200">
                     <p className="font-medium text-sage-900">{user?.name}</p>
                     <p className="text-xs text-sage-500">{user?.email}</p>
                   </div>

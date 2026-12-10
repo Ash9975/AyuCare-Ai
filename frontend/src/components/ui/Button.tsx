@@ -29,7 +29,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const baseClasses = 'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
 
     const variantClasses = {
-      primary: 'bg-ayurveda-600 text-white hover:bg-ayurveda-700 focus:ring-ayurveda-500 shadow-lg shadow-ayurveda-500/25',
+      primary: 'bg-ayurveda-600 text-white hover:bg-ayurveda-700 focus:ring-ayurveda-500',
       secondary: 'bg-card text-sage-700 border border-sage-300 hover:bg-sage-50 focus:ring-sage-400',
       ghost: 'bg-transparent text-sage-600 hover:bg-sage-100 focus:ring-sage-400',
       vata: 'bg-dosha-vata text-white hover:bg-dosha-vata/90 focus:ring-dosha-vata',

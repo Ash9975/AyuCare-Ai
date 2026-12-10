@@ -240,9 +240,9 @@ export function Providers({ children }: { children: ReactNode }) {
                 // Theme tokens so the toaster follows light/dark like every
                 // other surface instead of staying charcoal in both themes.
                 background: 'rgb(var(--c-card))',
-                color: 'rgb(var(--c-sage-900))',
-                border: '1px solid rgb(var(--c-sage-200))',
-                boxShadow: '0 10px 20px -8px rgb(20 21 15 / 0.25)',
+                color: 'rgb(var(--sage-900))',
+                border: '1px solid rgb(var(--sage-200))',
+                boxShadow: '0 10px 24px -10px rgb(0 0 0 / 0.45)',
                 borderRadius: '0.75rem',
                 padding: '1rem',
               },

@@ -368,7 +368,7 @@ export function OnboardingFlow() {
               >
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
                   isActive ? 'bg-ayurveda-600 text-white' :
-                  isCompleted ? 'bg-green-500 text-white' :
+                  isCompleted ? 'bg-green-500 text-on' :
                   'bg-sage-200 text-sage-500'
                 }`}>
                   {isCompleted ? <CheckCircle className="w-4 h-4" /> : i + 1}
@@ -422,7 +422,7 @@ export function OnboardingFlow() {
                 className="space-y-6"
               >
                 <Card variant="elevated" padding="lg" className="text-center">
-                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 flex items-center justify-center mx-auto mb-6">
+                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 dark:bg-none dark:bg-ayurveda-600 flex items-center justify-center mx-auto mb-6">
                     <Sparkles className="w-10 h-10 text-white" />
                   </div>
                   <h2 className="text-2xl font-bold text-sage-900 mb-3">Welcome to AyuCare</h2>
@@ -894,9 +894,9 @@ export function OnboardingFlow() {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-                  className="w-24 h-24 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center mx-auto mb-6"
+                  className="w-24 h-24 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 dark:bg-none dark:bg-green-600 flex items-center justify-center mx-auto mb-6"
                 >
-                  <CheckCircle className="w-12 h-12 text-white" />
+                  <CheckCircle className="w-12 h-12 text-white dark:text-on" />
                 </motion.div>
 
                 <h2 className="font-display text-3xl font-bold text-sage-900">You're All Set!</h2>

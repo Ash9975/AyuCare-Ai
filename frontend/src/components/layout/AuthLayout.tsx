@@ -40,7 +40,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-sage-50 flex flex-col items-center justify-center p-4">
       <ThemeToggle />
       <div className="w-full max-w-md bg-card rounded-2xl shadow-lg p-8 flex flex-col items-center">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 flex items-center justify-center mb-6">
+        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 dark:bg-none dark:bg-ayurveda-600 flex items-center justify-center mb-6">
           <Avatar
             size="lg"
             fallback={user?.name?.charAt(0).toUpperCase() || 'U'}

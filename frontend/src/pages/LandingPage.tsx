@@ -138,7 +138,7 @@ export function LandingPage() {
       <nav className="fixed top-0 left-0 right-0 z-50 bg-card/80 backdrop-blur-sm border-b border-sage-100" aria-label="Primary">
         <div className="container-main flex items-center justify-between h-16">
           <Link to="/" className="flex items-center gap-2" aria-label="AyuCare home">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 dark:bg-none dark:bg-ayurveda-600 flex items-center justify-center">
               <Leaf className="w-5 h-5 text-white" />
             </div>
             <span className="font-display font-bold text-xl text-sage-900">AyuCare</span>
@@ -210,7 +210,7 @@ export function LandingPage() {
               </Badge>
               <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-sage-900 leading-tight mb-6">
                 Check Your Symptoms,{' '}
-                <span className="bg-gradient-to-r from-ayurveda-500 via-dosha-pitta to-dosha-kapha bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-ayurveda-500 via-dosha-pitta to-dosha-kapha bg-clip-text text-transparent dark:bg-none dark:text-ayurveda-400">
                   Understand What They May Mean
                 </span>
               </h1>
@@ -347,7 +347,7 @@ export function LandingPage() {
             substitute for professional medical advice.
           </p>
           <Link to="/register" className="inline-block">
-            <Button size="lg" variant="secondary" className="w-full sm:w-auto px-10 py-4 text-lg bg-card text-ayurveda-600 dark:text-ayurveda-400 hover:bg-ayurveda-50 dark:hover:bg-ayurveda-950">
+            <Button size="lg" variant="secondary" className="w-full sm:w-auto px-10 py-4 text-lg bg-card text-ayurveda-600 hover:bg-ayurveda-50 dark:bg-sage-900 dark:text-sage-50 dark:hover:bg-white">
               <Stethoscope className="w-5 h-5 mr-2" />
               Start Your First Check
             </Button>
@@ -361,7 +361,7 @@ export function LandingPage() {
           <div className="grid md:grid-cols-3 gap-8 mb-8">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 dark:bg-none dark:bg-ayurveda-600 flex items-center justify-center">
                   <Leaf className="w-5 h-5 text-white" />
                 </div>
                 <span className="font-display font-bold text-xl text-sage-900">AyuCare</span>

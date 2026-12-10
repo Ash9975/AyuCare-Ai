@@ -377,7 +377,7 @@ export function AssessmentPage() {
         >
           <Card variant="elevated" padding="lg">
             <div className="text-center">
-              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 flex items-center justify-center mx-auto mb-6">
+              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 dark:bg-none dark:bg-ayurveda-600 flex items-center justify-center mx-auto mb-6">
                 <ClipboardList className="w-10 h-10 text-white" />
               </div>
               <h1 className="text-3xl font-bold text-sage-900 mb-3">
