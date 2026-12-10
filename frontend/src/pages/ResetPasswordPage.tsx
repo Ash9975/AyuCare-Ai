@@ -3,23 +3,51 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Lock, Loader2, ArrowLeft, Leaf, CheckCircle, AlertCircle } from 'lucide-react';
+import { Loader2, ArrowLeft, Leaf, CheckCircle, AlertCircle } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
-import { Card } from '../components/ui/Card';
 import { toast } from 'react-hot-toast';
 
 interface ResetPasswordFormData {
+  token: string;
   password: string;
   password_confirm: string;
 }
 
+/**
+ * Reads a response body as JSON without ever throwing.
+ * Empty/non-JSON bodies resolve to null (same pattern as app/providers.tsx).
+ */
+async function readJson(response: Response): Promise<any | null> {
+  let text = '';
+  try {
+    text = await response.text();
+  } catch {
+    return null;
+  }
+  if (!text.trim()) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+/** Prefers the backend's own message, then its error code, then a status-based fallback. */
+function serverMessage(result: any, response: Response, fallback: string): string {
+  if (result && typeof result.message === 'string' && result.message) return result.message;
+  if (result && typeof result.error === 'string' && result.error) return result.error;
+  return `${fallback} (HTTP ${response.status})`;
+}
+
 export function ResetPasswordPage() {
   const [searchParams] = useSearchParams();
-  const token = searchParams.get('token');
+  const tokenFromUrl = searchParams.get('token');
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [tokenError, setTokenError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
@@ -28,6 +56,7 @@ export function ResetPasswordPage() {
     formState: { errors },
   } = useForm<ResetPasswordFormData>({
     defaultValues: {
+      token: tokenFromUrl ?? '',
       password: '',
       password_confirm: '',
     },
@@ -35,7 +64,59 @@ export function ResetPasswordPage() {
 
   const password = watch('password');
 
-  if (!token) {
+  const onSubmit = async (data: ResetPasswordFormData) => {
+    const resetToken = (tokenFromUrl ?? data.token).trim();
+    if (!resetToken) {
+      setSubmitError('Reset token is required');
+      return;
+    }
+    setIsLoading(true);
+    setSubmitError(null);
+    try {
+      const response = await fetch('/api/auth/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          token: resetToken,
+          password: data.password,
+          password_confirm: data.password_confirm,
+        }),
+      });
+      const result = await readJson(response);
+
+      if (!response.ok) {
+        if (result && result.error === 'invalid_token') {
+          // Show the failure screen with the server's message.
+          setTokenError(serverMessage(result, response, 'Invalid or expired reset token'));
+          return;
+        }
+        // validation_error and other HTTP failures: inline, never a fake success.
+        setSubmitError(serverMessage(result, response, 'Failed to reset password'));
+        return;
+      }
+
+      if (!result || result.success !== true) {
+        setSubmitError(
+          `Failed to reset password: the server returned an unexpected response (HTTP ${response.status})`
+        );
+        return;
+      }
+
+      setIsSuccess(true);
+      toast.success(
+        typeof result.message === 'string' && result.message
+          ? result.message
+          : 'Password reset successful'
+      );
+    } catch {
+      // Network-level failure only (fetch itself threw).
+      toast.error('Could not reach the server. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  if (tokenError) {
     return (
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -46,11 +127,11 @@ export function ResetPasswordPage() {
           <ArrowLeft className="w-4 h-4" />
           Back to Sign In
         </Link>
-        <div className="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4">
-          <AlertCircle className="w-8 h-8 text-red-600" />
+        <div className="w-16 h-16 rounded-full bg-red-100 dark:bg-red-900 flex items-center justify-center mx-auto mb-4">
+          <AlertCircle className="w-8 h-8 text-red-600 dark:text-red-400" />
         </div>
         <h1 className="font-display text-2xl font-bold text-sage-900">Invalid Reset Link</h1>
-        <p className="text-sage-600 mt-1">This password reset link is invalid or has expired.</p>
+        <p className="text-sage-600 mt-1">{tokenError}</p>
         <Link to="/forgot-password">
           <Button variant="primary" className="mt-4 w-full">
             Request New Reset Link
@@ -60,20 +141,6 @@ export function ResetPasswordPage() {
     );
   }
 
-  const onSubmit = async (data: ResetPasswordFormData) => {
-    setIsLoading(true);
-    try {
-      // In production, call API with token and new password
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      setIsSuccess(true);
-      toast.success('Password has been reset successfully');
-    } catch (error) {
-      toast.error('Failed to reset password');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   if (isSuccess) {
     return (
       <motion.div
@@ -81,8 +148,8 @@ export function ResetPasswordPage() {
         animate={{ opacity: 1, y: 0 }}
         className="w-full text-center"
       >
-        <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
-          <CheckCircle className="w-10 h-10 text-green-600" />
+        <div className="w-20 h-20 rounded-full bg-green-100 dark:bg-green-900 flex items-center justify-center mx-auto mb-4">
+          <CheckCircle className="w-10 h-10 text-green-600 dark:text-green-400" />
         </div>
         <h1 className="font-display text-2xl font-bold text-sage-900">Password Reset Successful</h1>
         <p className="text-sage-600 mt-1">Your password has been updated successfully</p>
@@ -106,14 +173,33 @@ export function ResetPasswordPage() {
           <ArrowLeft className="w-4 h-4" />
           Back to Sign In
         </Link>
-        <div className="w-16 h-16 rounded-full bg-ayurveda-100 flex items-center justify-center mx-auto mb-4">
-          <Leaf className="w-8 h-8 text-ayurveda-600" />
+        <div className="w-16 h-16 rounded-full bg-ayurveda-100 dark:bg-ayurveda-900 flex items-center justify-center mx-auto mb-4">
+          <Leaf className="w-8 h-8 text-ayurveda-600 dark:text-ayurveda-400" />
         </div>
         <h1 className="font-display text-2xl font-bold text-sage-900">Reset Password</h1>
         <p className="text-sage-600 mt-1">Enter your new password below</p>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        {!tokenFromUrl && (
+          <div className="space-y-2">
+            <label htmlFor="token" className="label">Reset Token</label>
+            <Input
+              {...register('token', {
+                required: 'Reset token is required',
+              })}
+              id="token"
+              type="text"
+              placeholder="Paste the token from your reset email"
+              autoComplete="off"
+              error={errors.token?.message}
+            />
+            <p className="text-xs text-sage-500">
+              Your reset link did not include a token. Paste the token from your password reset email to continue.
+            </p>
+          </div>
+        )}
+
         <div className="space-y-2">
           <label htmlFor="password" className="label">New Password</label>
           <Input
@@ -128,16 +214,16 @@ export function ResetPasswordPage() {
             error={errors.password?.message}
           />
           <div className="mt-2 space-y-1 text-xs text-sage-500">
-            <div className={`flex items-center gap-1.5 ${password.length >= 8 ? 'text-green-600' : 'text-sage-400'}`}>
+            <div className={`flex items-center gap-1.5 ${password.length >= 8 ? 'text-green-600 dark:text-green-400' : 'text-sage-400'}`}>
               <CheckCircle className="w-3 h-3" /> At least 8 characters
             </div>
-            <div className={`flex items-center gap-1.5 ${/[A-Z]/.test(password) ? 'text-green-600' : 'text-sage-400'}`}>
+            <div className={`flex items-center gap-1.5 ${/[A-Z]/.test(password) ? 'text-green-600 dark:text-green-400' : 'text-sage-400'}`}>
               <CheckCircle className="w-3 h-3" /> One uppercase letter
             </div>
-            <div className={`flex items-center gap-1.5 ${/[a-z]/.test(password) ? 'text-green-600' : 'text-sage-400'}`}>
+            <div className={`flex items-center gap-1.5 ${/[a-z]/.test(password) ? 'text-green-600 dark:text-green-400' : 'text-sage-400'}`}>
               <CheckCircle className="w-3 h-3" /> One lowercase letter
             </div>
-            <div className={`flex items-center gap-1.5 ${/[0-9]/.test(password) ? 'text-green-600' : 'text-sage-400'}`}>
+            <div className={`flex items-center gap-1.5 ${/[0-9]/.test(password) ? 'text-green-600 dark:text-green-400' : 'text-sage-400'}`}>
               <CheckCircle className="w-3 h-3" /> One number
             </div>
           </div>
@@ -148,6 +234,7 @@ export function ResetPasswordPage() {
           <Input
             {...register('password_confirm', {
               required: 'Please confirm your password',
+              validate: (value) => value === password || 'Passwords do not match',
             })}
             id="password_confirm"
             type="password"
@@ -156,6 +243,12 @@ export function ResetPasswordPage() {
             error={errors.password_confirm?.message}
           />
         </div>
+
+        {submitError && (
+          <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+            {submitError}
+          </p>
+        )}
 
         <Button
           type="submit"
@@ -171,7 +264,7 @@ export function ResetPasswordPage() {
       <div className="mt-6 text-center">
         <p className="text-sm text-sage-600">
           Remember your password?{' '}
-          <Link to="/login" className="font-medium text-ayurveda-600 hover:text-ayurveda-700">
+          <Link to="/login" className="font-medium text-ayurveda-600 dark:text-ayurveda-400 hover:text-ayurveda-700 dark:hover:text-ayurveda-300">
             Sign in
           </Link>
         </p>

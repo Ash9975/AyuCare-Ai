@@ -1107,11 +1107,6 @@ function checkFormulationSafety(formulation: Formulation, patient: PatientProfil
         warnings.push(`Caution with ${condition.name}: ${contra}`);
       }
     }
-
-    // Medications
-    for (const med of patient.medications) {
-      // Would check herb-drug interactions here
-    }
   }
 
   // Check herb-drug interactions for each herb in formulation
@@ -1173,7 +1168,7 @@ function selectAnupana(formulation: Formulation, patient: PatientProfile): strin
   return anupana;
 }
 
-function determineTiming(formulation: Formulation, agni: AgniType, koshtha: KoshthaType): PrescribedFormulation['timing'] {
+function determineTiming(formulation: Formulation, agni: AgniType, _koshtha: KoshthaType): PrescribedFormulation['timing'] {
   // Classical timing based on formulation type and patient factors
   const indications = formulation.indications.join(' ').toLowerCase();
 
@@ -1203,7 +1198,7 @@ function determineTiming(formulation: Formulation, agni: AgniType, koshtha: Kosh
 export function generateDietRecommendations(
   vikriti: { primaryImbalance: DoshaType },
   diagnosis: Diagnosis,
-  patient: PatientProfile
+  _patient: PatientProfile
 ): DietRecommendation[] {
   const pathya: DietItem[] = [];
   const apathya: DietItem[] = [];
@@ -1302,7 +1297,7 @@ export function generateDietRecommendations(
 export function generateLifestyleRecommendations(
   vikriti: { primaryImbalance: DoshaType },
   diagnosis: Diagnosis,
-  patient: PatientProfile
+  _patient: PatientProfile
 ): LifestyleRecommendation[] {
   const recommendations: LifestyleRecommendation[] = [];
 

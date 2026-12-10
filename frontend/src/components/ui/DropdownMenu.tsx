@@ -42,6 +42,21 @@ export const DropdownMenu = ({ children }: DropdownMenuProps) => {
     return () => document.removeEventListener('mousedown', handleMouseDown);
   }, [open]);
 
+  // Escape closes the menu and returns focus to its trigger, matching how the
+  // trigger's Enter/Space opens it. Without this a keyboard user who opens the
+  // menu is stranded inside it.
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [open]);
+
   return (
     <DropdownContext.Provider value={{ open, setOpen, contentRef, triggerRef }}>
       {children}
@@ -122,14 +137,16 @@ export const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuConten
         <div
           ref={ref}
           onClick={() => setOpen(false)}
+          style={{ marginTop: sideOffset }}
           className={clsx(
-            'absolute right-0 top-full mt-1 w-48 origin-top-right rounded-xl bg-white border border-sage-200 shadow-lg z-50',
+            'absolute right-0 top-full mt-1 w-48 origin-top-right rounded-xl bg-card border border-sage-200 shadow-lg z-50',
             align === 'center' && 'left-1/2 -translate-x-1/2',
             align === 'start' && 'left-0 right-auto',
             'animate-in fade-in-0 zoom-in-95 duration-200',
             className
           )}
           {...props}
+          role="menu"
         >
           {children}
         </div>
@@ -154,6 +171,7 @@ export const DropdownMenuItem = forwardRef<HTMLButtonElement, DropdownMenuItemPr
     return (
       <button
         ref={ref}
+        role="menuitem"
         onClick={onClick}
         disabled={disabled}
         className={clsx(

@@ -1,13 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  User, Heart, Leaf, Shield, Settings, Camera, Edit, Save, X,
-  AlertCircle, CheckCircle, Calendar, Weight, Ruler, Droplet,
-  Brain, Flame, Zap, Mail, Lock, Bell, Moon, Sun,
-  Target, Utensils, Dumbbell, Plus
-} from 'lucide-react';
+import { User, Heart, Leaf, Shield, Settings, Camera, Edit, X, AlertCircle, Weight, Ruler, Droplet, Brain, Flame, Zap, Moon, Target, Utensils, Dumbbell, Plus } from 'lucide-react';
 import { clsx } from 'clsx';
 import { useAuth } from '../app/providers';
 import { Button } from '../components/ui/Button';
@@ -16,9 +12,36 @@ import { Input } from '../components/ui/Input';
 import { Select } from '../components/ui/Select';
 import { Badge } from '../components/ui/Badge';
 import { Avatar } from '../components/ui/Avatar';
-import { Progress } from '../components/ui/Progress';
 import { Modal } from '../components/ui/Modal';
 import { toast } from 'react-hot-toast';
+import { tileBg, tileInk } from '../lib/palette';
+
+/**
+ * Reads a response body as JSON without ever throwing: empty or non-JSON
+ * bodies resolve to null so callers can surface a status-based error.
+ */
+async function readJson(response: Response): Promise<any | null> {
+  let text = '';
+  try {
+    text = await response.text();
+  } catch {
+    return null;
+  }
+  if (!text.trim()) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+/** Prefers the backend's own message when building an error string. */
+function apiErrorMessage(response: Response, data: any, fallback: string): string {
+  if (data && typeof data.message === 'string' && data.message) return data.message;
+  if (data && typeof data.error === 'string' && data.error) return data.error;
+  if (!data) return `${fallback}: the server returned an empty or invalid response (HTTP ${response.status})`;
+  return `${fallback} (HTTP ${response.status})`;
+}
 
 interface HealthProfile {
   date_of_birth: string | null;
@@ -56,6 +79,7 @@ export function ProfilePage() {
   const [isLoading, setIsLoading] = useState(false);
   const [healthProfile, setHealthProfile] = useState<HealthProfile | null>(null);
   const [profileImage, setProfileImage] = useState<string | null>(null);
+  const [accountInfo, setAccountInfo] = useState<{ created_at: string | null; last_login: string | null } | null>(null);
 
   const tabs = [
     { id: 'profile', label: 'Profile', icon: User },
@@ -67,6 +91,7 @@ export function ProfilePage() {
 
   useEffect(() => {
     fetchHealthProfile();
+    fetchAccountInfo();
   }, []);
 
   const fetchHealthProfile = async () => {
@@ -117,51 +142,97 @@ export function ProfilePage() {
     }
   };
 
-  const handleSaveProfile = async (data: any) => {
+  const fetchAccountInfo = async () => {
+    try {
+      const token = localStorage.getItem('access_token');
+      const res = await fetch('/api/users/me', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await readJson(res);
+      if (res.ok && data && data.user) {
+        setAccountInfo({
+          created_at: data.user.created_at ?? null,
+          last_login: data.user.last_login ?? null,
+        });
+      }
+    } catch (error) {
+      console.error('Failed to fetch account info:', error);
+    }
+  };
+
+  const handleSaveProfile = async (data: { name: string }) => {
+    const name = data.name.trim();
+    if (!name) {
+      toast.error('Name cannot be empty');
+      return;
+    }
     setIsLoading(true);
     try {
-      // In production, save to API
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      // UserUpdate accepts `name` — persist it for real.
+      const token = localStorage.getItem('access_token');
+      const res = await fetch('/api/users/me', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ name }),
+      });
+      const body = await readJson(res);
+      if (!res.ok) throw new Error(apiErrorMessage(res, body, 'Failed to update profile'));
       toast.success('Profile updated successfully!');
       setIsEditing(false);
-      refreshUser();
+      await refreshUser();
     } catch (error) {
-      toast.error('Failed to update profile');
+      // Keep the form open so the user's edits are not lost.
+      toast.error(error instanceof Error ? error.message : 'Failed to update profile');
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleSaveHealth = async (data: any) => {
+  const handleSaveHealth = async (data: Record<string, string | number | null>) => {
     setIsLoading(true);
     try {
-      // In production, save to API
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      // Only send fields HealthProfileUpdate accepts, skipping blanks so an
+      // empty input cannot fail server-side validation.
+      const payload: Record<string, unknown> = {};
+      const numericFields = new Set(['sleep_hours', 'bowel_movements_per_day']);
+      for (const [key, value] of Object.entries(data)) {
+        if (value === '' || value === null || value === undefined) continue;
+        if (typeof value === 'number') {
+          payload[key] = value;
+        } else if (numericFields.has(key)) {
+          const parsed = Number(value);
+          if (!Number.isFinite(parsed)) continue;
+          payload[key] = key === 'bowel_movements_per_day' ? Math.round(parsed) : parsed;
+        } else {
+          payload[key] = value;
+        }
+      }
+      if (Object.keys(payload).length === 0) {
+        toast('No changes to save');
+        return;
+      }
+      const token = localStorage.getItem('access_token');
+      const res = await fetch('/api/users/me/health-profile', {
+        method: healthProfile ? 'PATCH' : 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
+      });
+      const body = await readJson(res);
+      if (!res.ok) throw new Error(apiErrorMessage(res, body, 'Failed to update health profile'));
       toast.success('Health profile updated!');
       setIsEditing(false);
-      fetchHealthProfile();
+      await fetchHealthProfile();
     } catch (error) {
-      toast.error('Failed to update health profile');
+      // Keep the edit form open so nothing the user typed is lost.
+      toast.error(error instanceof Error ? error.message : 'Failed to update health profile');
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  const getDoshaColor = (dosha: string) => {
-    switch (dosha) {
-      case 'vata': return 'dosha-vata';
-      case 'pitta': return 'dosha-pitta';
-      case 'kapha': return 'dosha-kapha';
-      default: return 'sage';
-    }
-  };
-
-  const getDoshaIcon = (dosha: string) => {
-    switch (dosha) {
-      case 'vata': return Zap;
-      case 'pitta': return Flame;
-      case 'kapha': return Droplet;
-      default: return Brain;
     }
   };
 
@@ -211,12 +282,12 @@ export function ProfilePage() {
         <AnimatePresence mode="wait">
           {activeTab === 'profile' && (
             <motion.div key="profile" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}>
-              <ProfileTab user={user} isEditing={isEditing} onEdit={() => setIsEditing(true)} onSave={handleSaveProfile} onCancel={() => setIsEditing(false)} profileImage={profileImage} onImageChange={setProfileImage} />
+              <ProfileTab user={user} isEditing={isEditing} onEdit={() => setIsEditing(true)} onSave={handleSaveProfile} onCancel={() => setIsEditing(false)} profileImage={profileImage} onImageChange={setProfileImage} accountInfo={accountInfo} isLoading={isLoading} />
             </motion.div>
           )}
           {activeTab === 'health' && (
             <motion.div key="health" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}>
-              <HealthTab healthProfile={healthProfile} isEditing={isEditing} onEdit={() => setIsEditing(true)} onSave={handleSaveHealth} onCancel={() => setIsEditing(false)} />
+              <HealthTab key={healthProfile ? 'health-loaded' : 'health-loading'} healthProfile={healthProfile} isEditing={isEditing} onEdit={() => setIsEditing(true)} onSave={handleSaveHealth} onCancel={() => setIsEditing(false)} isLoading={isLoading} />
             </motion.div>
           )}
           {activeTab === 'conditions' && (
@@ -241,13 +312,13 @@ export function ProfilePage() {
 }
 
 // Profile Tab Component
-function ProfileTab({ user, isEditing, onEdit, onSave, onCancel, profileImage, onImageChange }: any) {
+function ProfileTab({ user, isEditing, onEdit, onSave, onCancel, profileImage, onImageChange, accountInfo, isLoading }: any) {
+  // Only name/email are editable: UserUpdate (PATCH /api/users/me) has no
+  // phone/location/bio fields, so those controls were removed rather than
+  // left to silently discard edits.
   const [formData, setFormData] = useState({
     name: user?.name || '',
     email: user?.email || '',
-    phone: '',
-    location: '',
-    bio: '',
   });
 
   return (
@@ -294,32 +365,11 @@ function ProfileTab({ user, isEditing, onEdit, onSave, onCancel, profileImage, o
                     onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
                     disabled
                   />
-                  <Input
-                    label="Phone"
-                    value={formData.phone}
-                    onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-                    placeholder="+1 (555) 000-0000"
-                  />
-                  <Input
-                    label="Location"
-                    value={formData.location}
-                    onChange={(e) => setFormData(prev => ({ ...prev, location: e.target.value }))}
-                    placeholder="City, Country"
-                  />
-                  <textarea
-                    value={formData.bio}
-                    onChange={(e) => setFormData(prev => ({ ...prev, bio: e.target.value }))}
-                    className="input min-h-[100px] resize-y"
-                    placeholder="Tell us about yourself..."
-                  />
                 </div>
               ) : (
                 <div className="space-y-3">
                   <h2 className="text-2xl font-bold text-sage-900">{user?.name}</h2>
                   <p className="text-sage-600">{user?.email}</p>
-                  {formData.phone && <p className="text-sm text-sage-500">{formData.phone}</p>}
-                  {formData.location && <p className="text-sm text-sage-500">{formData.location}</p>}
-                  {formData.bio && <p className="text-sage-700 mt-2">{formData.bio}</p>}
                 </div>
               )}
             </div>
@@ -328,7 +378,7 @@ function ProfileTab({ user, isEditing, onEdit, onSave, onCancel, profileImage, o
             {isEditing ? (
               <>
                 <Button variant="secondary" onClick={onCancel}>Cancel</Button>
-                <Button onClick={() => onSave(formData)} loading={false}>Save Changes</Button>
+                <Button onClick={() => onSave(formData)} loading={isLoading}>Save Changes</Button>
               </>
             ) : (
               <Button variant="primary" onClick={onEdit}>
@@ -343,13 +393,17 @@ function ProfileTab({ user, isEditing, onEdit, onSave, onCancel, profileImage, o
       {/* Account Info */}
       <Card variant="outlined" padding="lg">
         <h3 className="font-semibold text-sage-900 mb-4 flex items-center gap-2">
-          <Shield className="w-5 h-5 text-ayurveda-600" />
+          <Shield className="w-5 h-5 text-ayurveda-600 dark:text-ayurveda-400" />
           Account Information
         </h3>
         <div className="grid sm:grid-cols-2 gap-4">
           <div className="space-y-1">
             <p className="text-xs text-sage-500">Member Since</p>
-            <p className="font-medium text-sage-900">January 2024</p>
+            <p className="font-medium text-sage-900">
+              {accountInfo?.created_at
+                ? new Date(accountInfo.created_at).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+                : '—'}
+            </p>
           </div>
           <div className="space-y-1">
             <p className="text-xs text-sage-500">Role</p>
@@ -363,7 +417,15 @@ function ProfileTab({ user, isEditing, onEdit, onSave, onCancel, profileImage, o
           </div>
           <div className="space-y-1">
             <p className="text-xs text-sage-500">Last Login</p>
-            <p className="font-medium text-sage-900">2 hours ago</p>
+            <p className="font-medium text-sage-900">
+              {!accountInfo
+                ? '—'
+                : accountInfo.last_login
+                  ? new Date(accountInfo.last_login).toLocaleString('en-US', {
+                      month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit',
+                    })
+                  : 'Never'}
+            </p>
           </div>
         </div>
       </Card>
@@ -372,7 +434,8 @@ function ProfileTab({ user, isEditing, onEdit, onSave, onCancel, profileImage, o
 }
 
 // Health Tab Component
-function HealthTab({ healthProfile, isEditing, onEdit, onSave, onCancel }: any) {
+function HealthTab({ healthProfile, isEditing, onEdit, onSave, onCancel, isLoading }: any) {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     date_of_birth: healthProfile?.date_of_birth || '',
     gender: healthProfile?.gender || '',
@@ -398,7 +461,7 @@ function HealthTab({ healthProfile, isEditing, onEdit, onSave, onCancel }: any) 
         </div>
         <h3 className="text-xl font-semibold text-sage-900 mb-2">Health Profile Not Found</h3>
         <p className="text-sage-600 mb-4">Complete your onboarding to set up your health profile.</p>
-        <Button onClick={onEdit}>Complete Onboarding</Button>
+        <Button onClick={() => navigate('/onboarding')}>Complete Onboarding</Button>
       </Card>
     );
   }
@@ -412,7 +475,7 @@ function HealthTab({ healthProfile, isEditing, onEdit, onSave, onCancel }: any) 
       {/* Dosha Overview */}
       <Card variant="elevated" padding="lg">
         <h3 className="font-semibold text-sage-900 mb-6 flex items-center gap-2">
-          <Brain className="w-5 h-5 text-ayurveda-600" />
+          <Brain className="w-5 h-5 text-ayurveda-600 dark:text-ayurveda-400" />
           Ayurvedic Constitution
         </h3>
 
@@ -429,9 +492,9 @@ function HealthTab({ healthProfile, isEditing, onEdit, onSave, onCancel }: any) 
                 { key: 'pitta', label: 'Pitta', color: 'dosha-pitta', icon: Flame, percent: healthProfile.prakriti_pitta },
                 { key: 'kapha', label: 'Kapha', color: 'dosha-kapha', icon: Droplet, percent: healthProfile.prakriti_kapha },
               ].map(({ key, label, color, icon: Icon, percent }) => (
-                <div key={key} className={`p-4 rounded-xl text-center ${healthProfile.prakriti_type === key ? `bg-${color}/10 border-2 border-${color}` : 'bg-white border border-sage-200'}`}>
+                <div key={key} className={`p-4 rounded-xl text-center ${healthProfile.prakriti_type === key ? `bg-${color}/10 border-2 border-${color}` : 'bg-card border border-sage-200'}`}>
                   <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-2" style={{ backgroundColor: `var(--${color})` }}>
-                    <Icon className="w-6 h-6 text-white" />
+                    <Icon className="w-6 h-6 text-on" />
                   </div>
                   <div className="text-2xl font-bold text-sage-900">{percent}%</div>
                   <div className="text-sm font-medium text-sage-700">{label}</div>
@@ -453,9 +516,9 @@ function HealthTab({ healthProfile, isEditing, onEdit, onSave, onCancel }: any) 
                 { key: 'pitta', label: 'Pitta', color: 'dosha-pitta', icon: Flame, percent: healthProfile.vikriti_pitta },
                 { key: 'kapha', label: 'Kapha', color: 'dosha-kapha', icon: Droplet, percent: healthProfile.vikriti_kapha },
               ].map(({ key, label, color, icon: Icon, percent }) => (
-                <div key={key} className={`p-4 rounded-xl text-center ${healthProfile.vikriti_type === key ? `bg-${color}/10 border-2 border-${color}` : 'bg-white border border-sage-200'}`}>
+                <div key={key} className={`p-4 rounded-xl text-center ${healthProfile.vikriti_type === key ? `bg-${color}/10 border-2 border-${color}` : 'bg-card border border-sage-200'}`}>
                   <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-2" style={{ backgroundColor: `var(--${color})` }}>
-                    <Icon className="w-6 h-6 text-white" />
+                    <Icon className="w-6 h-6 text-on" />
                   </div>
                   <div className="text-2xl font-bold text-sage-900">{percent}%</div>
                   <div className="text-sm font-medium text-sage-700">{label}</div>
@@ -482,7 +545,7 @@ function HealthTab({ healthProfile, isEditing, onEdit, onSave, onCancel }: any) 
       {/* Physical Stats */}
       <Card variant="outlined" padding="lg">
         <h3 className="font-semibold text-sage-900 mb-6 flex items-center gap-2">
-          <Ruler className="w-5 h-5 text-ayurveda-600" />
+          <Ruler className="w-5 h-5 text-ayurveda-600 dark:text-ayurveda-400" />
           Physical Statistics
         </h3>
         <div className="grid sm:grid-cols-4 gap-4">
@@ -499,7 +562,7 @@ function HealthTab({ healthProfile, isEditing, onEdit, onSave, onCancel }: any) 
           <Card variant="outlined" padding="lg">
             <div className="flex items-center justify-between mb-6">
               <h3 className="font-semibold text-sage-900 flex items-center gap-2">
-                <Utensils className="w-5 h-5 text-ayurveda-600" />
+                <Utensils className="w-5 h-5 text-ayurveda-600 dark:text-ayurveda-400" />
                 Lifestyle & Habits
               </h3>
             </div>
@@ -582,8 +645,8 @@ function HealthTab({ healthProfile, isEditing, onEdit, onSave, onCancel }: any) 
             </div>
 
             <div className="flex gap-3 pt-4">
-              <Button variant="secondary" onClick={onCancel}>Cancel</Button>
-              <Button type="submit">Save Changes</Button>
+              <Button variant="secondary" onClick={onCancel} disabled={isLoading}>Cancel</Button>
+              <Button type="submit" loading={isLoading}>Save Changes</Button>
             </div>
           </Card>
         </form>
@@ -592,7 +655,7 @@ function HealthTab({ healthProfile, isEditing, onEdit, onSave, onCancel }: any) 
           {/* Lifestyle Display */}
           <Card variant="outlined" padding="lg">
             <h3 className="font-semibold text-sage-900 mb-6 flex items-center gap-2">
-              <Utensils className="w-5 h-5 text-ayurveda-600" />
+              <Utensils className="w-5 h-5 text-ayurveda-600 dark:text-ayurveda-400" />
               Lifestyle & Habits
             </h3>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -618,24 +681,327 @@ function HealthTab({ healthProfile, isEditing, onEdit, onSave, onCancel }: any) 
 }
 
 // Conditions Tab
+interface ConditionItem {
+  id: number;
+  name: string;
+  severity: string;
+  status: string;
+  diagnosed_date: string | null;
+  notes: string | null;
+}
+
+const CONDITION_SEVERITY_BADGE: Record<string, 'secondary' | 'warning' | 'error'> = {
+  mild: 'secondary',
+  moderate: 'warning',
+  severe: 'error',
+  critical: 'error',
+};
+
 function ConditionsTab() {
+  const [conditions, setConditions] = useState<ConditionItem[]>([]);
+  const [isLoadingList, setIsLoadingList] = useState(true);
+  const [listError, setListError] = useState<string | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [form, setForm] = useState({ name: '', severity: 'mild', diagnosed_date: '', notes: '' });
+
+  const fetchConditions = async () => {
+    try {
+      const token = localStorage.getItem('access_token');
+      const res = await fetch('/api/users/me/conditions', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const body = await readJson(res);
+      if (!res.ok) throw new Error(apiErrorMessage(res, body, 'Failed to load conditions'));
+      setConditions(Array.isArray(body?.conditions) ? body.conditions : []);
+      setListError(null);
+    } catch (error) {
+      setListError(error instanceof Error ? error.message : 'Failed to load conditions');
+    } finally {
+      setIsLoadingList(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchConditions();
+  }, []);
+
+  const openModal = () => {
+    setForm({ name: '', severity: 'mild', diagnosed_date: '', notes: '' });
+    setFormError(null);
+    setIsModalOpen(true);
+  };
+
+  const handleAdd = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const name = form.name.trim();
+    if (!name) {
+      setFormError('Condition name is required');
+      return;
+    }
+    setIsSaving(true);
+    setFormError(null);
+    try {
+      const payload: Record<string, unknown> = { name, severity: form.severity };
+      if (form.diagnosed_date) payload.diagnosed_date = form.diagnosed_date;
+      if (form.notes.trim()) payload.notes = form.notes.trim();
+      const token = localStorage.getItem('access_token');
+      const res = await fetch('/api/users/me/conditions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
+      });
+      const body = await readJson(res);
+      if (!res.ok) throw new Error(apiErrorMessage(res, body, 'Failed to add condition'));
+      toast.success('Condition added');
+      setIsModalOpen(false);
+      fetchConditions();
+    } catch (error) {
+      setFormError(error instanceof Error ? error.message : 'Failed to add condition');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleDelete = async (condition: ConditionItem) => {
+    if (!window.confirm(`Remove "${condition.name}" from your health conditions?`)) return;
+    try {
+      const token = localStorage.getItem('access_token');
+      const res = await fetch(`/api/users/me/conditions/${condition.id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const body = await readJson(res);
+      if (!res.ok) throw new Error(apiErrorMessage(res, body, 'Failed to remove condition'));
+      toast.success('Condition removed');
+      fetchConditions();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Failed to remove condition');
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold text-sage-900">Health Conditions</h2>
-        <Button variant="primary"><Plus className="w-4 h-4 mr-2" /> Add Condition</Button>
+        <Button variant="primary" onClick={openModal}>
+          <Plus className="w-4 h-4 mr-2" /> Add Condition
+        </Button>
       </div>
 
-      <Card variant="outlined" padding="lg">
-        <p className="text-center text-sage-600 py-8">No conditions recorded yet.</p>
-        <Button variant="primary" className="mx-auto block w-fit mt-4">Add Your First Condition</Button>
-      </Card>
+      {listError && (
+        <div className="p-4 rounded-xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 text-sm text-red-700 dark:text-red-300" role="alert">
+          {listError}
+        </div>
+      )}
+
+      {isLoadingList ? (
+        <Card variant="outlined" padding="lg">
+          <p className="text-center text-sage-600 py-8">Loading your conditions…</p>
+        </Card>
+      ) : conditions.length === 0 && !listError ? (
+        <Card variant="outlined" padding="lg">
+          <p className="text-center text-sage-600 py-8">No conditions recorded yet.</p>
+          <Button variant="primary" className="mx-auto block w-fit mt-4" onClick={openModal}>
+            Add Your First Condition
+          </Button>
+        </Card>
+      ) : (
+        <div className="space-y-3">
+          {conditions.map((condition) => (
+            <Card key={condition.id} variant="outlined" padding="md">
+              <div className="flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="font-medium text-sage-900 truncate">{condition.name}</p>
+                  <p className="text-sm text-sage-500 capitalize">
+                    {[
+                      condition.severity,
+                      condition.status,
+                      condition.diagnosed_date
+                        ? `diagnosed ${new Date(condition.diagnosed_date).toLocaleDateString()}`
+                        : null,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                  {condition.notes && <p className="text-sm text-sage-600 mt-1">{condition.notes}</p>}
+                </div>
+                <div className="flex items-center gap-3 flex-shrink-0">
+                  <Badge variant={CONDITION_SEVERITY_BADGE[condition.severity] ?? 'secondary'} size="sm">
+                    {condition.severity}
+                  </Badge>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => handleDelete(condition)}
+                    aria-label={`Remove ${condition.name}`}
+                  >
+                    <X className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        title="Add Condition"
+        description="Record a diagnosed or ongoing health condition."
+      >
+        <form onSubmit={handleAdd} className="space-y-4">
+          <Input
+            label="Condition name"
+            value={form.name}
+            onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))}
+            placeholder="e.g., Hypertension"
+          />
+          <Select
+            label="Severity"
+            value={form.severity}
+            onChange={(e) => setForm(prev => ({ ...prev, severity: e.target.value }))}
+          >
+            <option value="mild">Mild</option>
+            <option value="moderate">Moderate</option>
+            <option value="severe">Severe</option>
+            <option value="critical">Critical</option>
+          </Select>
+          <Input
+            label="Diagnosed date"
+            type="date"
+            value={form.diagnosed_date}
+            onChange={(e) => setForm(prev => ({ ...prev, diagnosed_date: e.target.value }))}
+            max={new Date().toISOString().split('T')[0]}
+          />
+          <div className="space-y-2">
+            <label className="label" htmlFor="condition-notes">Notes</label>
+            <textarea
+              id="condition-notes"
+              value={form.notes}
+              onChange={(e) => setForm(prev => ({ ...prev, notes: e.target.value }))}
+              className="input min-h-[80px] resize-y"
+              placeholder="Optional notes (practitioner, medications, …)"
+            />
+          </div>
+          {formError && (
+            <p className="text-sm text-red-600 dark:text-red-400" role="alert">{formError}</p>
+          )}
+          <div className="flex gap-3 justify-end pt-2">
+            <Button type="button" variant="secondary" onClick={() => setIsModalOpen(false)} disabled={isSaving}>
+              Cancel
+            </Button>
+            <Button type="submit" loading={isSaving}>
+              Save Condition
+            </Button>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 }
 
 // Preferences Tab
+type PreferencesState = {
+  notify_assessment_reminders: boolean;
+  notify_daily_log_reminders: boolean;
+  notify_medication_reminders: boolean;
+  notify_progress_reports: boolean;
+  language: string;
+  theme: string;
+};
+
+const DEFAULT_PREFERENCES: PreferencesState = {
+  notify_assessment_reminders: true,
+  notify_daily_log_reminders: true,
+  notify_medication_reminders: true,
+  notify_progress_reports: true,
+  language: 'en',
+  theme: 'system',
+};
+
+// The GET response nests the notification toggles under notifications.types;
+// flatten just the keys this tab uses.
+function flattenPreferences(preferences: any): Partial<PreferencesState> {
+  if (!preferences) return {};
+  const types = preferences.notifications?.types ?? {};
+  return {
+    notify_assessment_reminders: types.assessment_reminders,
+    notify_daily_log_reminders: types.daily_log_reminders,
+    notify_medication_reminders: types.medication_reminders,
+    notify_progress_reports: types.progress_reports,
+    language: preferences.language,
+    theme: preferences.theme,
+  };
+}
+
 function PreferencesTab() {
+  const [prefs, setPrefs] = useState<PreferencesState>(DEFAULT_PREFERENCES);
+  const touchedRef = useRef<Set<string>>(new Set());
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const token = localStorage.getItem('access_token');
+        const res = await fetch('/api/users/me/preferences', {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        const body = await readJson(res);
+        if (!res.ok) throw new Error(apiErrorMessage(res, body, 'Failed to load preferences'));
+        const flat = flattenPreferences(body?.preferences);
+        if (alive) {
+          setPrefs(prev => {
+            const next: PreferencesState = { ...prev };
+            for (const [key, value] of Object.entries(flat)) {
+              if (value !== undefined && !touchedRef.current.has(key)) {
+                (next as Record<string, boolean | string>)[key] = value;
+              }
+            }
+            return next;
+          });
+        }
+      } catch (error) {
+        if (alive) toast.error(error instanceof Error ? error.message : 'Failed to load preferences');
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const updatePref = async (key: keyof PreferencesState, value: boolean | string) => {
+    touchedRef.current.add(key);
+    const previous = prefs;
+    setPrefs(prev => {
+      const next: PreferencesState = { ...prev };
+      (next as Record<string, boolean | string>)[key] = value;
+      return next;
+    });
+    try {
+      const token = localStorage.getItem('access_token');
+      const res = await fetch('/api/users/me/preferences', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ [key]: value }),
+      });
+      const body = await readJson(res);
+      if (!res.ok) throw new Error(apiErrorMessage(res, body, 'Failed to save preference'));
+      toast.success('Preference saved', { id: 'prefs-saved' });
+    } catch (error) {
+      setPrefs(previous); // revert so the control matches the server again
+      toast.error(error instanceof Error ? error.message : 'Failed to save preference');
+    }
+  };
+
   return (
     <div className="space-y-6">
       <h2 className="text-2xl font-bold text-sage-900">Preferences</h2>
@@ -643,10 +1009,30 @@ function PreferencesTab() {
       <Card variant="outlined" padding="lg">
         <h3 className="font-semibold text-sage-900 mb-6">Notification Preferences</h3>
         <div className="space-y-4">
-          <PreferenceToggle label="Assessment Reminders" description="Reminders to complete health assessments" defaultChecked />
-          <PreferenceToggle label="Daily Log Reminders" description="Reminders to log daily wellness data" defaultChecked />
-          <PreferenceToggle label="Medication Reminders" description="Reminders for medications and supplements" defaultChecked />
-          <PreferenceToggle label="Progress Reports" description="Weekly and monthly progress summaries" defaultChecked />
+          <PreferenceToggle
+            label="Assessment Reminders"
+            description="Reminders to complete health assessments"
+            checked={prefs.notify_assessment_reminders}
+            onChange={(checked: boolean) => updatePref('notify_assessment_reminders', checked)}
+          />
+          <PreferenceToggle
+            label="Daily Log Reminders"
+            description="Reminders to log daily wellness data"
+            checked={prefs.notify_daily_log_reminders}
+            onChange={(checked: boolean) => updatePref('notify_daily_log_reminders', checked)}
+          />
+          <PreferenceToggle
+            label="Medication Reminders"
+            description="Reminders for medications and supplements"
+            checked={prefs.notify_medication_reminders}
+            onChange={(checked: boolean) => updatePref('notify_medication_reminders', checked)}
+          />
+          <PreferenceToggle
+            label="Progress Reports"
+            description="Weekly and monthly progress summaries"
+            checked={prefs.notify_progress_reports}
+            onChange={(checked: boolean) => updatePref('notify_progress_reports', checked)}
+          />
         </div>
       </Card>
 
@@ -654,12 +1040,20 @@ function PreferencesTab() {
         <h3 className="font-semibold text-sage-900 mb-6">Display & Language</h3>
         <div className="space-y-4">
           <div className="grid sm:grid-cols-2 gap-4">
-            <Select label="Language" defaultValue="en">
+            <Select
+              label="Language"
+              value={prefs.language}
+              onChange={(e) => updatePref('language', e.target.value)}
+            >
               <option value="en">English</option>
               <option value="hi">Hindi (हिन्दी)</option>
               <option value="mr">Marathi (मराठी)</option>
             </Select>
-            <Select label="Theme" defaultValue="system">
+            <Select
+              label="Theme"
+              value={prefs.theme}
+              onChange={(e) => updatePref('theme', e.target.value)}
+            >
               <option value="light">Light</option>
               <option value="dark">Dark</option>
               <option value="system">System</option>
@@ -673,39 +1067,98 @@ function PreferencesTab() {
 
 // Security Tab
 function SecurityTab() {
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
+
+  // Same request shape as SettingsPage's working password change:
+  // UserUpdate accepts current_password / new_password / new_password_confirm.
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newPassword.length < 8) {
+      toast.error('New password must be at least 8 characters');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      toast.error('New passwords do not match');
+      return;
+    }
+    setIsSaving(true);
+    try {
+      const token = localStorage.getItem('access_token');
+      const res = await fetch('/api/users/me', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          current_password: currentPassword,
+          new_password: newPassword,
+          new_password_confirm: confirmPassword,
+        }),
+      });
+      const body = await readJson(res);
+      if (!res.ok) throw new Error(apiErrorMessage(res, body, 'Failed to update password'));
+      toast.success('Password updated successfully');
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Failed to update password');
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <h2 className="text-2xl font-bold text-sage-900">Security</h2>
 
       <Card variant="outlined" padding="lg">
         <h3 className="font-semibold text-sage-900 mb-6">Change Password</h3>
-        <div className="space-y-4 max-w-md">
-          <Input label="Current Password" type="password" placeholder="Enter current password" />
-          <Input label="New Password" type="password" placeholder="Enter new password (min 8 chars)" />
-          <Input label="Confirm New Password" type="password" placeholder="Confirm new password" />
-        </div>
-        <Button variant="primary" className="mt-4">Update Password</Button>
+        <form onSubmit={handleChangePassword} className="space-y-4 max-w-md">
+          <Input
+            label="Current Password"
+            type="password"
+            placeholder="Enter current password"
+            value={currentPassword}
+            onChange={(e) => setCurrentPassword(e.target.value)}
+            required
+          />
+          <Input
+            label="New Password"
+            type="password"
+            placeholder="Enter new password (min 8 chars)"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            required
+          />
+          <Input
+            label="Confirm New Password"
+            type="password"
+            placeholder="Confirm new password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            required
+          />
+          <Button type="submit" variant="primary" loading={isSaving}>
+            Update Password
+          </Button>
+        </form>
       </Card>
 
-      <Card variant="outlined" padding="lg">
-        <h3 className="font-semibold text-sage-900 mb-6">Active Sessions</h3>
-        <div className="space-y-3">
-          <SessionRow device="Chrome on Windows" location="New York, USA" current={true} lastActive="Now" />
-          <SessionRow device="Safari on iPhone" location="New York, USA" current={false} lastActive="2 hours ago" />
-          <SessionRow device="Chrome on Mac" location="New York, USA" current={false} lastActive="1 day ago" />
-        </div>
-        <Button variant="secondary" className="mt-4">Revoke All Other Sessions</Button>
-      </Card>
-
-      <Card variant="outlined" padding="lg" className="border-red-200 bg-red-50">
-        <h3 className="font-semibold text-red-800 mb-4 flex items-center gap-2">
+      {/* No sessions API exists, so the previously fabricated session rows and
+          the dead "Revoke All Other Sessions" button were removed. */}
+      <Card variant="outlined" padding="lg" className="border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950">
+        <h3 className="font-semibold text-red-800 dark:text-red-200 mb-4 flex items-center gap-2">
           <AlertCircle className="w-5 h-5" />
           Danger Zone
         </h3>
-        <p className="text-red-700 mb-4">Once you delete your account, there is no going back. Please be certain.</p>
-        <Button variant="secondary" className="bg-red-500 text-white hover:bg-red-600 border-red-500">
-          Delete Account
-        </Button>
+        <p className="text-red-700 dark:text-red-300">
+          Account deletion is not available in this version — there is no self-service way to delete your account yet.
+        </p>
       </Card>
     </div>
   );
@@ -714,9 +1167,9 @@ function SecurityTab() {
 // Helper Components
 function StatCard({ label, value, icon: Icon, color, quality }: any) {
   return (
-    <div className="p-4 bg-white rounded-xl border border-sage-200 text-center">
-      <div className={`w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-2`} style={{ backgroundColor: `var(--${color}-100)` }}>
-        <Icon className="w-5 h-5" style={{ color: `var(--${color}-600)` }} />
+    <div className="p-4 bg-card rounded-xl border border-sage-200 text-center">
+      <div className={`w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-2 ${tileBg(color)}`}>
+        <Icon className={`w-5 h-5 ${tileInk(color)}`} />
       </div>
       <p className="text-xl font-bold text-sage-900">{value}</p>
       <p className="text-sm text-sage-500 mt-1">{label}</p>
@@ -727,9 +1180,9 @@ function StatCard({ label, value, icon: Icon, color, quality }: any) {
 
 function InfoCard({ label, value, quality, icon: Icon, color }: any) {
   return (
-    <div className="p-4 bg-white rounded-xl border border-sage-200 text-center">
-      <div className={`w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-2`} style={{ backgroundColor: `var(--${color}-100)` }}>
-        <Icon className="w-5 h-5" style={{ color: `var(--${color}-600)` }} />
+    <div className="p-4 bg-card rounded-xl border border-sage-200 text-center">
+      <div className={`w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-2 ${tileBg(color)}`}>
+        <Icon className={`w-5 h-5 ${tileInk(color)}`} />
       </div>
       <p className="text-lg font-bold text-sage-900">{value}</p>
       <p className="text-sm text-sage-500 mt-1">{label}</p>
@@ -738,8 +1191,7 @@ function InfoCard({ label, value, quality, icon: Icon, color }: any) {
   );
 }
 
-function PreferenceToggle({ label, description, defaultChecked }: any) {
-  const [checked, setChecked] = useState(defaultChecked);
+function PreferenceToggle({ label, description, checked, onChange }: any) {
   return (
     <label className="flex items-center justify-between p-4 bg-sage-50 rounded-xl cursor-pointer">
       <div className="flex-1">
@@ -749,29 +1201,9 @@ function PreferenceToggle({ label, description, defaultChecked }: any) {
       <input
         type="checkbox"
         checked={checked}
-        onChange={() => setChecked(!checked)}
-        className="w-5 h-5 rounded border-sage-300 text-ayurveda-600 focus:ring-ayurveda-500"
+        onChange={(e) => onChange(e.target.checked)}
+        className="w-5 h-5 rounded border-sage-300 text-ayurveda-600 dark:text-ayurveda-400 focus:ring-ayurveda-500"
       />
     </label>
-  );
-}
-
-function SessionRow({ device, location, current, lastActive }: any) {
-  return (
-    <div className="p-4 bg-sage-50 rounded-xl flex items-center justify-between">
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-lg bg-ayurveda-100 flex items-center justify-center">
-          <Mail className="w-5 h-5 text-ayurveda-600" />
-        </div>
-        <div>
-          <p className="font-medium text-sage-900">{device}</p>
-          <p className="text-sm text-sage-500">{location}</p>
-        </div>
-      </div>
-      <div className="text-right">
-        {current && <Badge variant="success" size="sm" className="mb-1">Current</Badge>}
-        <p className="text-xs text-sage-500">Last active: {lastActive}</p>
-      </div>
-    </div>
   );
 }

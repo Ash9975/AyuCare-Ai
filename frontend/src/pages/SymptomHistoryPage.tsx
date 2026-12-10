@@ -85,7 +85,7 @@ export function SymptomHistoryPage() {
 
   return (
     <div className="min-h-screen bg-sage-50">
-      <header className="bg-white border-b border-sage-100 sticky top-0 z-30">
+      <header className="bg-card border-b border-sage-100 sticky top-0 z-30">
         <div className="container-main px-4 py-4 flex items-center justify-between gap-4">
           <div>
             <h1 className="font-display text-xl font-bold text-sage-900">
@@ -105,8 +105,8 @@ export function SymptomHistoryPage() {
 
       <main className="container-main px-4 py-6 max-w-5xl">
         {history.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-sage-200 p-10 text-center">
-            <div className="w-16 h-16 rounded-full bg-ayurveda-50 flex items-center justify-center mx-auto mb-4">
+          <div className="bg-card rounded-2xl border border-sage-200 p-10 text-center">
+            <div className="w-16 h-16 rounded-full bg-ayurveda-50 dark:bg-ayurveda-950 flex items-center justify-center mx-auto mb-4">
               <TrendingUp className="w-8 h-8 text-ayurveda-500" />
             </div>
             <h2 className="font-display text-lg font-bold text-sage-900 mb-2">
@@ -127,12 +127,12 @@ export function SymptomHistoryPage() {
               <motion.section
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-white rounded-2xl border border-sage-200 p-5 mb-6"
+                className="bg-card rounded-2xl border border-sage-200 p-5 mb-6"
               >
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-xl bg-ayurveda-100 flex items-center justify-center">
-                      <TrendingUp className="w-5 h-5 text-ayurveda-600" />
+                    <div className="w-9 h-9 rounded-xl bg-ayurveda-100 dark:bg-ayurveda-900 flex items-center justify-center">
+                      <TrendingUp className="w-5 h-5 text-ayurveda-600 dark:text-ayurveda-400" />
                     </div>
                     <div>
                       <h2 className="font-semibold text-sage-900">Health Progress</h2>
@@ -143,7 +143,7 @@ export function SymptomHistoryPage() {
                   </div>
                   <button
                     onClick={() => setCompareOpen((v) => !v)}
-                    className="text-sm text-ayurveda-600 hover:underline flex items-center gap-1"
+                    className="text-sm text-ayurveda-600 dark:text-ayurveda-400 hover:underline flex items-center gap-1"
                     aria-expanded={compareOpen}
                   >
                     {compareOpen ? 'Hide comparison' : 'Compare symptoms'}
@@ -155,19 +155,19 @@ export function SymptomHistoryPage() {
 
                 {/* Recurring symptoms — the core "over time" signal */}
                 {progress.recurring_symptoms.length > 0 ? (
-                  <div className="p-3 rounded-xl bg-ayurveda-50/60 border border-ayurveda-100 mb-3">
-                    <p className="text-xs font-semibold text-ayurveda-700 uppercase tracking-wide mb-2">
+                  <div className="p-3 rounded-xl bg-ayurveda-50/60 dark:bg-ayurveda-950/60 border border-ayurveda-100 mb-3">
+                    <p className="text-xs font-semibold text-ayurveda-700 dark:text-ayurveda-300 uppercase tracking-wide mb-2">
                       Symptoms you have reported more than once
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {progress.recurring_symptoms.map((entry: any) => (
                         <span
                           key={entry.symptom}
-                          className="px-3 py-1 rounded-full bg-white border border-ayurveda-200 text-ayurveda-800 text-sm"
+                          className="px-3 py-1 rounded-full bg-card border border-ayurveda-200 dark:border-ayurveda-900 text-ayurveda-800 dark:text-ayurveda-300 text-sm"
                           title={`First seen ${new Date(entry.first_seen).toLocaleDateString()} · last ${new Date(entry.last_seen).toLocaleDateString()}`}
                         >
                           {entry.symptom}
-                          <span className="ml-1.5 text-xs text-ayurveda-500">×{entry.count}</span>
+                          <span className="ml-1.5 text-xs text-ayurveda-600 dark:text-ayurveda-400">×{entry.count}</span>
                         </span>
                       ))}
                     </div>
@@ -209,7 +209,7 @@ export function SymptomHistoryPage() {
                             <td className="py-2.5 pr-3 text-sage-500 whitespace-nowrap">
                               <Link
                                 to={`/symptoms/${run.id}`}
-                                className="text-ayurveda-600 hover:underline flex items-center gap-1"
+                                className="text-ayurveda-600 dark:text-ayurveda-400 hover:underline flex items-center gap-1"
                               >
                                 <Calendar className="w-3.5 h-3.5" />
                                 {run.created_at ? new Date(run.created_at).toLocaleDateString() : '—'}
@@ -244,7 +244,7 @@ export function SymptomHistoryPage() {
                 >
                   <Link
                     to={`/symptoms/${row.id}`}
-                    className="block bg-white rounded-2xl border border-sage-200 p-4 hover:border-ayurveda-300 hover:shadow-sm transition-all"
+                    className="block bg-card rounded-2xl border border-sage-200 p-4 hover:border-ayurveda-300 dark:hover:border-ayurveda-700 hover:shadow-sm transition-all"
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
@@ -291,12 +291,12 @@ export function SymptomHistoryPage() {
                             )}
                           </p>
                         ) : row.status === 'insufficient_information' ? (
-                          <p className="text-sm text-amber-700">
+                          <p className="text-sm text-amber-700 dark:text-amber-300">
                             Not enough consistent information — no condition was
                             ranked
                           </p>
                         ) : (
-                          <p className="text-sm text-red-600">
+                          <p className="text-sm text-red-600 dark:text-red-400">
                             Stopped by safety screening — no conditions were suggested
                           </p>
                         )}

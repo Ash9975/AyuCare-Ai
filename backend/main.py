@@ -112,6 +112,7 @@ from backend.models import (
     EvidenceGrade,
     Assessment, AssessmentStatus
 )
+from backend.models.conversation import ConversationStatus
 
 # Import services
 from backend.services.auth_service import get_auth_service, AuthService
@@ -146,8 +147,8 @@ from backend.schemas.tracking import (
     SymptomLogUpdate, AdherenceLogCreate, AdherenceLogUpdate
 )
 from backend.schemas.chat import (
-    ConversationCreate, ChatRequest, SymptomExtractionRequest,
-    FollowupGenerationRequest
+    ConversationCreate, ConversationUpdate, ChatRequest,
+    SymptomExtractionRequest, FollowupGenerationRequest
 )
 from backend.schemas.recommendation import RecommendationFeedbackCreate
 from backend.schemas.assessment import AssessmentSaveRequest, AssessmentScoreRequest
@@ -1844,6 +1845,22 @@ def create_adherence_log():
 # ============================================================
 # AI CHAT ROUTES
 # ============================================================
+def _conversation_title(text: str) -> str:
+    """Derive a sidebar title from the first message of a conversation.
+
+    Truncated on a word boundary (never mid-word) so the sidebar reads like a
+    sentence fragment rather than a chopped word. Whitespace is collapsed so a
+    multi-line paste does not produce a multi-line sidebar entry.
+    """
+    collapsed = " ".join((text or "").split())
+    if not collapsed:
+        return "New conversation"
+    if len(collapsed) <= 60:
+        return collapsed
+    cut = collapsed[:60].rsplit(" ", 1)[0]
+    return (cut if len(cut) > 10 else collapsed[:60]) + "…"
+
+
 @app.route('/api/ai/chat', methods=['POST'])
 @require_auth
 @safety_check_required
@@ -1867,9 +1884,13 @@ def ai_chat():
             if not conversation:
                 return jsonify({'error': 'conversation_not_found'}), 404
         else:
-            # Create new conversation
+            # Create new conversation. The title is stored server-side from the
+            # very first message: without it the sidebar shows "Untitled
+            # Conversation" after a reload, because the client-side title only
+            # ever existed in that tab's memory.
             conversation = Conversation(
                 user_id=user.id,
+                title=_conversation_title(data.message),
                 language=data.language,
                 initial_context=data.context,
             )
@@ -1885,6 +1906,11 @@ def ai_chat():
             content_type='text',
         )
         db.add(user_message)
+        # Count both sides of the exchange: the sidebar's "N messages" was
+        # previously only counting replies, so a fresh chat showed "0 messages"
+        # until the first answer landed.
+        conversation.message_count = (conversation.message_count or 0) + 1
+        conversation.last_message_at = datetime.utcnow()
 
         # Get health profile for context
         health_profile = db.query(HealthProfile).filter(HealthProfile.user_id == user.id).first()
@@ -2367,6 +2393,104 @@ def get_conversation(conversation_id):
             return jsonify({'error': 'not_found'}), 404
 
         return jsonify({'conversation': conversation.to_dict(include_messages=include_messages)})
+    finally:
+        db.close()
+
+
+def _owned_conversation(db, user, conversation_id):
+    """Load a conversation only if it belongs to this user.
+
+    A conversation belonging to someone else and a conversation that does not
+    exist are deliberately indistinguishable (both return None -> 404), so an
+    id cannot be used to probe for other people's data.
+    """
+    return db.query(Conversation).filter(
+        Conversation.id == conversation_id,
+        Conversation.user_id == user.id,
+    ).first()
+
+
+@app.route('/api/ai/conversations/<int:conversation_id>', methods=['PATCH'])
+@require_auth
+def update_conversation(conversation_id):
+    """Rename a conversation (or change its status).
+
+    Ownership is enforced server-side; a title is stored trimmed and capped at
+    500 chars so a paste cannot blow up the sidebar.
+    """
+    user = get_current_user()
+    try:
+        data = ConversationUpdate(**(request.get_json(silent=True) or {}))
+    except Exception as e:
+        return jsonify({'error': 'validation_error', 'message': str(e)}), 400
+
+    payload = data.dict(exclude_unset=True)
+    if not payload:
+        return jsonify({'error': 'validation_error', 'message': 'Nothing to update.'}), 400
+
+    db = next(get_db())
+    try:
+        conversation = _owned_conversation(db, user, conversation_id)
+        if not conversation:
+            return jsonify({'error': 'not_found', 'message': 'Conversation not found.'}), 404
+
+        if 'title' in payload:
+            title = (payload['title'] or '').strip()
+            if not title:
+                return jsonify({'error': 'validation_error', 'message': 'Title cannot be empty.'}), 400
+            conversation.title = title[:500]
+        if 'status' in payload and payload['status'] is not None:
+            # Normalise to the raw string first: str-enums stringify as
+            # "ConversationStatus.ACTIVE", which the model enum cannot parse.
+            status_value = payload['status']
+            conversation.status = ConversationStatus(getattr(status_value, 'value', status_value))
+
+        db.commit()
+        db.refresh(conversation)
+        return jsonify({'conversation': conversation.to_dict()})
+    finally:
+        db.close()
+
+
+@app.route('/api/ai/conversations/<int:conversation_id>', methods=['DELETE'])
+@require_auth
+def delete_conversation(conversation_id):
+    """Permanently delete a conversation and its messages."""
+    user = get_current_user()
+    db = next(get_db())
+    try:
+        conversation = _owned_conversation(db, user, conversation_id)
+        if not conversation:
+            return jsonify({'error': 'not_found', 'message': 'Conversation not found.'}), 404
+
+        # Messages are deleted by the relationship cascade (all, delete-orphan).
+        db.delete(conversation)
+        db.commit()
+        return jsonify({'deleted': True, 'id': conversation_id})
+    finally:
+        db.close()
+
+
+@app.route('/api/ai/conversations/<int:conversation_id>/messages', methods=['DELETE'])
+@require_auth
+def clear_conversation_messages(conversation_id):
+    """Remove every message in a conversation, keeping the conversation itself."""
+    user = get_current_user()
+    db = next(get_db())
+    try:
+        conversation = _owned_conversation(db, user, conversation_id)
+        if not conversation:
+            return jsonify({'error': 'not_found', 'message': 'Conversation not found.'}), 404
+
+        db.query(Message).filter(
+            Message.conversation_id == conversation.id
+        ).delete(synchronize_session=False)
+        conversation.message_count = 0
+        conversation.total_tokens = 0
+        conversation.last_message_at = datetime.utcnow()
+        db.commit()
+        db.refresh(conversation)
+        return jsonify({'conversation': conversation.to_dict()})
     finally:
         db.close()
 

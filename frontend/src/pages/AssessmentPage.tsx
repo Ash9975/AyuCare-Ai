@@ -342,7 +342,7 @@ export function AssessmentPage() {
     return (
       <div className="min-h-screen bg-sage-50 flex items-center justify-center px-4">
         <div className="text-center">
-          <Loader2 className="w-8 h-8 text-ayurveda-600 animate-spin mx-auto mb-3" />
+          <Loader2 className="w-8 h-8 text-ayurveda-600 dark:text-ayurveda-400 animate-spin mx-auto mb-3" />
           <p className="text-sage-600">Loading your questionnaire…</p>
         </div>
       </div>
@@ -392,7 +392,7 @@ export function AssessmentPage() {
               </p>
 
               {resumeInfo && (
-                <div className="mb-5 p-3 rounded-xl bg-ayurveda-50 border border-ayurveda-200 text-sm text-ayurveda-800 inline-flex items-center gap-2">
+                <div className="mb-5 p-3 rounded-xl bg-ayurveda-50 dark:bg-ayurveda-950 border border-ayurveda-200 dark:border-ayurveda-900 text-sm text-ayurveda-800 dark:text-ayurveda-300 inline-flex items-center gap-2">
                   <Check className="w-4 h-4" /> {resumeInfo}
                 </div>
               )}
@@ -429,7 +429,7 @@ export function AssessmentPage() {
 
             <div className="p-4 rounded-xl bg-sage-50 border border-sage-200 mb-6">
               <h2 className="font-semibold text-sage-900 flex items-center gap-2 mb-2">
-                <HelpCircle className="w-4 h-4 text-ayurveda-600" />
+                <HelpCircle className="w-4 h-4 text-ayurveda-600 dark:text-ayurveda-400" />
                 What's required
               </h2>
               <ul className="text-sm text-sage-600 space-y-1.5">
@@ -452,8 +452,8 @@ export function AssessmentPage() {
               </ul>
             </div>
 
-            <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 mb-6">
-              <p className="text-sm text-amber-900 leading-relaxed">
+            <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-900 mb-6">
+              <p className="text-sm text-amber-900 dark:text-amber-100 leading-relaxed">
                 <strong className="font-semibold">What this is not:</strong>{' '}
                 {bank.disclaimer}
               </p>
@@ -512,7 +512,7 @@ export function AssessmentPage() {
           <Card variant="elevated" padding="lg">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Check className="w-5 h-5 text-ayurveda-600" />
+                <Check className="w-5 h-5 text-ayurveda-600 dark:text-ayurveda-400" />
                 Review before you finish
               </CardTitle>
               <CardDescription>
@@ -527,8 +527,8 @@ export function AssessmentPage() {
               />
 
               {missingRequired.length > 0 ? (
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200">
-                  <p className="text-sm font-semibold text-amber-900 mb-2 flex items-center gap-2">
+                <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-900">
+                  <p className="text-sm font-semibold text-amber-900 dark:text-amber-100 mb-2 flex items-center gap-2">
                     <AlertCircle className="w-4 h-4" />
                     {missingRequired.length} required question
                     {missingRequired.length > 1 ? 's' : ''} still unanswered
@@ -541,7 +541,7 @@ export function AssessmentPage() {
                           setIndex(ordered.findIndex(o => o.id === q.id));
                           setStage('questions');
                         }}
-                        className="text-xs px-2.5 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 transition"
+                        className="text-xs px-2.5 py-1.5 rounded-lg bg-card border border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-100 hover:bg-amber-100 dark:hover:bg-amber-900 transition"
                       >
                         {q.domain}
                       </button>
@@ -549,8 +549,8 @@ export function AssessmentPage() {
                   </div>
                 </div>
               ) : (
-                <div className="p-4 rounded-xl bg-green-50 border border-green-200">
-                  <p className="text-sm font-semibold text-green-800 flex items-center gap-2">
+                <div className="p-4 rounded-xl bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-900">
+                  <p className="text-sm font-semibold text-green-800 dark:text-green-200 flex items-center gap-2">
                     <Check className="w-4 h-4" />
                     Every required question is answered — your result will be marked final.
                   </p>
@@ -571,7 +571,7 @@ export function AssessmentPage() {
               )}
 
               {submitError && (
-                <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
+                <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-900 text-sm text-red-700 dark:text-red-300">
                   {submitError}
                 </div>
               )}
@@ -666,7 +666,7 @@ export function AssessmentPage() {
             screen (where this note also lives) is skipped when a draft exists. */}
         {resumeInfo && (
           <div
-            className="flex items-center gap-1.5 text-xs text-ayurveda-700 bg-ayurveda-50 border border-ayurveda-100 rounded-lg px-2.5 py-1.5 mb-3"
+            className="flex items-center gap-1.5 text-xs text-ayurveda-700 dark:text-ayurveda-300 bg-ayurveda-50 dark:bg-ayurveda-950 border border-ayurveda-100 rounded-lg px-2.5 py-1.5 mb-3"
             data-testid="resume-note"
           >
             <Check className="w-3.5 h-3.5 flex-shrink-0" />
@@ -717,18 +717,18 @@ export function AssessmentPage() {
                       onClick={() => selectOption(option.id)}
                       className={clsx(
                         'w-full text-left p-4 rounded-xl border-2 transition-all duration-150',
-                        'hover:border-ayurveda-400 hover:bg-ayurveda-50/60',
+                        'hover:border-ayurveda-400 hover:bg-ayurveda-50/60 dark:hover:bg-ayurveda-950/60',
                         'focus:outline-none focus:ring-2 focus:ring-ayurveda-400 focus:ring-offset-1',
                         selected
-                          ? 'border-ayurveda-500 bg-ayurveda-50 shadow-sm'
-                          : 'border-sage-200 bg-white'
+                          ? 'border-ayurveda-500 bg-ayurveda-50 dark:bg-ayurveda-950 shadow-sm'
+                          : 'border-sage-200 bg-card'
                       )}
                     >
                       <div className="flex items-start gap-3">
                         {Icon && option.dosha ? (
                           <span
                             className={clsx(
-                              'w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 text-white',
+                              'w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 text-on',
                               doshaBg[option.dosha]
                             )}
                           >
@@ -794,7 +794,7 @@ export function AssessmentPage() {
                 ) : (
                   <button
                     onClick={() => setNoteOpen(true)}
-                    className="text-sm text-ayurveda-700 hover:text-ayurveda-800 underline underline-offset-2"
+                    className="text-sm text-ayurveda-700 dark:text-ayurveda-300 hover:text-ayurveda-800 dark:hover:text-ayurveda-200 underline underline-offset-2"
                   >
                     {notes[String(current.id)]
                       ? 'Edit your note for this question'

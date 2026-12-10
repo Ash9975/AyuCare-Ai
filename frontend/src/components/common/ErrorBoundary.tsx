@@ -32,9 +32,9 @@ function FriendlyError({
       role="alert"
       className="min-h-[60vh] flex items-center justify-center bg-sage-50 p-6"
     >
-      <div className="max-w-md w-full bg-white border border-sage-200 rounded-2xl p-8 text-center shadow-sm">
-        <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-100 flex items-center justify-center mb-4">
-          <AlertTriangle className="w-7 h-7 text-amber-600" aria-hidden="true" />
+      <div className="max-w-md w-full bg-card border border-sage-200 rounded-2xl p-8 text-center shadow-sm">
+        <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-100 dark:bg-amber-900 flex items-center justify-center mb-4">
+          <AlertTriangle className="w-7 h-7 text-amber-600 dark:text-amber-400" aria-hidden="true" />
         </div>
         <h1 className="font-display text-xl font-bold text-sage-900 mb-2">{title}</h1>
         <p className="text-sm text-sage-600 mb-1">
@@ -74,7 +74,7 @@ function FriendlyError({
         </div>
         <p className="text-xs text-sage-400 mt-6">
           If this keeps happening,{' '}
-          <Link to="/dashboard" className="text-ayurveda-600 hover:underline">
+          <Link to="/dashboard" className="text-ayurveda-600 dark:text-ayurveda-400 hover:underline">
             return to your dashboard
           </Link>{' '}
           and try again later.

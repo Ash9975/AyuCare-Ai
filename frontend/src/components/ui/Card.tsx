@@ -9,9 +9,9 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 export const Card = forwardRef<HTMLDivElement, CardProps>(
   ({ children, variant = 'default', padding = 'md', className = '', ...props }, ref) => {
     const variantClasses = {
-      default: 'bg-white rounded-2xl border border-sage-200 shadow-sm hover:shadow-md transition-shadow duration-200',
-      elevated: 'bg-white rounded-2xl border border-sage-200 shadow-lg shadow-sage-200/50',
-      outlined: 'bg-white rounded-2xl border-2 border-sage-300',
+      default: 'bg-card rounded-2xl border border-sage-200 shadow-sm hover:shadow-md transition-shadow duration-200',
+      elevated: 'bg-card rounded-2xl border border-sage-200 shadow-lg shadow-sage-200/50',
+      outlined: 'bg-card rounded-2xl border-2 border-sage-300',
     };
 
     const paddingClasses = {

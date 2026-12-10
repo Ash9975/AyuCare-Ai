@@ -15,7 +15,7 @@ export function NotFoundPage() {
         <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 flex items-center justify-center mx-auto mb-6">
           <Compass className="w-8 h-8 text-white" />
         </div>
-        <p className="text-sm font-semibold text-ayurveda-600 tracking-wide uppercase mb-2">404</p>
+        <p className="text-sm font-semibold text-ayurveda-600 dark:text-ayurveda-400 tracking-wide uppercase mb-2">404</p>
         <h1 className="font-display text-3xl font-bold text-sage-900 mb-3">Page not found</h1>
         <p className="text-sage-600 mb-8">
           The page you're looking for doesn't exist or may have been moved.
@@ -30,7 +30,7 @@ export function NotFoundPage() {
           </Link>
           <Link
             to="/dashboard"
-            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl font-semibold bg-white text-sage-700 border border-sage-300 hover:bg-sage-50 transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl font-semibold bg-card text-sage-700 border border-sage-300 hover:bg-sage-50 transition-colors"
           >
             Go to Dashboard
           </Link>

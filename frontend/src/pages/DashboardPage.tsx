@@ -3,19 +3,14 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
-import {
-  Sparkles, Brain, Leaf, HeartPulse, BarChart2,
-  Moon, Droplet, Dumbbell, Utensils, Sun,
-  AlertCircle, CheckCircle, Clock, TrendingUp,
-  ArrowRight, MoreHorizontal, Stethoscope, Search, BookOpen,
-  ChevronRight, History, ShieldAlert
-} from 'lucide-react';
+import { Sparkles, Brain, Leaf, HeartPulse, Moon, Droplet, Dumbbell, Utensils, Sun, AlertCircle, CheckCircle, TrendingUp, ArrowRight, MoreHorizontal, Stethoscope, Search, BookOpen, ChevronRight, History, ShieldAlert } from 'lucide-react';
 import { useAuth } from '../app/providers';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import { Avatar } from '../components/ui/Avatar';
 import { DEFAULT_ROUTINE, PLANNER_STORAGE_KEY } from './DailyPlannerPage';
 import { AssessmentSummary } from '../lib/symptomApi';
+import { tileBg, tileInk } from '../lib/palette';
 
 interface PlannerItem {
   id: string;
@@ -233,7 +228,7 @@ export function DashboardPage() {
   return (
     <div className="min-h-screen bg-sage-50">
       {/* Header */}
-      <header className="bg-white border-b border-sage-100 sticky top-0 z-30">
+      <header className="bg-card border-b border-sage-100 sticky top-0 z-30">
         <div className="container-main px-4 py-4">
           <div className="flex items-center justify-between">
             <div>
@@ -267,14 +262,14 @@ export function DashboardPage() {
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">
               Not feeling well? Start here.
             </h2>
-            <p className="text-ayurveda-100 mb-5 leading-relaxed">
+            <p className="text-white mb-5 leading-relaxed">
               Tell us your symptoms, answer a few quick questions, and get possible
               conditions with a plain-English explanation and personalised care
               guidance — with safety screening before anything else.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link to="/symptoms">
-                <Button size="lg" className="bg-white text-ayurveda-700 hover:bg-ayurveda-50">
+                <Button size="lg" className="bg-card text-ayurveda-700 dark:text-ayurveda-300 hover:bg-ayurveda-50 dark:hover:bg-ayurveda-950">
                   <Stethoscope className="w-5 h-5 mr-2" />
                   Check Your Symptoms
                 </Button>
@@ -308,19 +303,19 @@ export function DashboardPage() {
               onClick={() => navigate(action.href)}
               className={`p-4 rounded-2xl border text-left transition-all group ${
                 action.primary
-                  ? 'bg-ayurveda-50 border-ayurveda-200 hover:border-ayurveda-400 sm:col-span-2 lg:col-span-1'
-                  : 'bg-white border-sage-200 hover:border-ayurveda-300 hover:shadow-sm'
+                  ? 'bg-ayurveda-50 dark:bg-ayurveda-950 border-ayurveda-200 dark:border-ayurveda-900 hover:border-ayurveda-400 sm:col-span-2 lg:col-span-1'
+                  : 'bg-card border-sage-200 hover:border-ayurveda-300 dark:hover:border-ayurveda-700 hover:shadow-sm'
               }`}
             >
               <div className="flex items-start justify-between mb-2">
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
                   action.primary ? 'bg-ayurveda-600' : 'bg-sage-100'
                 }`}>
-                  <action.icon className={`w-5 h-5 ${action.primary ? 'text-white' : 'text-ayurveda-600'}`} />
+                  <action.icon className={`w-5 h-5 ${action.primary ? 'text-white' : 'text-ayurveda-600 dark:text-ayurveda-400'}`} />
                 </div>
                 <ArrowRight className="w-4 h-4 text-sage-300 group-hover:text-ayurveda-500 group-hover:translate-x-0.5 transition-all" />
               </div>
-              <p className={`font-semibold mb-0.5 ${action.primary ? 'text-ayurveda-800' : 'text-sage-900'}`}>
+              <p className={`font-semibold mb-0.5 ${action.primary ? 'text-ayurveda-800 dark:text-ayurveda-300' : 'text-sage-900'}`}>
                 {action.title}
               </p>
               <p className="text-sm text-sage-500">{action.description}</p>
@@ -340,20 +335,20 @@ export function DashboardPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
-              className="bg-white rounded-2xl border border-sage-200 p-5 hover:shadow-md transition-shadow"
+              className="bg-card rounded-2xl border border-sage-200 p-5 hover:shadow-md transition-shadow"
             >
               <div className="flex items-start justify-between">
                 <div>
                   <p className="text-sm text-sage-500">{stat.label}</p>
                   <p className="text-2xl font-bold text-sage-900 mt-1">{stat.value}</p>
                 </div>
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center`} style={{ backgroundColor: `var(--${stat.color}-100)` }}>
-                  <stat.icon className="w-5 h-5" style={{ color: `var(--${stat.color}-600)` }} />
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${tileBg(stat.color)}`}>
+                  <stat.icon className={`w-5 h-5 ${tileInk(stat.color)}`} />
                 </div>
               </div>
               <div className="mt-3 flex items-center gap-1 text-xs">
-                <TrendingUp className={`w-3 h-3 ${stat.trend === 'no data' || stat.trend === 'start one' ? 'text-sage-400' : 'text-green-600'}`} />
-                <span className={`${stat.trend === 'no data' || stat.trend === 'start one' ? 'text-sage-400' : 'text-green-600 font-medium'}`}>{stat.trend}</span>
+                <TrendingUp className={`w-3 h-3 ${stat.trend === 'no data' || stat.trend === 'start one' ? 'text-sage-400' : 'text-green-600 dark:text-green-400'}`} />
+                <span className={`${stat.trend === 'no data' || stat.trend === 'start one' ? 'text-sage-400' : 'text-green-600 dark:text-green-400 font-medium'}`}>{stat.trend}</span>
               </div>
             </motion.div>
           ))}
@@ -368,19 +363,19 @@ export function DashboardPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="bg-white rounded-2xl border border-sage-200 overflow-hidden"
+              className="bg-card rounded-2xl border border-sage-200 overflow-hidden"
             >
               <div className="p-5 border-b border-sage-100 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-ayurveda-100 flex items-center justify-center">
-                    <Stethoscope className="w-5 h-5 text-ayurveda-600" />
+                  <div className="w-10 h-10 rounded-xl bg-ayurveda-100 dark:bg-ayurveda-900 flex items-center justify-center">
+                    <Stethoscope className="w-5 h-5 text-ayurveda-600 dark:text-ayurveda-400" />
                   </div>
                   <div>
                     <h2 className="font-semibold text-sage-900">Recent Assessments</h2>
                     <p className="text-sm text-sage-500">Your latest symptom checks</p>
                   </div>
                 </div>
-                <Link to="/symptoms/history" className="text-sm text-ayurveda-600 hover:text-ayurveda-700 font-medium">
+                <Link to="/symptoms/history" className="text-sm text-ayurveda-600 dark:text-ayurveda-400 hover:text-ayurveda-700 dark:hover:text-ayurveda-300 font-medium">
                   View All <ArrowRight className="w-4 h-4 ml-1 inline" />
                 </Link>
               </div>
@@ -388,7 +383,7 @@ export function DashboardPage() {
               <div className="divide-y divide-sage-100">
                 {assessments.length === 0 ? (
                   <div className="p-8 text-center">
-                    <div className="w-16 h-16 rounded-full bg-ayurveda-50 flex items-center justify-center mx-auto mb-3">
+                    <div className="w-16 h-16 rounded-full bg-ayurveda-50 dark:bg-ayurveda-950 flex items-center justify-center mx-auto mb-3">
                       <Stethoscope className="w-8 h-8 text-ayurveda-500" />
                     </div>
                     <p className="text-sage-600 font-medium">No symptom checks yet</p>
@@ -447,19 +442,19 @@ export function DashboardPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15 }}
-              className="bg-white rounded-2xl border border-sage-200 overflow-hidden"
+              className="bg-card rounded-2xl border border-sage-200 overflow-hidden"
             >
               <div className="p-5 border-b border-sage-100 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-ayurveda-100 flex items-center justify-center">
-                    <Sun className="w-5 h-5 text-ayurveda-600" />
+                  <div className="w-10 h-10 rounded-xl bg-ayurveda-100 dark:bg-ayurveda-900 flex items-center justify-center">
+                    <Sun className="w-5 h-5 text-ayurveda-600 dark:text-ayurveda-400" />
                   </div>
                   <div>
                     <h2 className="font-semibold text-sage-900">Today's Dinacharya</h2>
                     <p className="text-sm text-sage-500">Personalized daily routine</p>
                   </div>
                 </div>
-                <Link to="/daily-planner" className="text-sm text-ayurveda-600 hover:text-ayurveda-700 font-medium">
+                <Link to="/daily-planner" className="text-sm text-ayurveda-600 dark:text-ayurveda-400 hover:text-ayurveda-700 dark:hover:text-ayurveda-300 font-medium">
                   View All <ArrowRight className="w-4 h-4 ml-1 inline" />
                 </Link>
               </div>
@@ -483,8 +478,8 @@ export function DashboardPage() {
                     <div className="flex-1">
                       <div className="flex items-center gap-3">
                         <div className={`relative w-8 h-8 rounded-lg flex items-center justify-center`}>
-                            <div className="absolute inset-0" style={{ backgroundColor: `var(--${colorKey}-100)` }} />
-                            <Icon className="w-4 h-4" style={{ color: `var(--${colorKey}-600)` }} />
+                            <div className={`absolute inset-0 ${tileBg(colorKey)}`} />
+                            <Icon className={`w-4 h-4 ${tileInk(colorKey)}`} />
                         </div>
                         <div>
                           <p className="font-medium text-sage-900">{item.activity}</p>
@@ -494,17 +489,17 @@ export function DashboardPage() {
                       <Button
                         variant={item.completed ? 'secondary' : 'ghost'}
                         size="sm"
-                        className={`w-20 ${item.completed ? 'bg-green-100 text-green-700' : ''}`}
+                        className={`w-20 ${item.completed ? 'bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300' : ''}`}
                         onClick={() => toggleRoutineItem(item.id)}
                       >
-                        {item.completed ? <CheckCircle className="w-4 h-4 text-green-600" /> : 'Mark Done'}
+                        {item.completed ? <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-400" /> : 'Mark Done'}
                       </Button>
                     </div>
                   </motion.div>
                   );
                 })}
                 <div className="p-4 text-center">
-                  <Link to="/daily-planner" className="text-ayurveda-600 hover:text-ayurveda-700 font-medium flex items-center justify-center gap-1">
+                  <Link to="/daily-planner" className="text-ayurveda-600 dark:text-ayurveda-400 hover:text-ayurveda-700 dark:hover:text-ayurveda-300 font-medium flex items-center justify-center gap-1">
                     View Full Routine
                     <ArrowRight className="w-4 h-4" />
                   </Link>
@@ -531,10 +526,10 @@ export function DashboardPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 + i * 0.05 }}
                   onClick={() => navigate(action.href)}
-                  className={`p-4 rounded-xl border border-sage-200 bg-white hover:border-ayurveda-300 hover:bg-ayurveda-50 transition-all text-left`}
+                  className={`p-4 rounded-xl border border-sage-200 bg-card hover:border-ayurveda-300 dark:hover:border-ayurveda-700 hover:bg-ayurveda-50 dark:hover:bg-ayurveda-950 transition-all text-left`}
                 >
-                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center mb-2`} style={{ backgroundColor: `var(--${action.color}-100)` }}>
-                    <action.icon className="w-5 h-5" style={{ color: `var(--${action.color}-600)` }} />
+                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center mb-2 ${tileBg(action.color)}`}>
+                    <action.icon className={`w-5 h-5 ${tileInk(action.color)}`} />
                   </div>
                   <p className="text-sm font-medium text-sage-900">{action.label}</p>
                 </motion.button>
@@ -549,18 +544,18 @@ export function DashboardPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.05 }}
-              className="rounded-2xl border border-red-200 bg-red-50 p-5"
+              className="rounded-2xl border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 p-5"
             >
               <div className="flex items-start gap-3">
-                <ShieldAlert className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+                <ShieldAlert className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="font-semibold text-red-800 mb-1">If it's an emergency</h3>
-                  <p className="text-sm text-red-700 mb-3">
+                  <h3 className="font-semibold text-red-800 dark:text-red-200 mb-1">If it's an emergency</h3>
+                  <p className="text-sm text-red-700 dark:text-red-300 mb-3">
                     Severe chest pain, difficulty breathing, confusion, or symptoms
                     that are getting worse fast — seek emergency care now rather
                     than waiting for an assessment.
                   </p>
-                  <Link to="/symptoms" className="text-sm font-medium text-red-700 underline hover:no-underline">
+                  <Link to="/symptoms" className="text-sm font-medium text-red-700 dark:text-red-300 underline hover:no-underline">
                     Check symptoms anyway →
                   </Link>
                 </div>
@@ -572,7 +567,7 @@ export function DashboardPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="bg-white rounded-2xl border border-sage-200"
+              className="bg-card rounded-2xl border border-sage-200"
             >
               <div className="p-5 border-b border-sage-100 flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -584,7 +579,7 @@ export function DashboardPage() {
                     <p className="text-sm text-sage-500">{recommendations.filter(r => r.status === 'active').length} active</p>
                   </div>
                 </div>
-                <Link to="/recommendations" className="text-sm text-ayurveda-600 hover:text-ayurveda-700 font-medium">View All</Link>
+                <Link to="/recommendations" className="text-sm text-ayurveda-600 dark:text-ayurveda-400 hover:text-ayurveda-700 dark:hover:text-ayurveda-300 font-medium">View All</Link>
               </div>
 
               <div className="divide-y divide-sage-100">
@@ -619,7 +614,7 @@ export function DashboardPage() {
                   </motion.div>
                 ))}
                 <div className="p-4 text-center">
-                  <Link to="/recommendations" className="text-ayurveda-600 hover:text-ayurveda-700 font-medium flex items-center justify-center gap-1">
+                  <Link to="/recommendations" className="text-ayurveda-600 dark:text-ayurveda-400 hover:text-ayurveda-700 dark:hover:text-ayurveda-300 font-medium flex items-center justify-center gap-1">
                     View All Recommendations
                     <ArrowRight className="w-4 h-4" />
                   </Link>
@@ -632,19 +627,19 @@ export function DashboardPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="bg-white rounded-2xl border border-sage-200"
+              className="bg-card rounded-2xl border border-sage-200"
             >
               <div className="p-5 border-b border-sage-100 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center">
-                    <AlertCircle className="w-5 h-5 text-red-600" />
+                  <div className="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-900 flex items-center justify-center">
+                    <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400" />
                   </div>
                   <div>
                     <h2 className="font-semibold text-sage-900">Symptom Log</h2>
                     <p className="text-sm text-sage-500">{recentSymptoms.length} this week</p>
                   </div>
                 </div>
-                <Link to="/symptoms" className="text-sm text-ayurveda-600 hover:text-ayurveda-700 font-medium">Check Now</Link>
+                <Link to="/symptoms" className="text-sm text-ayurveda-600 dark:text-ayurveda-400 hover:text-ayurveda-700 dark:hover:text-ayurveda-300 font-medium">Check Now</Link>
               </div>
 
               <div className="divide-y divide-sage-100">
@@ -659,8 +654,8 @@ export function DashboardPage() {
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-red-100 flex items-center justify-center">
-                            <AlertCircle className="w-4 h-4 text-red-600" />
+                          <div className="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-900 flex items-center justify-center">
+                            <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400" />
                           </div>
                           <div>
                             <p className="font-medium text-sage-900">{symptom.symptom_name}</p>
@@ -690,11 +685,11 @@ export function DashboardPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="bg-white rounded-2xl border border-sage-200 p-5"
+              className="bg-card rounded-2xl border border-sage-200 p-5"
             >
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-ayurveda-100 flex items-center justify-center">
-                  <Brain className="w-5 h-5 text-ayurveda-600" />
+                <div className="w-10 h-10 rounded-xl bg-ayurveda-100 dark:bg-ayurveda-900 flex items-center justify-center">
+                  <Brain className="w-5 h-5 text-ayurveda-600 dark:text-ayurveda-400" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-sage-900">Prakriti &amp; Vikriti</h3>

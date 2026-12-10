@@ -10,8 +10,6 @@ import type {
   DetectedCluster,
   SymptomCluster,
   DoshaType,
-  SrotasType,
-  DhatuType,
 } from '../types/ayurveda';
 
 // Re-export types for consumers

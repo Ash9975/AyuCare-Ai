@@ -68,7 +68,7 @@ function SourcesSection({ result }: { result: AssessmentResult }) {
   const sources = result.sources;
   if (!sources) return null;
   return (
-    <div className="mt-6 bg-white rounded-2xl border border-sage-200 p-5">
+    <div className="mt-6 bg-card rounded-2xl border border-sage-200 p-5">
       <div className="flex items-center gap-2.5 mb-2">
         <div className="w-9 h-9 rounded-xl bg-sage-100 flex items-center justify-center">
           <BookOpen className="w-5 h-5 text-sage-600" />
@@ -96,7 +96,7 @@ function SourcesSection({ result }: { result: AssessmentResult }) {
                 Attribution: {f.attribution} · reviewed {f.reviewed_on}
               </p>
               {f.limitation && (
-                <p className="text-xs text-amber-700 mt-0.5">{f.limitation}</p>
+                <p className="text-xs text-amber-700 dark:text-amber-300 mt-0.5">{f.limitation}</p>
               )}
             </li>
           ))}
@@ -111,7 +111,7 @@ function SourcesSection({ result }: { result: AssessmentResult }) {
                 href={ref.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-ayurveda-600 hover:underline"
+                className="font-medium text-ayurveda-600 dark:text-ayurveda-400 hover:underline"
               >
                 {ref.name}
               </a>
@@ -135,7 +135,7 @@ function ConditionCardView({ card, expanded }: { card: ConditionCard; expanded: 
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white rounded-2xl border border-sage-200 overflow-hidden"
+      className="bg-card rounded-2xl border border-sage-200 overflow-hidden"
     >
       <div className="p-5">
         <div className="flex items-start justify-between gap-3 mb-2">
@@ -163,8 +163,8 @@ function ConditionCardView({ card, expanded }: { card: ConditionCard; expanded: 
         <p className="text-sm text-sage-600 mb-3">{card.description}</p>
 
         {/* Why this was considered — always visible, it's the core question */}
-        <div className="p-3 rounded-xl bg-ayurveda-50/60 border border-ayurveda-100 mb-3">
-          <p className="text-xs font-semibold text-ayurveda-700 uppercase tracking-wide mb-1">
+        <div className="p-3 rounded-xl bg-ayurveda-50/60 dark:bg-ayurveda-950/60 border border-ayurveda-100 mb-3">
+          <p className="text-xs font-semibold text-ayurveda-700 dark:text-ayurveda-300 uppercase tracking-wide mb-1">
             Why it was considered
           </p>
           <p className="text-sm text-sage-700">{card.why_considered}</p>
@@ -179,7 +179,7 @@ function ConditionCardView({ card, expanded }: { card: ConditionCard; expanded: 
             {card.supporting_symptoms.length ? (
               <div className="flex flex-wrap gap-1.5">
                 {card.supporting_symptoms.map((s) => (
-                  <span key={s} className="px-2 py-0.5 rounded-full bg-green-50 border border-green-200 text-green-700 text-xs">
+                  <span key={s} className="px-2 py-0.5 rounded-full bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-900 text-green-700 dark:text-green-300 text-xs">
                     {s}
                   </span>
                 ))}
@@ -227,11 +227,11 @@ function ConditionCardView({ card, expanded }: { card: ConditionCard; expanded: 
           <Bullets items={card.next_steps} />
         </Expandable>
         <Expandable title="When to consult a professional" defaultOpen={expanded}>
-          <div className={`p-3 rounded-xl border ${urgent ? 'bg-red-50 border-red-200' : 'bg-sage-50 border-sage-200'}`}>
-            <p className={`font-medium mb-1 ${urgent ? 'text-red-700' : 'text-sage-800'}`}>
+          <div className={`p-3 rounded-xl border ${urgent ? 'bg-red-50 dark:bg-red-950 border-red-200 dark:border-red-900' : 'bg-sage-50 border-sage-200'}`}>
+            <p className={`font-medium mb-1 ${urgent ? 'text-red-700 dark:text-red-300' : 'text-sage-800'}`}>
               {card.when_to_consult.timeframe}
             </p>
-            <p className={urgent ? 'text-red-700 text-sm' : 'text-sage-600 text-sm'}>
+            <p className={urgent ? 'text-red-700 dark:text-red-300 text-sm' : 'text-sage-600 text-sm'}>
               {card.when_to_consult.reason}
             </p>
           </div>
@@ -256,8 +256,8 @@ function CareGuidanceSection({ result }: { result: AssessmentResult }) {
       id="care-guidance"
     >
       <div className="flex items-center gap-2.5 mb-1">
-        <div className="w-9 h-9 rounded-xl bg-green-100 flex items-center justify-center">
-          <Activity className="w-5 h-5 text-green-600" />
+        <div className="w-9 h-9 rounded-xl bg-green-100 dark:bg-green-900 flex items-center justify-center">
+          <Activity className="w-5 h-5 text-green-600 dark:text-green-400" />
         </div>
         <div>
           <h2 className="font-display text-lg font-bold text-sage-900">Care Guidance</h2>
@@ -271,22 +271,22 @@ function CareGuidanceSection({ result }: { result: AssessmentResult }) {
       <div
         className={`mt-4 p-4 rounded-2xl border ${
           evaluation.recommended
-            ? 'bg-amber-50 border-amber-200'
-            : 'bg-green-50 border-green-200'
+            ? 'bg-amber-50 dark:bg-amber-950 border-amber-200 dark:border-amber-900'
+            : 'bg-green-50 dark:bg-green-950 border-green-200 dark:border-green-900'
         }`}
       >
         <div className="flex items-start gap-3">
           {evaluation.recommended ? (
-            <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+            <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
           ) : (
-            <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+            <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
           )}
           <div>
-            <p className={`font-semibold ${evaluation.recommended ? 'text-amber-800' : 'text-green-800'}`}>
+            <p className={`font-semibold ${evaluation.recommended ? 'text-amber-800 dark:text-amber-200' : 'text-green-800 dark:text-green-200'}`}>
               {evaluation.recommended ? 'Consider being evaluated: ' : 'Routine check-up not needed right now: '}
               {evaluation.timeframe}
             </p>
-            <p className={`text-sm mt-0.5 ${evaluation.recommended ? 'text-amber-700' : 'text-green-700'}`}>
+            <p className={`text-sm mt-0.5 ${evaluation.recommended ? 'text-amber-700 dark:text-amber-300' : 'text-green-700 dark:text-green-300'}`}>
               {evaluation.reason}
             </p>
           </div>
@@ -294,15 +294,15 @@ function CareGuidanceSection({ result }: { result: AssessmentResult }) {
       </div>
 
       {/* Urgent-care triggers — always visible, never buried */}
-      <div className="mt-4 p-4 rounded-2xl bg-red-50 border border-red-200">
+      <div className="mt-4 p-4 rounded-2xl bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-900">
         <div className="flex items-center gap-2 mb-2">
-          <ShieldAlert className="w-4 h-4 text-red-600" />
-          <h3 className="font-semibold text-red-800 text-sm">Get urgent care if…</h3>
+          <ShieldAlert className="w-4 h-4 text-red-600 dark:text-red-400" />
+          <h3 className="font-semibold text-red-800 dark:text-red-200 text-sm">Get urgent care if…</h3>
         </div>
         <Bullets items={guidance.urgent_care_triggers} />
       </div>
 
-      <div className="mt-4 bg-white rounded-2xl border border-sage-200 p-5">
+      <div className="mt-4 bg-card rounded-2xl border border-sage-200 p-5">
         <div className="grid md:grid-cols-2 gap-x-8 gap-y-1">
           <div>
             <Expandable title="General information" defaultOpen>
@@ -380,11 +380,11 @@ function AiExplanation({ assessment, onUpdated }: {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.25 }}
-      className="mt-6 bg-white rounded-2xl border border-sage-200 p-5"
+      className="mt-6 bg-card rounded-2xl border border-sage-200 p-5"
     >
       <div className="flex items-center gap-2.5 mb-1">
-        <div className="w-9 h-9 rounded-xl bg-purple-100 flex items-center justify-center">
-          <Sparkles className="w-5 h-5 text-purple-600" />
+        <div className="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900 flex items-center justify-center">
+          <Sparkles className="w-5 h-5 text-purple-600 dark:text-purple-400" />
         </div>
         <div>
           <h2 className="font-display text-lg font-bold text-sage-900">Plain-English Explanation</h2>
@@ -409,7 +409,7 @@ function AiExplanation({ assessment, onUpdated }: {
               : <ChevronRight className="w-4 h-4 text-sage-400" />}
           </button>
           {open && (
-            <div className="mt-3 p-4 rounded-xl border border-sage-200 bg-white">
+            <div className="mt-3 p-4 rounded-xl border border-sage-200 bg-card">
               <div className="text-sm text-sage-700 whitespace-pre-wrap leading-relaxed">
                 {existing.content}
               </div>
@@ -436,7 +436,7 @@ function AiExplanation({ assessment, onUpdated }: {
       )}
 
       {error && (
-        <p role="alert" className="mt-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl p-3">
+        <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-900 rounded-xl p-3">
           {error}
         </p>
       )}
@@ -499,7 +499,7 @@ function FollowupSection({ assessment, onUpdated }: {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.3 }}
-      className="mt-6 bg-white rounded-2xl border border-sage-200 p-5"
+      className="mt-6 bg-card rounded-2xl border border-sage-200 p-5"
     >
       <h2 className="font-display text-lg font-bold text-sage-900 mb-1">How did it go?</h2>
       <p className="text-sm text-sage-500 mb-4">
@@ -535,7 +535,7 @@ function FollowupSection({ assessment, onUpdated }: {
             className={`px-4 py-2 rounded-xl text-sm font-medium border transition-colors disabled:opacity-50 ${
               assessment.outcome === o.id
                 ? 'bg-ayurveda-600 border-ayurveda-600 text-white'
-                : 'bg-white border-sage-200 text-sage-700 hover:border-ayurveda-300 hover:bg-ayurveda-50'
+                : 'bg-card border-sage-200 text-sage-700 hover:border-ayurveda-300 dark:hover:border-ayurveda-700 hover:bg-ayurveda-50 dark:hover:bg-ayurveda-950'
             }`}
           >
             {o.label}
@@ -564,11 +564,11 @@ function FollowupSection({ assessment, onUpdated }: {
           Save notes
         </Button>
         {saved && (
-          <span className="text-sm text-green-600 flex items-center gap-1">
+          <span className="text-sm text-green-600 dark:text-green-400 flex items-center gap-1">
             <CheckCircle className="w-4 h-4" /> Saved
           </span>
         )}
-        {error && <span role="alert" className="text-sm text-red-600">{error}</span>}
+        {error && <span role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</span>}
       </div>
     </motion.section>
   );
@@ -582,7 +582,7 @@ function EscalationPanel({ result }: { result: AssessmentResult }) {
     <motion.div
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="rounded-2xl border-2 border-red-300 bg-red-50 p-6"
+      className="rounded-2xl border-2 border-red-300 dark:border-red-700 bg-red-50 dark:bg-red-950 p-6"
       role="alert"
     >
       <div className="flex items-start gap-3">
@@ -590,20 +590,20 @@ function EscalationPanel({ result }: { result: AssessmentResult }) {
           <AlertTriangle className="w-6 h-6 text-white" />
         </div>
         <div className="flex-1">
-          <h2 className="font-display text-xl font-bold text-red-800 mb-2">
+          <h2 className="font-display text-xl font-bold text-red-800 dark:text-red-200 mb-2">
             {esc.headline}
           </h2>
           <ul className="space-y-2 mb-4">
             {esc.actions.map((action, i) => (
-              <li key={i} className="flex items-start gap-2 text-red-800">
+              <li key={i} className="flex items-start gap-2 text-red-800 dark:text-red-200">
                 <span className="mt-2 w-1.5 h-1.5 rounded-full bg-red-500 flex-shrink-0" />
                 <span className="text-sm font-medium">{action}</span>
               </li>
             ))}
           </ul>
-          {esc.note && <p className="text-sm text-red-700">{esc.note}</p>}
+          {esc.note && <p className="text-sm text-red-700 dark:text-red-300">{esc.note}</p>}
 
-          <div className="mt-4 p-4 rounded-xl bg-white border border-red-200 text-sm text-sage-700">
+          <div className="mt-4 p-4 rounded-xl bg-card border border-red-200 dark:border-red-900 text-sm text-sage-700">
             <p className="font-semibold text-sage-900 mb-1">What was screened</p>
             <ul className="space-y-1">
               {result.safety.alerts.map((a) => (
@@ -615,7 +615,7 @@ function EscalationPanel({ result }: { result: AssessmentResult }) {
             </ul>
           </div>
 
-          <p className="mt-4 text-xs text-red-700">
+          <p className="mt-4 text-xs text-red-700 dark:text-red-300">
             {result.disclaimer}
           </p>
         </div>
@@ -678,7 +678,7 @@ export function SymptomResultPage() {
 
   return (
     <div className="min-h-screen bg-sage-50">
-      <header className="bg-white border-b border-sage-100 sticky top-0 z-30">
+      <header className="bg-card border-b border-sage-100 sticky top-0 z-30">
         <div className="container-main px-4 py-4 flex items-center justify-between gap-4">
           <div>
             <h1 className="font-display text-xl font-bold text-sage-900">
@@ -693,7 +693,7 @@ export function SymptomResultPage() {
                 ? `Assessed ${new Date(assessment.created_at).toLocaleString()}`
                 : ''}
               {' · '}
-              <Link to="/symptoms/history" className="text-ayurveda-600 hover:underline">
+              <Link to="/symptoms/history" className="text-ayurveda-600 dark:text-ayurveda-400 hover:underline">
                 Previous assessments
               </Link>
             </p>
@@ -708,7 +708,7 @@ export function SymptomResultPage() {
 
       <main className="container-main px-4 py-6 max-w-4xl">
         {!result ? (
-          <div className="p-6 rounded-2xl bg-white border border-sage-200 text-sage-600">
+          <div className="p-6 rounded-2xl bg-card border border-sage-200 text-sage-600">
             This assessment has no stored result.
           </div>
         ) : escalated ? (
@@ -719,7 +719,7 @@ export function SymptomResultPage() {
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white rounded-2xl border border-sage-200 p-5 mb-4"
+              className="bg-card rounded-2xl border border-sage-200 p-5 mb-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="min-w-0">
@@ -763,7 +763,7 @@ export function SymptomResultPage() {
               </div>
 
               {result.safety.decision !== 'routine' && (
-                <div className="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-2 text-sm text-amber-800">
+                <div className="mt-4 p-3 rounded-xl bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-900 flex items-start gap-2 text-sm text-amber-800 dark:text-amber-200">
                   <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0" />
                   <span>
                     Screening raised {result.safety.alerts.length} thing
@@ -784,16 +784,16 @@ export function SymptomResultPage() {
             {/* We deliberately declined to rank — say so before anything
                 that could be mistaken for a result is shown. */}
             {insufficient && result.insufficiency && (
-              <div className="mb-4 p-5 rounded-2xl bg-amber-50 border border-amber-200">
-                <p className="font-semibold text-amber-900 flex items-center gap-2 mb-2">
+              <div className="mb-4 p-5 rounded-2xl bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-900">
+                <p className="font-semibold text-amber-900 dark:text-amber-100 flex items-center gap-2 mb-2">
                   <AlertTriangle className="w-4 h-4 flex-shrink-0" />
                   No conditions were ranked for this check
                 </p>
-                <p className="text-sm text-amber-800 leading-relaxed">
+                <p className="text-sm text-amber-800 dark:text-amber-200 leading-relaxed">
                   {result.insufficiency.message}
                 </p>
                 {result.insufficiency.suggested_labels.length > 0 && (
-                  <p className="text-sm text-amber-800 mt-3">
+                  <p className="text-sm text-amber-800 dark:text-amber-200 mt-3">
                     Only if you genuinely have them, adding any of these would
                     help narrow it down:{' '}
                     <span className="font-medium">
@@ -802,7 +802,7 @@ export function SymptomResultPage() {
                     .
                   </p>
                 )}
-                <p className="text-xs text-amber-700 mt-3 leading-relaxed">
+                <p className="text-xs text-amber-700 dark:text-amber-300 mt-3 leading-relaxed">
                   {result.insufficiency.note}
                 </p>
               </div>

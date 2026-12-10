@@ -3,10 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import {
-  Search, Plus, X, AlertTriangle, ArrowRight, ArrowLeft,
-  Stethoscope, ChevronDown, Loader2, Info,
-} from 'lucide-react';
+import { Search, X, AlertTriangle, ArrowRight, ArrowLeft, Stethoscope, ChevronDown, Loader2, Info } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
 import {
@@ -146,7 +143,7 @@ export function SymptomCheckPage() {
   return (
     <div className="min-h-screen bg-sage-50">
       {/* Header with step indicator */}
-      <header className="bg-white border-b border-sage-100 sticky top-0 z-30">
+      <header className="bg-card border-b border-sage-100 sticky top-0 z-30">
         <div className="container-main px-4 py-4">
           <div className="flex items-center justify-between gap-4">
             <div>
@@ -171,7 +168,7 @@ export function SymptomCheckPage() {
                         active
                           ? 'px-3 py-1 rounded-full bg-ayurveda-600 text-white font-medium'
                           : done
-                            ? 'px-3 py-1 rounded-full bg-ayurveda-50 text-ayurveda-700 font-medium'
+                            ? 'px-3 py-1 rounded-full bg-ayurveda-50 dark:bg-ayurveda-950 text-ayurveda-700 dark:text-ayurveda-300 font-medium'
                             : 'px-3 py-1 rounded-full bg-sage-100 text-sage-500 font-medium'
                       }
                     >
@@ -189,7 +186,7 @@ export function SymptomCheckPage() {
         {error && (
           <div
             role="alert"
-            className="mb-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-start gap-2"
+            className="mb-4 p-4 rounded-xl bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-900 text-red-700 dark:text-red-300 text-sm flex items-start gap-2"
           >
             <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0" />
             <span>{error}</span>
@@ -199,7 +196,7 @@ export function SymptomCheckPage() {
         {previewNotes.map((note) => (
           <div
             key={note}
-            className="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm flex items-start gap-2"
+            className="mb-4 p-3 rounded-xl bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-200 text-sm flex items-start gap-2"
           >
             <Info className="w-4 h-4 mt-0.5 flex-shrink-0" />
             <span>{note}</span>
@@ -210,7 +207,7 @@ export function SymptomCheckPage() {
         {step === 'symptoms' && (
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
             {/* Selected symptoms */}
-            <div className="bg-white rounded-2xl border border-sage-200 p-5 mb-4">
+            <div className="bg-card rounded-2xl border border-sage-200 p-5 mb-4">
               <h2 className="font-semibold text-sage-900 mb-1">What are you feeling?</h2>
               <p className="text-sm text-sage-500 mb-4">
                 Pick from the list below, or type it in your own words.
@@ -221,13 +218,13 @@ export function SymptomCheckPage() {
                   {selected.map((key) => (
                     <span
                       key={key}
-                      className="inline-flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-full bg-ayurveda-50 border border-ayurveda-200 text-ayurveda-800 text-sm font-medium"
+                      className="inline-flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-full bg-ayurveda-50 dark:bg-ayurveda-950 border border-ayurveda-200 dark:border-ayurveda-900 text-ayurveda-800 dark:text-ayurveda-300 text-sm font-medium"
                     >
                       {selectedLabels[key] || key}
                       <button
                         onClick={() => removeSymptom(key)}
                         aria-label={`Remove ${selectedLabels[key] || key}`}
-                        className="p-0.5 rounded-full hover:bg-ayurveda-100"
+                        className="p-0.5 rounded-full hover:bg-ayurveda-100 dark:hover:bg-ayurveda-900"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -263,7 +260,7 @@ export function SymptomCheckPage() {
             </div>
 
             {/* Symptom catalog grouped by category */}
-            <div className="bg-white rounded-2xl border border-sage-200 overflow-hidden">
+            <div className="bg-card rounded-2xl border border-sage-200 overflow-hidden">
               {!catalog ? (
                 <div className="p-8 text-center text-sage-500 flex items-center justify-center gap-2">
                   <Loader2 className="w-4 h-4 animate-spin" /> Loading symptoms…
@@ -304,7 +301,7 @@ export function SymptomCheckPage() {
                                 className={
                                   on
                                     ? 'px-3 py-1.5 rounded-full bg-ayurveda-600 text-white text-sm font-medium flex items-center gap-1.5'
-                                    : 'px-3 py-1.5 rounded-full bg-sage-100 text-sage-700 text-sm hover:bg-ayurveda-50 hover:text-ayurveda-700 flex items-center gap-1.5'
+                                    : 'px-3 py-1.5 rounded-full bg-sage-100 text-sage-700 text-sm hover:bg-ayurveda-50 dark:hover:bg-ayurveda-950 hover:text-ayurveda-700 dark:hover:text-ayurveda-300 flex items-center gap-1.5'
                                 }
                               >
                                 {on && <X className="w-3 h-3" />}
@@ -340,8 +337,8 @@ export function SymptomCheckPage() {
               <div
                 className={`mb-4 p-4 rounded-xl border flex items-start gap-3 ${
                   previewSafety.blocked
-                    ? 'bg-red-50 border-red-200 text-red-800'
-                    : 'bg-amber-50 border-amber-200 text-amber-800'
+                    ? 'bg-red-50 dark:bg-red-950 border-red-200 dark:border-red-900 text-red-800 dark:text-red-200'
+                    : 'bg-amber-50 dark:bg-amber-950 border-amber-200 dark:border-amber-900 text-amber-800 dark:text-amber-200'
                 }`}
               >
                 <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5" />
@@ -366,7 +363,7 @@ export function SymptomCheckPage() {
               </div>
             )}
 
-            <div className="bg-white rounded-2xl border border-sage-200 p-5 mb-4">
+            <div className="bg-card rounded-2xl border border-sage-200 p-5 mb-4">
               <h2 className="font-semibold text-sage-900 mb-1">A few quick questions</h2>
               <p className="text-sm text-sage-500 mb-1">
                 Tap an answer for each. These shape how your symptoms are interpreted.
@@ -399,7 +396,7 @@ export function SymptomCheckPage() {
                               className={
                                 on
                                   ? 'px-4 py-2 rounded-xl bg-ayurveda-600 text-white text-sm font-medium'
-                                  : 'px-4 py-2 rounded-xl bg-sage-100 text-sage-700 text-sm hover:bg-ayurveda-50 hover:text-ayurveda-700'
+                                  : 'px-4 py-2 rounded-xl bg-sage-100 text-sage-700 text-sm hover:bg-ayurveda-50 dark:hover:bg-ayurveda-950 hover:text-ayurveda-700 dark:hover:text-ayurveda-300'
                               }
                             >
                               {opt.label}
@@ -427,7 +424,7 @@ export function SymptomCheckPage() {
         {/* ================================================== STEP 3 */}
         {step === 'review' && (
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="bg-white rounded-2xl border border-sage-200 p-5 mb-4">
+            <div className="bg-card rounded-2xl border border-sage-200 p-5 mb-4">
               <h2 className="font-semibold text-sage-900 mb-4">Ready to check</h2>
 
               <div className="mb-4">

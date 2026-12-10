@@ -26,7 +26,7 @@ export function LoadingSpinner({
       {...props}
     >
       <svg
-        className={clsx('animate-spin text-ayurveda-600', sizeClasses[size])}
+        className={clsx('animate-spin text-ayurveda-600 dark:text-ayurveda-400', sizeClasses[size])}
         viewBox="0 0 24 24"
         fill="none"
         aria-hidden="true"

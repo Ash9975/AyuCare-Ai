@@ -60,6 +60,18 @@ class ApiClient:
             path, data=data, headers=self._headers(), **kwargs
         )
 
+    def patch(self, path: str, body=None, **kwargs):
+        data = None if body is None else json.dumps(body)
+        return self._client.patch(
+            path, data=data, headers=self._headers(), **kwargs
+        )
+
+    def delete(self, path: str, body=None, **kwargs):
+        data = None if body is None else json.dumps(body)
+        return self._client.delete(
+            path, data=data, headers=self._headers(), **kwargs
+        )
+
     @staticmethod
     def json(response) -> dict:
         return json.loads(response.data.decode("utf-8") or "{}")

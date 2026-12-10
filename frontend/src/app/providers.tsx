@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { Toaster } from 'react-hot-toast';
 import { ThemeProvider } from 'next-themes';
+import { loadDisplayPreferences } from '../lib/displayPrefs';
 
 export interface AuthUser {
   id: number;
@@ -212,19 +213,36 @@ const queryClient = new QueryClient({
   },
 });
 
+/**
+ * Applies the saved display preferences (compact layout, motion on/off) to
+ * <html> as soon as the app boots, and refreshes them from the account.
+ * Kept out of AuthProvider so an anonymous visitor still gets the cached copy.
+ */
+function DisplayPrefsLoader() {
+  useEffect(() => {
+    void loadDisplayPreferences();
+  }, []);
+  return null;
+}
+
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <DisplayPrefsLoader />
           {children}
           <Toaster
             position="top-right"
             toastOptions={{
               duration: 4000,
               style: {
-                background: '#3c3d31',
-                color: '#fefcf8',
+                // Theme tokens so the toaster follows light/dark like every
+                // other surface instead of staying charcoal in both themes.
+                background: 'rgb(var(--c-card))',
+                color: 'rgb(var(--c-sage-900))',
+                border: '1px solid rgb(var(--c-sage-200))',
+                boxShadow: '0 10px 20px -8px rgb(20 21 15 / 0.25)',
                 borderRadius: '0.75rem',
                 padding: '1rem',
               },

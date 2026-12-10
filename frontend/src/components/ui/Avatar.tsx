@@ -43,7 +43,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
 
     // Fallback avatar
     const bgColors = [
-      'bg-ayurveda-100 text-ayurveda-700',
+      'bg-ayurveda-100 dark:bg-ayurveda-900 text-ayurveda-700 dark:text-ayurveda-300',
       'bg-dosha-vata/10 text-dosha-vata',
       'bg-dosha-pitta/10 text-dosha-pitta',
       'bg-dosha-kapha/10 text-dosha-kapha',

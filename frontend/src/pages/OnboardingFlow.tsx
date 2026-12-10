@@ -1,11 +1,11 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
-  ArrowRight, ArrowLeft, Target, Brain, Heart, Leaf, Zap, Droplet, Flame,
-  CheckCircle, AlertCircle, Loader2, Scale, Ruler, Weight, Moon, Sun,
+  ArrowRight, ArrowLeft, Target, Brain, Heart, Leaf, Zap,
+  CheckCircle, AlertCircle, Loader2, Weight, Moon, Sun,
   Utensils, Dumbbell, Bed, GlassWater, Sparkles, User, Shield, Globe
 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
@@ -13,7 +13,6 @@ import { useAuth } from '../app/providers';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { Card } from '../components/ui/Card';
-import { Badge } from '../components/ui/Badge';
 import { toast } from 'react-hot-toast';
 
 type OnboardingStep = 'welcome' | 'basics' | 'health-goals' | 'conditions' | 'preferences' | 'complete';
@@ -122,7 +121,6 @@ export function OnboardingFlow() {
     handleSubmit,
     watch,
     setValue,
-    getValues,
     formState: { errors },
   } = useForm<OnboardingData>({
     defaultValues: {
@@ -171,44 +169,123 @@ export function OnboardingFlow() {
     }
   };
 
+  /**
+   * One place for authenticated JSON calls so every failure surfaces a real
+   * server message instead of a generic toast.
+   */
+  const apiCall = async (url: string, method: string, body?: unknown) => {
+    const res = await fetch(url, {
+      method,
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${localStorage.getItem('access_token')}`,
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    const payload = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const detail = typeof payload.detail === 'string' ? payload.detail : null;
+      throw new Error(detail || payload.message || `${method} ${url} failed (${res.status})`);
+    }
+    return payload;
+  };
+
   const onSubmit = async (data: OnboardingData) => {
     setIsLoading(true);
     try {
-      // Submit health profile
-      const response = await fetch('/api/users/me/health-assessment', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${localStorage.getItem('access_token')}`,
-        },
-        body: JSON.stringify({
-          prakriti: { vata: 33, pitta: 33, kapha: 34 },
-          vikriti: { vata: 33, pitta: 33, kapha: 34 },
-          lifestyle: {
-            date_of_birth: data.date_of_birth,
-            gender: data.gender,
-            height_cm: data.height_cm,
-            weight_kg: data.weight_kg,
-            diet_type: data.diet_type,
-            exercise_frequency: data.exercise_frequency,
-            sleep_hours: data.sleep_hours,
-            stress_level: data.stress_level,
-          },
+      // 1. Account basics.
+      if (data.name?.trim()) {
+        await apiCall('/api/users/me', 'PATCH', { name: data.name.trim() });
+      }
+
+      // 2. Health profile. Prakriti/vikriti are deliberately NOT sent here:
+      //    onboarding never asks the constitution questions, so writing
+      //    invented numbers would poison the profile. Those scores only come
+      //    from the guided assessment at /assessment.
+      const lifestyle = {
+        date_of_birth: data.date_of_birth ? `${data.date_of_birth}T00:00:00` : undefined,
+        gender: data.gender,
+        height_cm: data.height_cm,
+        weight_kg: data.weight_kg,
+        diet_type: data.diet_type,
+        exercise_frequency: data.exercise_frequency,
+        sleep_hours: data.sleep_hours,
+        stress_level: data.stress_level,
+      };
+      const existing = await apiCall('/api/users/me/health-profile', 'GET');
+      if (existing?.health_profile) {
+        await apiCall('/api/users/me/health-profile', 'PATCH', lifestyle);
+      } else {
+        await apiCall('/api/users/me/health-profile', 'POST', lifestyle);
+      }
+
+      // 3. Health history — every row the user typed becomes a real record.
+      //    A single bad row must not throw away the rest of the form, so
+      //    failures are collected and reported after the save.
+      const skipped: string[] = [];
+      const saveAll = async (
+        rows: Array<Record<string, string>>,
+        url: string,
+        label: (row: Record<string, string>) => string,
+        build: (row: Record<string, string>) => Record<string, unknown>,
+      ) => {
+        for (const row of rows) {
+          try {
+            await apiCall(url, 'POST', build(row));
+          } catch {
+            skipped.push(label(row));
+          }
+        }
+      };
+
+      await saveAll(
+        data.conditions as unknown as Array<Record<string, string>>,
+        '/api/users/me/conditions',
+        (row) => `condition “${row.name}”`,
+        (row) => ({
+          name: row.name.trim(),
+          severity: row.severity,
+          ...(row.diagnosed_date ? { diagnosed_date: `${row.diagnosed_date}T00:00:00` } : {}),
         }),
+      );
+      await saveAll(
+        data.allergies as unknown as Array<Record<string, string>>,
+        '/api/users/me/allergies',
+        (row) => `allergy “${row.allergen}”`,
+        (row) => ({ allergen: row.allergen.trim(), severity: row.severity }),
+      );
+      await saveAll(
+        data.medications as unknown as Array<Record<string, string>>,
+        '/api/users/me/medications',
+        (row) => `medication “${row.name}”`,
+        (row) => ({
+          name: row.name.trim(),
+          // MedicationCreate has no free-text "dosage" field; instructions is
+          // the one that keeps "500mg twice daily" verbatim instead of
+          // silently dropping it.
+          ...(row.dosage?.trim() ? { instructions: row.dosage.trim() } : {}),
+        }),
+      );
+
+      // 4. Goals, focus areas and language live in the preferences record.
+      await apiCall('/api/users/me/preferences', 'PATCH', {
+        language: data.language,
+        focus_areas: data.focus_areas,
+        wellness_goals: data.wellness_goals.map((id) => ({
+          id,
+          label: WELLNESS_GOALS.find((goal) => goal.id === id)?.label ?? id,
+        })),
       });
 
-      // Consume the response body: leaving it unread lets Chromium cancel the
-      // stream after navigation and report a spurious net::ERR_ABORTED.
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.message || 'Failed to save profile');
-
-      // Submit conditions, allergies, medications
-      // In production, batch these requests
-
       await refreshUser();
-      toast.success('Profile completed! Welcome to AyuCare.');
-      navigate('/dashboard');
+      if (skipped.length > 0) {
+        toast(`Saved, but these items were rejected: ${skipped.join(', ')}`, { icon: '⚠️' });
+      } else {
+        toast.success('Profile saved.');
+      }
+      setCurrentStep('complete');
     } catch (error) {
+      // Stay on the step so nothing the user typed is lost.
       toast.error(error instanceof Error ? error.message : 'Failed to complete onboarding');
     } finally {
       setIsLoading(false);
@@ -278,7 +355,7 @@ export function OnboardingFlow() {
 
       {/* Step Indicator */}
       <div className="fixed top-6 left-6 right-6 z-30 flex justify-center">
-        <div className="flex items-center gap-1 bg-white/80 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg border border-sage-100">
+        <div className="flex items-center gap-1 bg-card/80 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg border border-sage-100">
           {['welcome', 'basics', 'health-goals', 'conditions', 'preferences', 'complete'].map((step, i) => {
             const isActive = i === getStepIndex(currentStep);
             const isCompleted = completedSteps.has(step as OnboardingStep);
@@ -290,7 +367,7 @@ export function OnboardingFlow() {
                 className="flex items-center gap-1"
               >
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
-                  isActive ? 'bg-ayurveda-500 text-white' :
+                  isActive ? 'bg-ayurveda-600 text-white' :
                   isCompleted ? 'bg-green-500 text-white' :
                   'bg-sage-200 text-sage-500'
                 }`}>
@@ -324,10 +401,10 @@ export function OnboardingFlow() {
             exit={{ opacity: 0, y: 20 }}
             className="text-center mb-8"
           >
-            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 bg-ayurveda-100">
+            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 bg-ayurveda-100 dark:bg-ayurveda-900">
               {(() => {
                 const IconComponent = STEP_CONFIG[currentStep].icon;
-                return <IconComponent className="w-7 h-7 text-ayurveda-600" />;
+                return <IconComponent className="w-7 h-7 text-ayurveda-600 dark:text-ayurveda-400" />;
               })()}
             </div>
             <h1 className="font-display text-2xl font-bold text-sage-900">{STEP_CONFIG[currentStep].title}</h1>
@@ -362,7 +439,7 @@ export function OnboardingFlow() {
                       { icon: Dumbbell, text: 'Daily lifestyle routines (Dinacharya)' },
                     ].map((item, i) => (
                       <div key={i} className="flex items-center gap-3 p-3 bg-sage-50 rounded-xl">
-                        <item.icon className="w-5 h-5 text-ayurveda-600" />
+                        <item.icon className="w-5 h-5 text-ayurveda-600 dark:text-ayurveda-400" />
                         <span className="text-sm text-sage-700">{item.text}</span>
                       </div>
                     ))}
@@ -384,7 +461,9 @@ export function OnboardingFlow() {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-5"
               >
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+                {/* No <form onSubmit>: submitting here would fire the final
+                    save. Validation happens in nextStep via handleSubmit. */}
+                <div className="space-y-5">
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div className="space-y-2">
                       <label className="label">Full Name</label>
@@ -418,8 +497,8 @@ export function OnboardingFlow() {
                           whileTap={{ scale: 0.95 }}
                           className={`p-4 rounded-xl border-2 text-center transition-all ${
                             watch('gender') === option.value
-                              ? 'border-ayurveda-500 bg-ayurveda-50'
-                              : 'border-sage-200 hover:border-ayurveda-300'
+                              ? 'border-ayurveda-500 bg-ayurveda-50 dark:bg-ayurveda-950'
+                              : 'border-sage-200 hover:border-ayurveda-300 dark:hover:border-ayurveda-700'
                           }`}
                         >
                           <span className="text-2xl block mb-1">{option.icon}</span>
@@ -454,7 +533,7 @@ export function OnboardingFlow() {
                     Continue
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
-                </form>
+                </div>
               </motion.div>
             )}
 
@@ -491,7 +570,7 @@ export function OnboardingFlow() {
                         }`}
                       >
                         <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--dosha-vata)' }}>
-                          <goal.icon className="w-5 h-5 text-white" />
+                          <goal.icon className="w-5 h-5 text-on" />
                         </div>
                         <div>
                           <p className="font-medium text-sage-900">{goal.label}</p>
@@ -526,7 +605,7 @@ export function OnboardingFlow() {
                         }`}
                       >
                         <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'var(--dosha-kapha)' }}>
-                          <focus.icon className="w-5 h-5 text-white" />
+                          <focus.icon className="w-5 h-5 text-on" />
                         </div>
                         <div>
                           <p className="font-medium text-sage-900">{focus.label}</p>
@@ -603,7 +682,7 @@ export function OnboardingFlow() {
                             />
                           </div>
                         </div>
-                        <Button variant="ghost" size="sm" onClick={() => removeCondition(index)} className="text-red-600">
+                        <Button variant="ghost" size="sm" onClick={() => removeCondition(index)} className="text-red-600 dark:text-red-400">
                           <AlertCircle className="w-4 h-4" />
                         </Button>
                       </motion.div>
@@ -620,7 +699,7 @@ export function OnboardingFlow() {
                 <Card variant="outlined" padding="lg">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="font-semibold text-sage-900 flex items-center gap-2">
-                      <AlertCircle className="w-5 h-5 text-amber-600" />
+                      <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400" />
                       Allergies & Sensitivities
                     </h3>
                     <Button variant="ghost" size="sm" onClick={addAllergy}>
@@ -652,7 +731,7 @@ export function OnboardingFlow() {
                             <option value="anaphylactic">Anaphylactic</option>
                           </select>
                         </div>
-                        <Button variant="ghost" size="sm" onClick={() => removeAllergy(index)} className="text-red-600">
+                        <Button variant="ghost" size="sm" onClick={() => removeAllergy(index)} className="text-red-600 dark:text-red-400">
                           <AlertCircle className="w-4 h-4" />
                         </Button>
                       </motion.div>
@@ -696,7 +775,7 @@ export function OnboardingFlow() {
                             placeholder="Dosage (e.g., 500mg twice daily)"
                           />
                         </div>
-                        <Button variant="ghost" size="sm" onClick={() => removeMedication(index)} className="text-red-600">
+                        <Button variant="ghost" size="sm" onClick={() => removeMedication(index)} className="text-red-600 dark:text-red-400">
                           <AlertCircle className="w-4 h-4" />
                         </Button>
                       </motion.div>
@@ -786,7 +865,7 @@ export function OnboardingFlow() {
 
                   <Card variant="outlined" padding="lg">
                     <h3 className="font-semibold text-sage-900 mb-4 flex items-center gap-2">
-                      <Globe className="w-5 h-5 text-ayurveda-600" />
+                      <Globe className="w-5 h-5 text-ayurveda-600 dark:text-ayurveda-400" />
                       Language Preference
                     </h3>
                     <select {...register('language')} className="input">
@@ -822,7 +901,9 @@ export function OnboardingFlow() {
 
                 <h2 className="font-display text-3xl font-bold text-sage-900">You're All Set!</h2>
                 <p className="text-sage-600 max-w-md mx-auto">
-                  Your AyuCare profile is complete. We've personalized your wellness experience based on your constitution, goals, and health history.
+                  Your details, goals and health history are saved to your
+                  account. Take the constitution assessment whenever you want
+                  Prakriti &amp; Vikriti insights on top of this.
                 </p>
 
                 <Card variant="elevated" padding="lg" className="max-w-md mx-auto">
@@ -836,8 +917,8 @@ export function OnboardingFlow() {
                       'Set up daily reminders and tracking',
                     ].map((item, i) => (
                       <div key={i} className="flex items-center gap-3 p-3 bg-sage-50 rounded-xl">
-                        <div className="w-8 h-8 rounded-lg bg-ayurveda-100 flex items-center justify-center">
-                          <CheckCircle className="w-4 h-4 text-ayurveda-600" />
+                        <div className="w-8 h-8 rounded-lg bg-ayurveda-100 dark:bg-ayurveda-900 flex items-center justify-center">
+                          <CheckCircle className="w-4 h-4 text-ayurveda-600 dark:text-ayurveda-400" />
                         </div>
                         <span className="text-sm text-sage-700">{item}</span>
                       </div>

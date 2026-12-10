@@ -1,13 +1,39 @@
 'use client';
 
-import { ReactNode, useState } from 'react';
-import { Outlet, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, Home, Stethoscope, Brain, Leaf, User, Settings, LogOut, ChevronDown, Bell, Moon, Sun, BarChart2, BookOpen, HeartPulse, Sparkles, Target, History } from 'lucide-react';
+import { ReactNode, useEffect, useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { Menu, X, Home, Stethoscope, Brain, Leaf, User, Settings, LogOut, ChevronDown, Moon, Sun, BarChart2, HeartPulse, Sparkles, History } from 'lucide-react';
 import { clsx } from 'clsx';
+import { useTheme } from 'next-themes';
 import { useAuth } from '../../app/providers';
-import { Button } from '../ui/Button';
 import { Avatar } from '../ui/Avatar';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from '../ui/DropdownMenu';
+
+/**
+ * Shared Sun/Moon button. next-themes persists the choice and falls back to
+ * the OS preference while the theme is still "system".
+ */
+function ThemeToggle({ className }: { className?: string }) {
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const isDark = mounted && resolvedTheme === 'dark';
+
+  return (
+    <button
+      type="button"
+      className={clsx(
+        'p-2 text-sage-500 hover:text-sage-700 rounded-lg hover:bg-sage-100 focus-visible:ring-2 focus-visible:ring-ayurveda-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card',
+        className,
+      )}
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
+      aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+      title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+    >
+      {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+    </button>
+  );
+}
 
 // Symptom recognition is the product's core flow, so it leads the nav.
 // Prakriti/Vikriti stays available but sits further down as a secondary
@@ -27,7 +53,6 @@ export function Layout({ children }: { children: ReactNode }) {
   const { user, logout } = useAuth();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-sage-50">
@@ -43,7 +68,7 @@ export function Layout({ children }: { children: ReactNode }) {
       {/* Sidebar */}
       <aside
         className={clsx(
-          'fixed lg:left-0 top-0 z-50 h-full w-64 bg-white border-r border-sage-200 transform transition-transform duration-300 ease-out',
+          'fixed lg:left-0 top-0 z-50 h-full w-64 bg-card border-r border-sage-200 transform transition-transform duration-300 ease-out',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         )}
         aria-label="Main navigation"
@@ -82,12 +107,12 @@ export function Layout({ children }: { children: ReactNode }) {
                   className={clsx(
                     'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200',
                     isActive
-                      ? 'bg-ayurveda-50 text-ayurveda-700'
+                      ? 'bg-ayurveda-50 dark:bg-ayurveda-950 text-ayurveda-700 dark:text-ayurveda-300'
                       : 'text-sage-600 hover:bg-sage-50 hover:text-sage-900'
                   )}
                   aria-current={isActive ? 'page' : undefined}
                 >
-                  <item.icon className={clsx('w-5 h-5 flex-shrink-0', isActive ? 'text-ayurveda-600' : 'text-sage-400')} />
+                  <item.icon className={clsx('w-5 h-5 flex-shrink-0', isActive ? 'text-ayurveda-600 dark:text-ayurveda-400' : 'text-sage-400')} />
                   {item.name}
                 </NavLink>
               );
@@ -110,7 +135,7 @@ export function Layout({ children }: { children: ReactNode }) {
       {/* Main content */}
       <div className="lg:ml-64 min-h-screen">
         {/* Top header */}
-        <header className="sticky top-0 z-30 bg-white/80 backdrop-blur-sm border-b border-sage-100">
+        <header className="sticky top-0 z-30 bg-card/80 backdrop-blur-sm border-b border-sage-100">
           <div className="flex items-center justify-between h-16 px-4 lg:px-6">
             {/* Mobile menu button */}
             <button
@@ -130,16 +155,8 @@ export function Layout({ children }: { children: ReactNode }) {
 
             {/* Right side actions */}
             <div className="flex items-center gap-3">
-              {/* Notifications */}
-              <button className="relative p-2 text-sage-500 hover:text-sage-700 rounded-lg hover:bg-sage-100" aria-label="Notifications">
-                <Bell className="w-5 h-5" />
-                <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full" />
-              </button>
-
-              {/* Theme toggle */}
-              <button className="p-2 text-sage-500 hover:text-sage-700 rounded-lg hover:bg-sage-100" aria-label="Toggle theme">
-                <Moon className="w-5 h-5" />
-              </button>
+              {/* Theme toggle — persisted by next-themes across reloads */}
+              <ThemeToggle />
 
               {/* User menu */}
               <DropdownMenu>
@@ -173,7 +190,7 @@ export function Layout({ children }: { children: ReactNode }) {
                     </NavLink>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={() => logout()} className="text-red-600 focus:text-red-600">
+                  <DropdownMenuItem onClick={() => logout()} className="text-red-600 dark:text-red-400 focus:text-red-600 dark:focus:text-red-400">
                     <LogOut className="w-4 h-4 mr-2" />
                     Sign out
                   </DropdownMenuItem>
@@ -215,26 +232,4 @@ function getPageTitle(pathname: string): string {
     }
   }
   return 'AyuCare';
-}
-
-export function AuthLayout({ children }: { children: ReactNode }) {
-  return (
-    <div className="min-h-screen bg-sage-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-ayurveda-500 to-ayurveda-700 flex items-center justify-center mx-auto mb-4">
-            <Leaf className="w-8 h-8 text-white" />
-          </div>
-          <h1 className="font-display text-2xl font-bold text-sage-900">AyuCare</h1>
-          <p className="text-sage-600 mt-1">Your Ayurvedic Wellness Companion</p>
-        </div>
-        <div className="bg-white rounded-2xl border border-sage-200 shadow-sm p-6 sm:p-8">
-          {children}
-        </div>
-        <p className="text-center text-sm text-sage-500 mt-6">
-          © 2024 AyuCare. Not a substitute for professional medical advice.
-        </p>
-      </div>
-    </div>
-  );
 }

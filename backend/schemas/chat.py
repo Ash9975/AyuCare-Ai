@@ -26,6 +26,16 @@ class ConversationCreate(BaseModel):
     initial_context: Optional[Dict[str, Any]] = None
 
 
+class ConversationUpdate(BaseModel):
+    """Update conversation request (rename / status change).
+
+    All fields optional: the API only applies the keys that were sent, so a
+    rename never wipes a title it was not asked to touch.
+    """
+    title: Optional[str] = Field(None, min_length=1, max_length=500)
+    status: Optional[ConversationStatus] = None
+
+
 class ConversationResponse(BaseModel):
     """Conversation response."""
     id: int

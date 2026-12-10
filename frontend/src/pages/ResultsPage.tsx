@@ -63,11 +63,11 @@ function ScoreBars({ scores, highlight, showBadge }: {
           <div
             key={key}
             className={clsx(
-              'rounded-xl border-2 p-3 text-center bg-white',
+              'rounded-xl border-2 p-3 text-center bg-card',
               isHighlight ? `${meta.ring} shadow-sm` : 'border-sage-200'
             )}
           >
-            <span className={clsx('w-8 h-8 rounded-lg mx-auto mb-2 flex items-center justify-center text-white', meta.color)}>
+            <span className={clsx('w-8 h-8 rounded-lg mx-auto mb-2 flex items-center justify-center text-on', meta.color)}>
               <Icon className="w-4 h-4" />
             </span>
             <div className="text-2xl font-bold text-sage-900">{pct}%</div>
@@ -101,7 +101,7 @@ function Collapsible({ title, children, defaultOpen = false, icon: Icon }: {
         className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-sage-50 transition"
       >
         <span className="text-sm font-semibold text-sage-800 flex items-center gap-2">
-          {Icon && <Icon className="w-4 h-4 text-ayurveda-600" />}
+          {Icon && <Icon className="w-4 h-4 text-ayurveda-600 dark:text-ayurveda-400" />}
           {title}
         </span>
         <ChevronDown className={clsx('w-4 h-4 text-sage-500 transition-transform', open && 'rotate-180')} />
@@ -187,7 +187,7 @@ export function ResultsPage() {
     return (
       <div className="min-h-screen bg-sage-50 flex items-center justify-center px-4">
         <div className="text-center">
-          <Loader2 className="w-8 h-8 text-ayurveda-600 animate-spin mx-auto mb-3" />
+          <Loader2 className="w-8 h-8 text-ayurveda-600 dark:text-ayurveda-400 animate-spin mx-auto mb-3" />
           <p className="text-sage-600">Loading your results…</p>
         </div>
       </div>
@@ -257,7 +257,7 @@ export function ResultsPage() {
               <ArrowLeft className="w-4 h-4" /> Back to assessment
             </button>
             <h1 className="text-2xl sm:text-3xl font-bold text-sage-900 flex items-center gap-2">
-              <Target className="w-6 h-6 text-ayurveda-600" />
+              <Target className="w-6 h-6 text-ayurveda-600 dark:text-ayurveda-400" />
               Your Ayurvedic Profile
             </h1>
             <p className="text-sm text-sage-500 mt-1">
@@ -279,17 +279,17 @@ export function ResultsPage() {
         </div>
 
         {/* safety banner */}
-        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900 leading-relaxed">
+        <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-900 text-sm text-amber-900 dark:text-amber-100 leading-relaxed">
           <strong className="font-semibold">Read this first:</strong> {scores.disclaimer}
         </div>
 
         {scores.preliminary && (
-          <div className="p-4 rounded-xl bg-orange-50 border border-orange-200">
-            <p className="text-sm font-semibold text-orange-900 flex items-center gap-2 mb-1">
+          <div className="p-4 rounded-xl bg-orange-50 dark:bg-orange-950 border border-orange-200 dark:border-orange-900">
+            <p className="text-sm font-semibold text-orange-900 dark:text-orange-100 flex items-center gap-2 mb-1">
               <AlertTriangle className="w-4 h-4" />
               This result is preliminary
             </p>
-            <p className="text-sm text-orange-800">
+            <p className="text-sm text-orange-800 dark:text-orange-200">
               You answered {scores.totals.answered} of {scores.totals.total} questions. The
               leading dosha is shown as an estimate only — it is not a confident result.
             </p>
@@ -339,7 +339,7 @@ export function ResultsPage() {
             </div>
 
             {p.confidence.is_balanced && (
-              <p className="text-sm text-sage-600 p-3 rounded-xl bg-ayurveda-50 border border-ayurveda-200">
+              <p className="text-sm text-sage-600 p-3 rounded-xl bg-ayurveda-50 dark:bg-ayurveda-950 border border-ayurveda-200 dark:border-ayurveda-900">
                 Your three scores sit within {p.confidence.margin} points of each other, which
                 reads as a balanced or dual constitution rather than a strongly dominant one.
               </p>
@@ -393,7 +393,7 @@ export function ResultsPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             {v.no_imbalance_detected ? (
-              <div className="p-4 rounded-xl bg-green-50 border border-green-200 text-sm text-green-800">
+              <div className="p-4 rounded-xl bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-900 text-sm text-green-800 dark:text-green-200">
                 Across the {v.answered} Vikriti questions you answered, you reported no current
                 aggravation. Nothing to pacify right now — re-take this section in a few weeks
                 or when things change.
@@ -457,7 +457,7 @@ export function ResultsPage() {
         <Card variant="elevated" padding="lg">
           <CardContent>
             <h2 className="font-semibold text-sage-900 flex items-center gap-2 mb-2">
-              <Sparkles className="w-4 h-4 text-ayurveda-600" />
+              <Sparkles className="w-4 h-4 text-ayurveda-600 dark:text-ayurveda-400" />
               Constitution vs. current state
             </h2>
             <p className="text-sage-700 leading-relaxed">{scores.comparison.text}</p>
@@ -482,7 +482,7 @@ export function ResultsPage() {
                   <Link
                     key={m.question_id}
                     to={`/assessment?edit=${assessment.id}`}
-                    className="text-xs px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 hover:bg-amber-100 transition"
+                    className="text-xs px-3 py-2 rounded-lg bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-900 text-amber-900 dark:text-amber-100 hover:bg-amber-100 dark:hover:bg-amber-900 transition"
                   >
                     {m.question}
                   </Link>
@@ -498,7 +498,7 @@ export function ResultsPage() {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <CardTitle className="flex items-center gap-2">
-                  <Leaf className="w-5 h-5 text-green-600" />
+                  <Leaf className="w-5 h-5 text-green-600 dark:text-green-400" />
                   Your personal wellness plan
                 </CardTitle>
                 <CardDescription>
@@ -507,7 +507,7 @@ export function ResultsPage() {
               </div>
               <button
                 onClick={() => setShowPlan(s => !s)}
-                className="text-sm text-ayurveda-700 hover:text-ayurveda-800 whitespace-nowrap"
+                className="text-sm text-ayurveda-700 dark:text-ayurveda-300 hover:text-ayurveda-800 dark:hover:text-ayurveda-200 whitespace-nowrap"
               >
                 {showPlan ? 'Hide' : 'Show'}
               </button>
@@ -528,15 +528,15 @@ export function ResultsPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.04 }}
                     className={clsx(
-                      'p-4 rounded-xl border bg-white',
-                      item.priority === 'critical' ? 'border-red-300 bg-red-50/50' :
-                      item.priority === 'high' ? 'border-ayurveda-300' : 'border-sage-200'
+                      'p-4 rounded-xl border bg-card',
+                      item.priority === 'critical' ? 'border-red-300 dark:border-red-700 bg-red-50/50 dark:bg-red-950/50' :
+                      item.priority === 'high' ? 'border-ayurveda-300 dark:border-ayurveda-700' : 'border-sage-200'
                     )}
                   >
                     <div className="flex items-start gap-3">
                       <span className={clsx(
                         'w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0',
-                        item.priority === 'critical' ? 'bg-red-100 text-red-600' : 'bg-ayurveda-50 text-ayurveda-700'
+                        item.priority === 'critical' ? 'bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-400' : 'bg-ayurveda-50 dark:bg-ayurveda-950 text-ayurveda-700 dark:text-ayurveda-300'
                       )}>
                         <Icon className="w-4 h-4" />
                       </span>
@@ -551,7 +551,7 @@ export function ResultsPage() {
                         <p className="text-sm text-sage-700 mt-1.5 leading-relaxed">
                           {item.description}
                         </p>
-                        <p className="text-xs text-ayurveda-800 bg-ayurveda-50 border border-ayurveda-100 rounded-lg px-3 py-2 mt-2">
+                        <p className="text-xs text-ayurveda-800 dark:text-ayurveda-300 bg-ayurveda-50 dark:bg-ayurveda-950 border border-ayurveda-100 rounded-lg px-3 py-2 mt-2">
                           {item.reasoning}
                         </p>
                         {item.food_items && item.food_items.length > 0 && (
@@ -645,7 +645,7 @@ export function ResultsPage() {
                       onClick={() => navigate(`/results/${row.id}`)}
                       className={clsx(
                         'w-full text-left py-3 px-2 flex items-center gap-3 hover:bg-sage-50 rounded-lg transition',
-                        row.id === assessment.id && 'bg-ayurveda-50/60'
+                        row.id === assessment.id && 'bg-ayurveda-50/60 dark:bg-ayurveda-950/60'
                       )}
                     >
                       <div className="flex-1 min-w-0">

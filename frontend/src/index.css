@@ -2,11 +2,83 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  ─────────────────────────────────────────────────────────────────────────────
+  THEME TOKENS — the single source of truth for every color in the app.
+
+  Tailwind classes (text-sage-600, bg-ayurveda-50, border-dosha-vata/20 …)
+  read these variables through tailwind.config.js, so flipping `.dark` on
+  <html> (done by next-themes) re-themes the whole app without a single
+  `dark:` class. Never hardcode a sage/ayurveda-tint/dosha hex in a component.
+
+  Contrast notes (WCAG AA, normal text = 4.5:1):
+  · light sage-400/500/600 are ≥4.5:1 on white/card (they were 2.6–3.9:1
+    before this audit, i.e. effectively invisible muted text);
+  · light sage-300 is ~3:1 — it is only used for input borders and
+    decorative icons (non-text contrast);
+  · in dark mode sage inverts: 50 = page background, 900 = headline text,
+    600 = body text (≈9.8:1 on the card), 400 = muted text (≈5.6:1);
+  · ayurveda tints become dark brown surfaces so text on them stays light;
+  · dosha colors lighten so vata/pitta labels stay ≥4.5:1 on dark cards;
+  · ayurveda-600 (buttons, white text) is 4.5:1 in light and 5.1:1 in dark
+    because the button background is the static brand orange.
+  ─────────────────────────────────────────────────────────────────────────────
+*/
 @layer base {
   :root {
     --font-sans: 'Inter', system-ui, sans-serif;
     --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-devanagari: 'Noto Sans Devanagari', sans-serif;
+
+    /* ── Light theme ─────────────────────────────────────────────── */
+    --c-card: 255 255 255;          /* #ffffff */
+    --c-on: 255 255 255;            /* ink on saturated accents */
+
+    --sage-50: 246 247 244;         /* #f6f7f4 page background */
+    --sage-100: 235 236 228;        /* #ebece4 subtle surfaces / hover */
+    --sage-200: 215 217 203;        /* #d7d9cb borders, dividers */
+    --sage-300: 148 155 120;        /* #949b78 input borders (≈3:1) */
+    --sage-400: 115 122 86;         /* #737a56 muted text (4.5:1) */
+    --sage-500: 105 112 80;         /* #697050 secondary text (5.2:1) */
+    --sage-600: 91 97 71;           /* #5b6147 body text (6.6:1) */
+    --sage-700: 81 84 64;           /* #515440 strong text (8.2:1) */
+    --sage-800: 68 70 56;           /* #444638 */
+    --sage-900: 60 61 49;           /* #3c3d31 headlines (11.7:1) */
+
+    --ayurveda-50: 254 247 238;     /* #fef7ee */
+    --ayurveda-100: 253 237 214;    /* #fdedd6 */
+    --ayurveda-200: 250 216 173;    /* #fad8ad */
+    --ayurveda-300: 246 188 122;    /* #f6bc7a */
+
+    --dosha-vata: 109 40 217;       /* #6d28d9 */
+    --dosha-pitta: 220 38 38;       /* #dc2626 */
+    --dosha-kapha: 22 163 74;       /* #16a34a */
+  }
+
+  .dark {
+    /* ── Dark theme ──────────────────────────────────────────────── */
+    --c-card: 29 31 24;             /* #1d1f18 panels on the page bg */
+    --c-on: 20 21 15;               /* #14150f ink on lightened accents */
+
+    --sage-50: 20 21 15;            /* #14150f page background */
+    --sage-100: 38 41 33;           /* #262921 subtle surfaces / hover */
+    --sage-200: 51 54 43;           /* #33362b borders, dividers */
+    --sage-300: 103 109 85;         /* #676d55 input borders (≈3:1) */
+    --sage-400: 139 146 113;        /* #8b9271 muted text (5.6:1) */
+    --sage-500: 154 162 122;        /* #9aa27a secondary text (6.8:1) */
+    --sage-600: 188 192 166;        /* #bcc0a6 body text (9.8:1) */
+    --sage-700: 215 217 203;        /* #d7d9cb strong text */
+    --sage-800: 235 236 228;        /* #ebece4 */
+    --sage-900: 246 247 244;        /* #f6f7f4 headlines */
+
+    --ayurveda-50: 42 21 8;         /* #2a1508 dark brown tint */
+    --ayurveda-100: 53 26 11;       /* #351a0b */
+    --ayurveda-200: 74 36 16;       /* #4a2410 */
+    --ayurveda-300: 107 58 26;      /* #6b3a1a */
+
+    --dosha-vata: 167 139 250;      /* #a78bfa */
+    --dosha-pitta: 248 113 113;     /* #f87171 */
+    --dosha-kapha: 74 222 128;      /* #4ade80 */
   }
 
   * {
@@ -32,7 +104,7 @@
   }
 
   .btn-secondary {
-    @apply btn bg-white text-sage-700 border border-sage-300 hover:bg-sage-50 focus:ring-sage-400;
+    @apply btn bg-card text-sage-700 border border-sage-300 hover:bg-sage-100 focus:ring-sage-400;
   }
 
   .btn-ghost {
@@ -40,27 +112,27 @@
   }
 
   .btn-dosha-vata {
-    @apply btn bg-dosha-vata text-white hover:bg-dosha-vata/90 focus:ring-dosha-vata;
+    @apply btn bg-dosha-vata text-on hover:bg-dosha-vata/90 focus:ring-dosha-vata;
   }
 
   .btn-dosha-pitta {
-    @apply btn bg-dosha-pitta text-white hover:bg-dosha-pitta/90 focus:ring-dosha-pitta;
+    @apply btn bg-dosha-pitta text-on hover:bg-dosha-pitta/90 focus:ring-dosha-pitta;
   }
 
   .btn-dosha-kapha {
-    @apply btn bg-dosha-kapha text-white hover:bg-dosha-kapha/90 focus:ring-dosha-kapha;
+    @apply btn bg-dosha-kapha text-on hover:bg-dosha-kapha/90 focus:ring-dosha-kapha;
   }
 
   .card {
-    @apply bg-white rounded-2xl border border-sage-200 shadow-sm hover:shadow-md transition-shadow duration-200;
+    @apply bg-card rounded-2xl border border-sage-200 shadow-sm hover:shadow-md transition-shadow duration-200;
   }
 
   .card-elevated {
-    @apply bg-white rounded-2xl border border-sage-200 shadow-lg shadow-sage-200/50;
+    @apply bg-card rounded-2xl border border-sage-200 shadow-lg shadow-sage-200/50;
   }
 
   .input {
-    @apply w-full rounded-xl border border-sage-300 bg-white px-4 py-3 text-sage-900 placeholder:text-sage-400 transition-all duration-200 focus:border-ayurveda-500 focus:ring-2 focus:ring-ayurveda-500/20 focus:outline-none;
+    @apply w-full rounded-xl border border-sage-300 bg-card px-4 py-3 text-sage-900 placeholder:text-sage-400 transition-all duration-200 focus:border-ayurveda-500 focus:ring-2 focus:ring-ayurveda-500/20 focus:outline-none;
   }
 
   .label {
@@ -127,7 +199,18 @@
 
 /* Focus visible for accessibility */
 :focus-visible {
-  @apply outline-none ring-2 ring-ayurveda-500 ring-offset-2 ring-offset-white;
+  @apply outline-none ring-2 ring-ayurveda-500 ring-offset-2 ring-offset-card;
+}
+
+/*
+  Tailwind's default ring offset color is white, which paints a white halo
+  around every focus ring in dark mode. `.dark *` (specificity 0,1,0, declared
+  after Tailwind's base `*` rule and after `:focus-visible` above) overrides it
+  for the whole dark subtree so the halo matches the surface instead.
+*/
+.dark,
+.dark * {
+  --tw-ring-offset-color: rgb(var(--c-card));
 }
 
 /* Print styles */
@@ -135,4 +218,35 @@
   .no-print {
     display: none !important;
   }
+}
+
+/*
+  ── Display settings (Settings → Appearance) ────────────────────────────────
+  Driven by <html data-motion> / <html data-compact>, written by
+  src/lib/displayPrefs.ts. Both are also honoured from the OS by default.
+*/
+html[data-motion='off'] *,
+html[data-motion='off'] *::before,
+html[data-motion='off'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Compact mode: the whole layout is rem-based, so a slightly smaller root
+   font size tightens every gap, card and control at once. */
+html[data-compact='true'] {
+  font-size: 15px;
 }

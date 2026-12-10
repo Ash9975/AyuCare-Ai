@@ -2,20 +2,12 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  TrendingUp, TrendingDown, Minus, Moon, Droplet, Dumbbell,
-  Sparkles, Heart, Brain, Leaf, Calendar, Download, Filter,
-  ChevronLeft, ChevronRight, BarChart2, LineChart, PieChart,
-  AlertCircle, CheckCircle, Clock, Target
-} from 'lucide-react';
-import { clsx } from 'clsx';
+import { TrendingUp, TrendingDown, Minus, Moon, Droplet, Dumbbell, Sparkles, Heart, Brain, Calendar, Download, AlertCircle, CheckCircle, Clock, Target } from 'lucide-react';
 import { format } from 'date-fns';
-import { useAuth } from '../app/providers';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
-import { Progress } from '../components/ui/Progress';
-import { Select } from '../components/ui/Select';
+import { tileBg, tileInk } from '../lib/palette';
 
 interface DailyLog {
   log_date: string;
@@ -79,9 +71,7 @@ function calculateStreak(logs: DailyLog[]): number {
 }
 
 export function ProgressPage() {
-  const { user } = useAuth();
   const [timeRange, setTimeRange] = useState<'week' | 'month' | 'quarter' | 'year'>('month');
-  const [selectedMetric, setSelectedMetric] = useState<'overview' | 'sleep' | 'hydration' | 'exercise' | 'mood' | 'symptoms' | 'adherence' | 'vitals'>('overview');
   const [isLoading, setIsLoading] = useState(false);
 
   const [dailyLogs, setDailyLogs] = useState<DailyLog[]>([]);
@@ -136,14 +126,11 @@ export function ProgressPage() {
   // Computed statistics
   const stats = useMemo(() => {
     if (dailyLogs.length === 0) return null;
-
-    const recentLogs = dailyLogs.slice(-7);
     const olderLogs = dailyLogs.slice(-14, -7);
 
     const avgSleep = dailyLogs.reduce((sum, l) => sum + (l.sleep_hours || 0), 0) / dailyLogs.filter(l => l.sleep_hours).length;
     const avgHydration = dailyLogs.reduce((sum, l) => sum + (l.hydration_ml || 0), 0) / dailyLogs.filter(l => l.hydration_ml).length;
     const avgExercise = dailyLogs.reduce((sum, l) => sum + (l.exercise_minutes || 0), 0) / dailyLogs.filter(l => l.exercise_minutes).length;
-    const avgMood = dailyLogs.filter(l => l.mood).length;
     const avgRating = dailyLogs.reduce((sum, l) => sum + (l.overall_rating || 0), 0) / dailyLogs.filter(l => l.overall_rating).length;
 
     // Trends
@@ -186,12 +173,6 @@ export function ProgressPage() {
     return { taken, missed, partial, total, rate: Math.round((taken / total) * 100) };
   }, [adherenceLogs]);
 
-  const formatTrend = (value: number) => {
-    if (value > 1) return { icon: TrendingUp, color: 'text-green-600', label: `+${value.toFixed(1)}%` };
-    if (value < -1) return { icon: TrendingDown, color: 'text-red-600', label: `${value.toFixed(1)}%` };
-    return { icon: Minus, color: 'text-sage-500', label: '→' };
-  };
-
   if (isLoading) {
     return (
       <div className="min-h-screen bg-sage-50 flex items-center justify-center">
@@ -206,7 +187,7 @@ export function ProgressPage() {
   return (
     <div className="min-h-screen bg-sage-50">
       {/* Header */}
-      <header className="bg-white border-b border-sage-100 sticky top-0 z-30">
+      <header className="bg-card border-b border-sage-100 sticky top-0 z-30">
         <div className="container-main px-4 py-4">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div>
@@ -385,8 +366,8 @@ function MetricCard({ label, value, icon: Icon, color, trend }: any) {
   const trendData = typeof trend === 'number' ? formatTrend(trend) : { icon: Minus, color: 'text-sage-500', label: trend };
   return (
     <Card variant="elevated" padding="md" className="text-center">
-      <div className={`w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-2`} style={{ backgroundColor: `var(--${color}-100)` }}>
-        <Icon className="w-5 h-5" style={{ color: `var(--${color}-600)` }} />
+      <div className={`w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-2 ${tileBg(color)}`}>
+        <Icon className={`w-5 h-5 ${tileInk(color)}`} />
       </div>
       <p className="text-2xl font-bold text-sage-900">{value}</p>
       <p className="text-sm text-sage-500 mt-1">{label}</p>
@@ -403,8 +384,8 @@ function ChartCard({ title, subtitle, icon: Icon, color, children }: any) {
     <Card variant="elevated" padding="lg">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
-          <div className={`w-10 h-10 rounded-xl flex items-center justify-center`} style={{ backgroundColor: `var(--${color}-100)` }}>
-            <Icon className="w-5 h-5" style={{ color: `var(--${color}-600)` }} />
+          <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${tileBg(color)}`}>
+            <Icon className={`w-5 h-5 ${tileInk(color)}`} />
           </div>
           <div>
             <h3 className="font-semibold text-sage-900">{title}</h3>
@@ -599,16 +580,16 @@ function AdherenceAnalysis({ logs, stats }: any) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-3 gap-4">
-        <div className="p-4 bg-green-50 rounded-xl text-center">
-          <p className="text-2xl font-bold text-green-700">{stats?.taken || 0}</p>
+        <div className="p-4 bg-green-50 dark:bg-green-950 rounded-xl text-center">
+          <p className="text-2xl font-bold text-green-700 dark:text-green-300">{stats?.taken || 0}</p>
           <p className="text-sm text-sage-500">Taken</p>
         </div>
-        <div className="p-4 bg-red-50 rounded-xl text-center">
-          <p className="text-2xl font-bold text-red-700">{stats?.missed || 0}</p>
+        <div className="p-4 bg-red-50 dark:bg-red-950 rounded-xl text-center">
+          <p className="text-2xl font-bold text-red-700 dark:text-red-300">{stats?.missed || 0}</p>
           <p className="text-sm text-sage-500">Missed</p>
         </div>
-        <div className="p-4 bg-amber-50 rounded-xl text-center">
-          <p className="text-2xl font-bold text-amber-700">{stats?.rate || 0}%</p>
+        <div className="p-4 bg-amber-50 dark:bg-amber-950 rounded-xl text-center">
+          <p className="text-2xl font-bold text-amber-700 dark:text-amber-300">{stats?.rate || 0}%</p>
           <p className="text-sm text-sage-500">Adherence Rate</p>
         </div>
       </div>
@@ -654,7 +635,7 @@ function VitalsAnalysis({ logs }: any) {
         { label: 'Rating', value: latest.overall_rating ? `${latest.overall_rating}/10` : '--', icon: Star, color: 'ayurveda' },
       ].map((v) => (
         <div key={v.label} className="p-4 bg-sage-50 rounded-xl text-center">
-          <v.icon className="w-6 h-6 mx-auto mb-2" style={{ color: `var(--${v.color}-600)` }} />
+          <v.icon className={`w-6 h-6 mx-auto mb-2 ${tileInk(v.color)}`} />
           <p className="text-xl font-bold text-sage-900">{v.value}</p>
           <p className="text-sm text-sage-500">{v.label}</p>
         </div>
@@ -748,7 +729,7 @@ function CorrelationsAnalysis({ logs }: any) {
 import { Star, Weight } from 'lucide-react';
 
 function formatTrend(value: number) {
-  if (value > 1) return { icon: TrendingUp, color: 'text-green-600', label: `+${value.toFixed(1)}%` };
-  if (value < -1) return { icon: TrendingDown, color: 'text-red-600', label: `${value.toFixed(1)}%` };
+  if (value > 1) return { icon: TrendingUp, color: 'text-green-600 dark:text-green-400', label: `+${value.toFixed(1)}%` };
+  if (value < -1) return { icon: TrendingDown, color: 'text-red-600 dark:text-red-400', label: `${value.toFixed(1)}%` };
   return { icon: Minus, color: 'text-sage-500', label: '→' };
 }

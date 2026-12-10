@@ -1,19 +1,15 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Sun, Moon, Droplet, Dumbbell, Utensils, Leaf, Sparkles,
-  CheckCircle, Circle, Plus, Trash2, Clock, Bell, AlertCircle,
-  ChevronLeft, ChevronRight, CalendarCheck, Calendar, MoreVertical
-} from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Sun, Moon, Droplet, Dumbbell, Utensils, Leaf, Sparkles, CheckCircle, Plus, Bell, ChevronLeft, ChevronRight, CalendarCheck, Calendar } from 'lucide-react';
 import { clsx } from 'clsx';
-import { format, startOfWeek, endOfWeek, addDays, isSameDay, parseISO } from 'date-fns';
-import { useAuth } from '../app/providers';
+import { format, startOfWeek, endOfWeek, addDays, isSameDay } from 'date-fns';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { Input } from '../components/ui/Input';
+import { tileBg, tileInk } from '../lib/palette';
 
 interface RoutineItem {
   id: string;
@@ -65,7 +61,6 @@ export const DEFAULT_ROUTINE: RoutineItem[] = [
 ];
 
 export function DailyPlannerPage() {
-  const { user } = useAuth();
   const [currentDate, setCurrentDate] = useState(new Date());
   // The planner has no backend API yet, so persist the routine (including
   // completion state) in localStorage — previously it reset on every reload.
@@ -80,7 +75,6 @@ export function DailyPlannerPage() {
   const [dailyLogs, setDailyLogs] = useState<Record<string, DailyLog>>({});
   const [showAddModal, setShowAddModal] = useState(false);
   const [editingItem, setEditingItem] = useState<RoutineItem | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
 
   const [newItem, setNewItem] = useState<Partial<RoutineItem>>({
     time: '08:00',
@@ -198,14 +192,10 @@ export function DailyPlannerPage() {
   const weekEnd = endOfWeek(currentDate, { weekStartsOn: 1 });
   const weekDays = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
 
-  const getCategoryColor = (category: string) => {
-    return CATEGORIES[category as keyof typeof CATEGORIES]?.color || 'sage';
-  };
-
   return (
     <div className="min-h-screen bg-sage-50">
       {/* Header */}
-      <header className="bg-white border-b border-sage-100 sticky top-0 z-30">
+      <header className="bg-card border-b border-sage-100 sticky top-0 z-30">
         <div className="container-main px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -250,7 +240,7 @@ export function DailyPlannerPage() {
                 <h2 className="font-semibold text-sage-900">Today's Progress</h2>
                 <p className="text-sm text-sage-500">{completedCount} of {totalCount} activities completed</p>
               </div>
-              <div className="text-3xl font-bold text-ayurveda-600">{Math.round(progress)}%</div>
+              <div className="text-3xl font-bold text-ayurveda-600 dark:text-ayurveda-400">{Math.round(progress)}%</div>
             </div>
             <div className="h-3 bg-sage-200 rounded-full overflow-hidden">
               <motion.div
@@ -310,12 +300,12 @@ export function DailyPlannerPage() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white rounded-2xl border border-sage-200 overflow-hidden"
+              className="bg-card rounded-2xl border border-sage-200 overflow-hidden"
             >
               <div className="p-4 border-b border-sage-100 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-ayurveda-100 flex items-center justify-center">
-                    <Sparkles className="w-5 h-5 text-ayurveda-600" />
+                  <div className="w-10 h-10 rounded-xl bg-ayurveda-100 dark:bg-ayurveda-900 flex items-center justify-center">
+                    <Sparkles className="w-5 h-5 text-ayurveda-600 dark:text-ayurveda-400" />
                   </div>
                   <div>
                     <h2 className="font-semibold text-sage-900">Today's Dinacharya</h2>
@@ -357,10 +347,10 @@ export function DailyPlannerPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="bg-white rounded-2xl border border-sage-200 p-5"
+              className="bg-card rounded-2xl border border-sage-200 p-5"
             >
               <h3 className="font-semibold text-sage-900 mb-4 flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-ayurveda-600" />
+                <Sparkles className="w-5 h-5 text-ayurveda-600 dark:text-ayurveda-400" />
                 Quick Log
               </h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -389,7 +379,7 @@ export function DailyPlannerPage() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white rounded-2xl border border-sage-200"
+              className="bg-card rounded-2xl border border-sage-200"
             >
               <div className="p-4 border-b border-sage-100 flex items-center justify-between">
                 <h3 className="font-semibold text-sage-900">Weekly Overview</h3>
@@ -403,7 +393,6 @@ export function DailyPlannerPage() {
                     const isToday = isSameDay(day, new Date());
                     const isCurrentMonth = day.getMonth() === currentDate.getMonth();
                     const dayKey = format(day, 'yyyy-MM-dd');
-                    const dayLog = dailyLogs[dayKey];
                     const dayRoutine = routine[dayKey] || [];
                     const dayCompleted = dayRoutine.filter(r => r.completed).length;
                     const dayTotal = dayRoutine.length;
@@ -417,7 +406,7 @@ export function DailyPlannerPage() {
                         transition={{ delay: i * 0.05 }}
                         className={clsx(
                           'relative p-3 rounded-xl text-center transition-all',
-                          isToday ? 'bg-ayurveda-50 ring-2 ring-ayurveda-500' : 'hover:bg-sage-50',
+                          isToday ? 'bg-ayurveda-50 dark:bg-ayurveda-950 ring-2 ring-ayurveda-500' : 'hover:bg-sage-50',
                           !isCurrentMonth && 'text-sage-300'
                         )}
                       >
@@ -426,7 +415,7 @@ export function DailyPlannerPage() {
                         </p>
                         <p className={clsx(
                           'text-2xl font-bold',
-                          isToday ? 'text-ayurveda-600' : 'text-sage-900'
+                          isToday ? 'text-ayurveda-600 dark:text-ayurveda-400' : 'text-sage-900'
                         )}>
                           {format(day, 'd')}
                         </p>
@@ -439,7 +428,7 @@ export function DailyPlannerPage() {
                           </div>
                         )}
                         {dayCompleted > 0 && (
-                          <p className="text-xs text-green-600 mt-1">
+                          <p className="text-xs text-green-600 dark:text-green-400 mt-1">
                             {dayCompleted}/{dayTotal} ✓
                           </p>
                         )}
@@ -455,7 +444,7 @@ export function DailyPlannerPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="bg-white rounded-2xl border border-sage-200 p-5"
+              className="bg-card rounded-2xl border border-sage-200 p-5"
             >
               <h3 className="font-semibold text-sage-900 mb-4">This Week</h3>
               <div className="grid grid-cols-2 gap-4">
@@ -471,11 +460,11 @@ export function DailyPlannerPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="bg-white rounded-2xl border border-sage-200"
+              className="bg-card rounded-2xl border border-sage-200"
             >
               <div className="p-4 border-b border-sage-100 flex items-center justify-between">
                 <h3 className="font-semibold text-sage-900 flex items-center gap-2">
-                  <Bell className="w-5 h-5 text-ayurveda-600" />
+                  <Bell className="w-5 h-5 text-ayurveda-600 dark:text-ayurveda-400" />
                   Upcoming Reminders
                 </h3>
                 <Button variant="ghost" size="sm">View All</Button>
@@ -494,8 +483,8 @@ export function DailyPlannerPage() {
                     transition={{ delay: i * 0.05 }}
                     className="flex items-center gap-3 p-3 bg-sage-50 rounded-xl"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-ayurveda-100 flex items-center justify-center">
-                      <reminder.icon className="w-5 h-5 text-ayurveda-600" />
+                    <div className="w-10 h-10 rounded-lg bg-ayurveda-100 dark:bg-ayurveda-900 flex items-center justify-center">
+                      <reminder.icon className="w-5 h-5 text-ayurveda-600 dark:text-ayurveda-400" />
                     </div>
                     <div className="flex-1">
                       <p className="font-medium text-sage-900">{reminder.label}</p>
@@ -573,8 +562,8 @@ export function DailyPlannerPage() {
 function StatCard({ label, value, icon: Icon, color, quality }: any) {
   return (
     <Card variant="elevated" padding="md" className="text-center">
-      <div className={`w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-2`} style={{ backgroundColor: `var(--${color}-100)` }}>
-        <Icon className="w-5 h-5" style={{ color: `var(--${color}-600)` }} />
+      <div className={`w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-2 ${tileBg(color)}`}>
+        <Icon className={`w-5 h-5 ${tileInk(color)}`} />
       </div>
       <p className="text-2xl font-bold text-sage-900">{value}</p>
       <p className="text-sm text-sage-500 mt-1">{label}</p>
@@ -604,8 +593,8 @@ function RoutineItemCard({ item, index, onToggle, onEdit, onDelete }: any) {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-3">
             <div className={`relative w-8 h-8 rounded-lg flex items-center justify-center`}>
-              <Icon className="w-4 h-4" style={{ color: `var(--${color}-600)` }} />
-              <div className="absolute inset-0" style={{ backgroundColor: `var(--${color}-100)` }} />
+              <Icon className={`w-4 h-4 ${tileInk(color)}`} />
+              <div className={`absolute inset-0 ${tileBg(color)}`} />
             </div>
             <div className="flex-1 min-w-0">
               <p className={clsx('font-medium text-sage-900', item.completed && 'line-through text-sage-400')}>{item.activity}</p>
@@ -614,10 +603,10 @@ function RoutineItemCard({ item, index, onToggle, onEdit, onDelete }: any) {
             <Button
               variant={item.completed ? 'secondary' : 'ghost'}
               size="sm"
-              className={clsx('w-20', item.completed ? 'bg-green-100 text-green-700' : '')}
+              className={clsx('w-20', item.completed ? 'bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300' : '')}
               onClick={onToggle}
             >
-              {item.completed ? <CheckCircle className="w-4 h-4 text-green-600" /> : 'Mark Done'}
+              {item.completed ? <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-400" /> : 'Mark Done'}
             </Button>
           </div>
 
@@ -625,7 +614,7 @@ function RoutineItemCard({ item, index, onToggle, onEdit, onDelete }: any) {
             <Button variant="ghost" size="sm" className="p-1" onClick={onEdit} aria-label="Edit">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5M11 5a2 2 0 012-2h2a2 2 0 012 2v2m-2 2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2m0-6a2 2 0 012-2h2a2 2 0 012 2"/></svg>
             </Button>
-            <Button variant="ghost" size="sm" className="p-1 text-red-500 hover:bg-red-50" onClick={onDelete} aria-label="Delete">
+            <Button variant="ghost" size="sm" className="p-1 text-red-500 hover:bg-red-50 dark:hover:bg-red-950" onClick={onDelete} aria-label="Delete">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
             </Button>
           </div>
@@ -638,7 +627,7 @@ function RoutineItemCard({ item, index, onToggle, onEdit, onDelete }: any) {
 function QuickLogCard({ label, icon: Icon, color, currentValue, onLog }: any) {
   return (
     <Card variant="outlined" padding="md" className="text-center">
-      <Icon className="w-6 h-6 mx-auto mb-2" style={{ color: `var(--${color}-600)` }} />
+      <Icon className={`w-6 h-6 mx-auto mb-2 ${tileInk(color)}`} />
       <p className="text-2xl font-bold text-sage-900">{currentValue ?? '--'}</p>
       <p className="text-sm text-sage-500 mt-1">{label}</p>
       <Button variant="ghost" size="sm" className="w-full mt-2" onClick={onLog}>
@@ -652,7 +641,7 @@ function WeekStat({ label, value, icon: Icon, color, trend }: any) {
   return (
     <div className="p-3 bg-sage-50 rounded-xl">
       <div className="flex items-center justify-between mb-2">
-        <Icon className="w-5 h-5" style={{ color: `var(--${color}-600)` }} />
+        <Icon className={`w-5 h-5 ${tileInk(color)}`} />
         <span className="text-xs text-sage-500">{trend}</span>
       </div>
       <p className="text-2xl font-bold text-sage-900">{value}</p>
@@ -671,7 +660,7 @@ function Modal({ isOpen, onClose, children }: any) {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6"
+        className="bg-card rounded-2xl shadow-xl max-w-md w-full p-6"
       >
         {children}
       </motion.div>

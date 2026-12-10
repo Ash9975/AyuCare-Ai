@@ -437,10 +437,10 @@ export function RecommendationsPage() {
 
   const getEvidenceColor = (grade: string) => {
     switch (grade) {
-      case 'A': return 'text-green-600 bg-green-100';
-      case 'B': return 'text-blue-600 bg-blue-100';
-      case 'C': return 'text-amber-600 bg-amber-100';
-      case 'D': return 'text-red-600 bg-red-100';
+      case 'A': return 'text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900';
+      case 'B': return 'text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900';
+      case 'C': return 'text-amber-600 dark:text-amber-400 bg-amber-100 dark:bg-amber-900';
+      case 'D': return 'text-red-600 dark:text-red-400 bg-red-100 dark:bg-red-900';
       default: return 'text-sage-600 bg-sage-100';
     }
   };
@@ -549,7 +549,7 @@ export function RecommendationsPage() {
             </div>
 
             {planError && (
-              <p className="text-sm text-red-600 mb-3">{planError}</p>
+              <p className="text-sm text-red-600 dark:text-red-400 mb-3">{planError}</p>
             )}
 
             {myRecommendations.length === 0 ? (
@@ -567,7 +567,7 @@ export function RecommendationsPage() {
                 {myRecommendations.map((rec) => (
                   <div
                     key={rec.id}
-                    className="p-4 rounded-xl border border-sage-200 bg-white"
+                    className="p-4 rounded-xl border border-sage-200 bg-card"
                     data-testid="plan-item"
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -586,7 +586,7 @@ export function RecommendationsPage() {
                           <p className="text-sm text-sage-600 mt-1.5 leading-relaxed">{rec.description}</p>
                         )}
                         {rec.reasoning && (
-                          <p className="text-xs text-ayurveda-800 bg-ayurveda-50 border border-ayurveda-100 rounded-lg px-3 py-2 mt-2">
+                          <p className="text-xs text-ayurveda-800 dark:text-ayurveda-300 bg-ayurveda-50 dark:bg-ayurveda-950 border border-ayurveda-100 rounded-lg px-3 py-2 mt-2">
                             {rec.reasoning}
                           </p>
                         )}
@@ -616,9 +616,9 @@ export function RecommendationsPage() {
         </motion.div>
 
         {/* Reference library — clearly not a personal recommendation */}
-        <div className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-          <div className="text-sm text-amber-900">
+        <div className="mb-6 p-4 rounded-xl bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-900 flex items-start gap-3">
+          <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
+          <div className="text-sm text-amber-900 dark:text-amber-100">
             <p className="font-semibold mb-1">Reference library — not picked for you</p>
             <p className="leading-relaxed">
               The tabs below are a general Ayurvedic reference (textbook formulations, herbs,
@@ -646,7 +646,7 @@ export function RecommendationsPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className="bg-white rounded-2xl border border-sage-200 hover:shadow-lg transition-shadow p-5"
+                  className="bg-card rounded-2xl border border-sage-200 hover:shadow-lg transition-shadow p-5"
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div>
@@ -701,7 +701,7 @@ export function RecommendationsPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className="bg-white rounded-2xl border border-sage-200 hover:shadow-lg transition-shadow p-5"
+                  className="bg-card rounded-2xl border border-sage-200 hover:shadow-lg transition-shadow p-5"
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div>
@@ -762,7 +762,7 @@ export function RecommendationsPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className={clsx('p-5 rounded-2xl border', diet.category === 'pathya' ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200')}
+                  className={clsx('p-5 rounded-2xl border', diet.category === 'pathya' ? 'bg-green-50 dark:bg-green-950 border-green-200 dark:border-green-900' : 'bg-red-50 dark:bg-red-950 border-red-200 dark:border-red-900')}
                 >
                   <div className="flex items-center justify-between mb-4">
                     <div>
@@ -777,7 +777,7 @@ export function RecommendationsPage() {
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <h4 className="font-medium text-sage-900 mb-2 flex items-center gap-2">
-                        <Leaf className="w-4 h-4 text-green-600" />
+                        <Leaf className="w-4 h-4 text-green-600 dark:text-green-400" />
                         Foods to Favor
                       </h4>
                       <ul className="space-y-2">
@@ -791,7 +791,7 @@ export function RecommendationsPage() {
                     </div>
                     <div>
                       <h4 className="font-medium text-sage-900 mb-2 flex items-center gap-2">
-                        <Shield className="w-4 h-4 text-red-600" />
+                        <Shield className="w-4 h-4 text-red-600 dark:text-red-400" />
                         Foods to Avoid
                       </h4>
                       <ul className="space-y-2">
@@ -823,7 +823,7 @@ export function RecommendationsPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className="bg-white rounded-2xl border border-sage-200 hover:shadow-lg transition-shadow p-5"
+                  className="bg-card rounded-2xl border border-sage-200 hover:shadow-lg transition-shadow p-5"
                 >
                   <div className="flex items-start justify-between mb-4">
                     <div>
@@ -838,8 +838,8 @@ export function RecommendationsPage() {
                   <div className="space-y-2">
                     {routine.recommendations.map((rec, idx) => (
                       <div key={idx} className="flex items-start gap-3 p-3 bg-sage-50 rounded-xl">
-                        <div className="w-8 h-8 rounded-lg bg-ayurveda-100 flex items-center justify-center flex-shrink-0">
-                          <Sun className="w-4 h-4 text-ayurveda-600" />
+                        <div className="w-8 h-8 rounded-lg bg-ayurveda-100 dark:bg-ayurveda-900 flex items-center justify-center flex-shrink-0">
+                          <Sun className="w-4 h-4 text-ayurveda-600 dark:text-ayurveda-400" />
                         </div>
                         <p className="text-sage-700 mt-0.5">{rec}</p>
                       </div>

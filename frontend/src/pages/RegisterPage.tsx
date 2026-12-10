@@ -3,12 +3,12 @@
 import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, Loader2, Leaf, CheckCircle, AlertCircle, ChevronRight, ChevronLeft } from 'lucide-react';
+import { Eye, EyeOff, Loader2, CheckCircle, ChevronRight, ChevronLeft } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { useAuth } from '../app/providers';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
-import { Card } from '../components/ui/Card';
+import { Modal } from '../components/ui/Modal';
 import { toast } from 'react-hot-toast';
 
 interface RegisterFormData {
@@ -38,6 +38,8 @@ export function RegisterPage() {
   const submittingRef = useRef(false); // blocks duplicate submits before state updates flush
   const [currentStep, setCurrentStep] = useState(1);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // Which legal-summary dialog is open ('terms' | 'privacy'), or null when closed.
+  const [legalModal, setLegalModal] = useState<'terms' | 'privacy' | null>(null);
 
   const {
     register,
@@ -156,6 +158,7 @@ export function RegisterPage() {
   };
 
   return (
+    <>
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -180,8 +183,8 @@ export function RegisterPage() {
           ))}
         </div>
         <div className="flex justify-between mt-2 text-xs text-sage-500">
-          <span className={currentStep === 1 ? 'font-medium text-ayurveda-600' : ''}>Account Details</span>
-          <span className={currentStep === 2 ? 'font-medium text-ayurveda-600' : ''}>Consents & Preferences</span>
+          <span className={currentStep === 1 ? 'font-medium text-ayurveda-600 dark:text-ayurveda-400' : ''}>Account Details</span>
+          <span className={currentStep === 2 ? 'font-medium text-ayurveda-600 dark:text-ayurveda-400' : ''}>Consents & Preferences</span>
         </div>
       </div>
 
@@ -253,16 +256,16 @@ export function RegisterPage() {
                 }
               />
               <div className="mt-2 space-y-1 text-xs text-sage-500">
-                <div className={`flex items-center gap-1.5 ${password.length >= 8 ? 'text-green-600' : 'text-sage-400'}`}>
+                <div className={`flex items-center gap-1.5 ${password.length >= 8 ? 'text-green-600 dark:text-green-400' : 'text-sage-400'}`}>
                   <CheckCircle className="w-3 h-3" /> At least 8 characters
                 </div>
-                <div className={`flex items-center gap-1.5 ${/[A-Z]/.test(password) ? 'text-green-600' : 'text-sage-400'}`}>
+                <div className={`flex items-center gap-1.5 ${/[A-Z]/.test(password) ? 'text-green-600 dark:text-green-400' : 'text-sage-400'}`}>
                   <CheckCircle className="w-3 h-3" /> One uppercase letter
                 </div>
-                <div className={`flex items-center gap-1.5 ${/[a-z]/.test(password) ? 'text-green-600' : 'text-sage-400'}`}>
+                <div className={`flex items-center gap-1.5 ${/[a-z]/.test(password) ? 'text-green-600 dark:text-green-400' : 'text-sage-400'}`}>
                   <CheckCircle className="w-3 h-3" /> One lowercase letter
                 </div>
-                <div className={`flex items-center gap-1.5 ${/[0-9]/.test(password) ? 'text-green-600' : 'text-sage-400'}`}>
+                <div className={`flex items-center gap-1.5 ${/[0-9]/.test(password) ? 'text-green-600 dark:text-green-400' : 'text-sage-400'}`}>
                   <CheckCircle className="w-3 h-3" /> One number
                 </div>
               </div>
@@ -326,7 +329,7 @@ export function RegisterPage() {
                     {...register('consent_terms')}
                     id="consent_terms"
                     type="checkbox"
-                    className="w-5 h-5 mt-0.5 rounded border-sage-300 text-ayurveda-600 focus:ring-ayurveda-500"
+                    className="w-5 h-5 mt-0.5 rounded border-sage-300 text-ayurveda-600 dark:text-ayurveda-400 focus:ring-ayurveda-500"
                     required
                   />
                   <div>
@@ -334,7 +337,7 @@ export function RegisterPage() {
                       Terms of Service <span className="text-red-500">*</span>
                     </label>
                     <p className="text-sm text-sage-600 mt-1">
-                      I agree to the <a href="#" className="text-ayurveda-600 hover:underline">Terms of Service</a> governing the use of AyuCare.
+                      I agree to the <button type="button" onClick={() => setLegalModal('terms')} className="text-ayurveda-600 dark:text-ayurveda-400 hover:underline cursor-pointer">Terms of Service</button> governing the use of AyuCare.
                     </p>
                   </div>
                 </div>
@@ -346,7 +349,7 @@ export function RegisterPage() {
                     {...register('consent_privacy')}
                     id="consent_privacy"
                     type="checkbox"
-                    className="w-5 h-5 mt-0.5 rounded border-sage-300 text-ayurveda-600 focus:ring-ayurveda-500"
+                    className="w-5 h-5 mt-0.5 rounded border-sage-300 text-ayurveda-600 dark:text-ayurveda-400 focus:ring-ayurveda-500"
                     required
                   />
                   <div>
@@ -354,19 +357,19 @@ export function RegisterPage() {
                       Privacy Policy <span className="text-red-500">*</span>
                     </label>
                     <p className="text-sm text-sage-600 mt-1">
-                      I have read and accept the <a href="#" className="text-ayurveda-600 hover:underline">Privacy Policy</a> regarding my personal data.
+                      I have read and accept the <button type="button" onClick={() => setLegalModal('privacy')} className="text-ayurveda-600 dark:text-ayurveda-400 hover:underline cursor-pointer">Privacy Policy</button> regarding my personal data.
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="p-4 bg-amber-50 rounded-xl border border-amber-200">
+              <div className="p-4 bg-amber-50 dark:bg-amber-950 rounded-xl border border-amber-200 dark:border-amber-900">
                 <div className="flex items-start gap-3">
                   <input
                     {...register('consent_medical')}
                     id="consent_medical"
                     type="checkbox"
-                    className="w-5 h-5 mt-0.5 rounded border-sage-300 text-ayurveda-600 focus:ring-ayurveda-500"
+                    className="w-5 h-5 mt-0.5 rounded border-sage-300 text-ayurveda-600 dark:text-ayurveda-400 focus:ring-ayurveda-500"
                     required
                   />
                   <div>
@@ -387,7 +390,7 @@ export function RegisterPage() {
                     {...register('consent_data_processing')}
                     id="consent_data_processing"
                     type="checkbox"
-                    className="w-5 h-5 mt-0.5 rounded border-sage-300 text-ayurveda-600 focus:ring-ayurveda-500"
+                    className="w-5 h-5 mt-0.5 rounded border-sage-300 text-ayurveda-600 dark:text-ayurveda-400 focus:ring-ayurveda-500"
                     required
                   />
                   <div>
@@ -399,26 +402,6 @@ export function RegisterPage() {
                     </p>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            <div className="p-4 bg-sage-50 rounded-xl border border-sage-200">
-              <h4 className="font-medium text-sage-900 mb-3">Optional Preferences</h4>
-              <div className="space-y-3">
-                <label className="flex items-center gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    className="w-5 h-5 rounded border-sage-300 text-ayurveda-600 focus:ring-ayurveda-500"
-                  />
-                  <span className="text-sage-700">Receive wellness tips and updates via email</span>
-                </label>
-                <label className="flex items-center gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    className="w-5 h-5 rounded border-sage-300 text-ayurveda-600 focus:ring-ayurveda-500"
-                  />
-                  <span className="text-sage-700">Allow anonymized data to improve AyuCare for everyone</span>
-                </label>
               </div>
             </div>
           </motion.div>
@@ -469,11 +452,62 @@ export function RegisterPage() {
       <div className="mt-6 text-center">
         <p className="text-sm text-sage-600">
           Already have an account?{' '}
-          <Link to="/login" className="font-medium text-ayurveda-600 hover:text-ayurveda-700">
+          <Link to="/login" className="font-medium text-ayurveda-600 dark:text-ayurveda-400 hover:text-ayurveda-700 dark:hover:text-ayurveda-300">
             Sign in
           </Link>
         </p>
       </div>
     </motion.div>
+
+    {/* Plain-language summaries for the two legal links (no legal document route exists) */}
+    <Modal
+      isOpen={legalModal !== null}
+      onClose={() => setLegalModal(null)}
+      title={legalModal === 'privacy' ? 'Privacy Policy — Summary' : 'Terms of Service — Summary'}
+      description="A plain-language summary of what you are agreeing to. This is not the full legal document."
+    >
+      {legalModal === 'privacy' ? (
+        <div className="space-y-3 text-sm text-sage-700">
+          <ul className="list-disc pl-5 space-y-2">
+            <li>
+              We store the name, email, and password you provide, your consent choices, your
+              language preference, and the wellness information you enter to get recommendations.
+            </li>
+            <li>
+              We use this data to run your account and generate your recommendations.
+              We do not sell your personal data.
+            </li>
+            <li>
+              AyuCare provides wellness information only — not medical advice, diagnosis, or treatment.
+            </li>
+          </ul>
+          <p className="text-xs text-sage-500">
+            This is a summary for clarity. A full Privacy Policy document is not published in this
+            app yet.
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-3 text-sm text-sage-700">
+          <ul className="list-disc pl-5 space-y-2">
+            <li>You are responsible for keeping your login credentials safe.</li>
+            <li>
+              AyuCare provides wellness information only — not medical advice, diagnosis, or
+              treatment, and it does not replace a qualified healthcare professional.
+            </li>
+            <li>The account you create is personal to you.</li>
+          </ul>
+          <p className="text-xs text-sage-500">
+            This is a summary for clarity. A full Terms of Service document is not published in this
+            app yet.
+          </p>
+        </div>
+      )}
+      <div className="mt-4 flex justify-end">
+        <Button variant="secondary" type="button" onClick={() => setLegalModal(null)}>
+          Close
+        </Button>
+      </div>
+    </Modal>
+    </>
   );
 }
