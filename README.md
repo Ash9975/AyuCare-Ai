@@ -61,4 +61,8 @@ flowchart TD
     D --> E[Symptom Feature Mapping]
     E --> F[Machine Learning Predictor]
     F --> G[Evidence-Gated Ranking]
-    G --> H{S
+    G --> H{Sufficient evidence?}
+    H -->|Yes| I[Ranked Possible Conditions]
+    H -->|No| J[Abstain and Request More Symptoms]
+```
+
