@@ -77,7 +77,13 @@ export function Modal({ isOpen, onClose, children, title, size = 'md', descripti
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className={`bg-card rounded-2xl shadow-xl w-full ${sizeClasses[size]} p-6 outline-none`}
+        // MUST be positioned: the backdrop above is `absolute`, and a
+        // positioned sibling always paints over a static one (framer-motion
+        // resets transform to `none` after the entrance animation, so the
+        // panel cannot rely on a transform for stacking either). Without this
+        // the backdrop sits on top of the dialog and every click inside it
+        // hits the backdrop's onClose instead of the button.
+        className={`relative z-10 bg-card rounded-2xl shadow-xl w-full ${sizeClasses[size]} p-6 outline-none`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}

@@ -1,0 +1,116 @@
+{
+  "generated_by": "backend/ml/build_assets.py",
+  "source": "datasets/processed/class_provenance.json",
+  "tiers": {
+    "tier_1_citable": "an independent citable source (HPO or DDXPlus) documents this condition",
+    "tier_2_uncited_legacy": "symptom associations come only from the unattributed legacy matrix; no citable source covers it"
+  },
+  "tier_counts": {
+    "tier_2_uncited_legacy": 14,
+    "tier_1_citable": 11
+  },
+  "classes": {
+    "Arthritis": {
+      "tier": "tier_2_uncited_legacy",
+      "s4_corroboration": "not_corroborated"
+    },
+    "Benign paroxysmal positional vertigo (BPPV)": {
+      "tier": "tier_2_uncited_legacy",
+      "s4_corroboration": "not_corroborated"
+    },
+    "Bronchial Asthma": {
+      "tier": "tier_1_citable",
+      "s4_corroboration": "partial",
+      "caveat": "HPO documents this only as a susceptibility locus or a narrower subtype, not as the condition itself"
+    },
+    "Cervical spondylosis": {
+      "tier": "tier_1_citable",
+      "s4_corroboration": "corroborated"
+    },
+    "Chicken pox": {
+      "tier": "tier_2_uncited_legacy",
+      "s4_corroboration": "not_corroborated"
+    },
+    "Common Cold": {
+      "tier": "tier_2_uncited_legacy",
+      "s4_corroboration": "not_corroborated"
+    },
+    "Dengue": {
+      "tier": "tier_1_citable",
+      "s4_corroboration": "corroborated"
+    },
+    "Diabetes": {
+      "tier": "tier_2_uncited_legacy",
+      "s4_corroboration": "not_corroborated"
+    },
+    "Drug Reaction": {
+      "tier": "tier_2_uncited_legacy",
+      "s4_corroboration": "not_corroborated"
+    },
+    "GERD": {
+      "tier": "tier_1_citable",
+      "s4_corroboration": "corroborated"
+    },
+    "Hemorrhoids": {
+      "tier": "tier_2_uncited_legacy",
+      "s4_corroboration": "not_corroborated"
+    },
+    "Hypertension": {
+      "tier": "tier_1_citable",
+      "s4_corroboration": "corroborated"
+    },
+    "Hyperthyroidism": {
+      "tier": "tier_2_uncited_legacy",
+      "s4_corroboration": "not_corroborated"
+    },
+    "Hypoglycemia": {
+      "tier": "tier_2_uncited_legacy",
+      "s4_corroboration": "not_corroborated"
+    },
+    "Hypothyroidism": {
+      "tier": "tier_2_uncited_legacy",
+      "s4_corroboration": "not_corroborated"
+    },
+    "Impetigo": {
+      "tier": "tier_2_uncited_legacy",
+      "s4_corroboration": "not_corroborated"
+    },
+    "Malaria": {
+      "tier": "tier_1_citable",
+      "s4_corroboration": "corroborated"
+    },
+    "Migraine": {
+      "tier": "tier_2_uncited_legacy",
+      "s4_corroboration": "not_corroborated"
+    },
+    "Osteoarthritis": {
+      "tier": "tier_2_uncited_legacy",
+      "s4_corroboration": "not_corroborated"
+    },
+    "Peptic ulcer disease": {
+      "tier": "tier_2_uncited_legacy",
+      "s4_corroboration": "not_corroborated"
+    },
+    "Pneumonia": {
+      "tier": "tier_1_citable",
+      "s4_corroboration": "corroborated"
+    },
+    "Psoriasis": {
+      "tier": "tier_1_citable",
+      "s4_corroboration": "partial",
+      "caveat": "HPO documents this only as a susceptibility locus or a narrower subtype, not as the condition itself"
+    },
+    "Tuberculosis": {
+      "tier": "tier_1_citable",
+      "s4_corroboration": "corroborated"
+    },
+    "Typhoid": {
+      "tier": "tier_1_citable",
+      "s4_corroboration": "corroborated"
+    },
+    "Varicose veins": {
+      "tier": "tier_1_citable",
+      "s4_corroboration": "corroborated"
+    }
+  }
+}

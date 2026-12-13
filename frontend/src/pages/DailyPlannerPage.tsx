@@ -660,7 +660,9 @@ function Modal({ isOpen, onClose, children }: any) {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="bg-card rounded-2xl shadow-xl max-w-md w-full p-6"
+        // Positioned so it paints above the absolute backdrop (a static
+        // sibling would sit underneath it and swallow every click).
+        className="relative z-10 bg-card rounded-2xl shadow-xl max-w-md w-full p-6"
       >
         {children}
       </motion.div>

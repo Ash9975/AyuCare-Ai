@@ -1,16 +1,23 @@
 {
   "model_file": "models\\svc.pkl",
   "n_features": 132,
-  "n_classes": 41,
+  "n_classes": 25,
   "feature_names_source": "svc.pkl feature_names_in_",
   "random_split_accuracy_is_invalid": true,
   "leakage": {
+    "rows": 195,
+    "unique_feature_vectors": 195,
+    "duplicate_rows": 0,
+    "vectors_per_class_min": 6,
+    "vectors_per_class_max": 10,
+    "note": "The rebuilt file has no duplicated vectors, so a random split no longer shares exact rows between folds. That was not true of the file it replaced: Training.csv held 4 920 rows but only 304 distinct profiles, and 100% of test profiles also appeared in train (reports/phase1_dataset_audit.md)."
+  },
+  "legacy_leakage": {
     "rows": 4920,
     "unique_feature_vectors": 304,
     "duplicate_rows": 4616,
-    "vectors_per_class_min": 5,
-    "vectors_per_class_max": 10,
-    "note": "A random train/test split puts identical vectors in both folds, which is why the original notebook reported 100% accuracy."
+    "pct_test_profiles_also_in_train": 100.0,
+    "source": "reports/phase1_dataset_audit.json"
   },
   "grouped_cross_validation": {
     "n_splits": 5,
@@ -26,99 +33,83 @@
     "method": "StratifiedGroupKFold grouped by exact feature vector, so no vector is shared between train and test."
   },
   "per_class_accuracy": {
-    "(vertigo) Paroymsal  Positional Vertigo": 1.0,
-    "AIDS": 1.0,
-    "Acne": 1.0,
-    "Alcoholic hepatitis": 1.0,
-    "Allergy": 1.0,
     "Arthritis": 1.0,
+    "Benign paroxysmal positional vertigo (BPPV)": 1.0,
     "Bronchial Asthma": 1.0,
     "Cervical spondylosis": 1.0,
     "Chicken pox": 1.0,
-    "Chronic cholestasis": 1.0,
     "Common Cold": 1.0,
     "Dengue": 1.0,
-    "Diabetes ": 1.0,
-    "Dimorphic hemmorhoids(piles)": 1.0,
+    "Diabetes": 1.0,
     "Drug Reaction": 1.0,
-    "Fungal infection": 1.0,
     "GERD": 1.0,
-    "Gastroenteritis": 1.0,
-    "Heart attack": 1.0,
-    "Hepatitis B": 1.0,
-    "Hepatitis C": 1.0,
-    "Hepatitis D": 1.0,
-    "Hepatitis E": 1.0,
-    "Hypertension ": 1.0,
+    "Hemorrhoids": 1.0,
+    "Hypertension": 1.0,
     "Hyperthyroidism": 1.0,
     "Hypoglycemia": 1.0,
     "Hypothyroidism": 1.0,
     "Impetigo": 1.0,
-    "Jaundice": 1.0,
     "Malaria": 1.0,
     "Migraine": 1.0,
-    "Osteoarthristis": 1.0,
-    "Paralysis (brain hemorrhage)": 1.0,
-    "Peptic ulcer diseae": 1.0,
+    "Osteoarthritis": 1.0,
+    "Peptic ulcer disease": 1.0,
     "Pneumonia": 1.0,
     "Psoriasis": 1.0,
     "Tuberculosis": 1.0,
     "Typhoid": 1.0,
-    "Urinary tract infection": 1.0,
-    "Varicose veins": 1.0,
-    "hepatitis A": 1.0
+    "Varicose veins": 1.0
   },
   "robustness_by_symptoms_removed": [
     {
       "symptoms_removed": 0,
       "accuracy": 1.0,
-      "n": 123
+      "n": 75
     },
     {
       "symptoms_removed": 1,
       "accuracy": 1.0,
-      "n": 123
-    },
-    {
-      "symptoms_removed": 2,
-      "accuracy": 0.9919,
-      "n": 123
-    },
-    {
-      "symptoms_removed": 3,
-      "accuracy": 0.9394,
-      "n": 99
-    },
-    {
-      "symptoms_removed": 4,
-      "accuracy": 0.8,
       "n": 75
     },
     {
+      "symptoms_removed": 2,
+      "accuracy": 1.0,
+      "n": 75
+    },
+    {
+      "symptoms_removed": 3,
+      "accuracy": 1.0,
+      "n": 75
+    },
+    {
+      "symptoms_removed": 4,
+      "accuracy": 0.963,
+      "n": 54
+    },
+    {
       "symptoms_removed": 5,
-      "accuracy": 0.65,
-      "n": 60
+      "accuracy": 0.8462,
+      "n": 39
     },
     {
       "symptoms_removed": 6,
-      "accuracy": 0.4792,
-      "n": 48
+      "accuracy": 0.6061,
+      "n": 33
     },
     {
       "symptoms_removed": 8,
-      "accuracy": 0.1795,
-      "n": 39
+      "accuracy": 0.2667,
+      "n": 30
     }
   ],
   "uncertainty_calibration": {
     "bands": [
       {
         "name": "high",
-        "min_margin": 1.009
+        "min_margin": 1.0219
       },
       {
         "name": "medium",
-        "min_margin": 1.0053
+        "min_margin": 1.0115
       },
       {
         "name": "low",
@@ -128,28 +119,28 @@
     "band_detail": [
       {
         "band": "high",
-        "min_margin": 1.009,
-        "n": 2142,
+        "min_margin": 1.0219,
+        "n": 88,
         "observed_accuracy": 1.0
       },
       {
         "band": "medium",
-        "min_margin": 1.0053,
-        "n": 3798,
+        "min_margin": 1.0115,
+        "n": 156,
         "observed_accuracy": 1.0
       },
       {
         "band": "low",
         "min_margin": 0.0,
-        "n": 4920,
+        "n": 195,
         "observed_accuracy": 1.0
       }
     ],
     "note": "Accuracy figures are measured on this dataset only. They describe how often the model's top choice matched the label when its margin was in a given range. They are NOT the probability that a person has a condition."
   },
   "limitations": [
-    "Trained on a small synthetic dataset with only 304 distinct symptom patterns across 41 conditions.",
-    "Every row in a random train/test split also appears in training, so the notebook's 100% accuracy does not reflect real-world performance.",
+    "Trained on a small synthetic dataset with only 195 distinct symptom patterns across 25 conditions.",
+    "The classes are separable by distance alone (largest within-class distance 2, smallest between-class distance 4), so a near-perfect accuracy is guaranteed by the shape of the data and is not evidence of model skill. Every profile also has a same-class twin within distance 2, so nothing here estimates performance on a presentation the model has never seen.",
     "No external or clinical validation has been performed. These outputs are not a diagnosis and must not be used as one.",
     "SVC was trained with probability=False; raw decision scores are not calibrated disease probabilities and are never shown as such.",
     "Accuracy falls sharply when several reported symptoms are missing, which is common with real user input."

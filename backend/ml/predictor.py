@@ -4,14 +4,15 @@ Design notes
 ------------
 
 The model itself is untouched: a linear ``SVC`` over a 132-bit symptom vector
-with 41 integer classes.  This module only wraps it so the rest of the
+with 25 integer classes.  This module only wraps it so the rest of the
 application can use it safely:
 
 * Feature order comes from the model's own ``feature_names_in_`` rather than a
   hand-maintained dict, so the vector can never be built in the wrong order.
 * Integer classes are mapped back to condition names through
   ``models/class_labels.json``, which ``backend.ml.build_assets`` generates
-  from ``Training.csv`` and cross-checks against ``main.diseases_list``.
+  from ``datasets/processed/training.csv`` and cross-checks against
+  ``main.diseases_list``.
 * ``SVC(probability=True)`` was never used, so ``predict_proba`` does not
   exist.  The legacy code faked probabilities with a softmax over the decision
   function -- which is meaningless, because those raw scores are not on a
@@ -61,7 +62,7 @@ MIN_SYMPTOMS_TO_CORROBORATE = 2
 
 # The leading candidate must account for the majority of reported symptoms.
 # Grounded in the data rather than chosen for convenience: every record in
-# Training.csv is fully explained by its own label, so a candidate that
+# the training data is fully explained by its own label, so a candidate that
 # explains only half of the input does not match how any training example
 # looks.
 MIN_SUPPORT_FRACTION = 0.5
@@ -159,6 +160,24 @@ class SymptomPredictor:
 
         self._typical = self._load_typical_symptoms()
         self._validation_report = self._load_validation_report()
+        self._provenance = self._load_condition_provenance()
+
+    @staticmethod
+    def _load_condition_provenance() -> Dict[str, Any]:
+        """Per-class provenance tier, so a client can label uncited classes.
+
+        Optional by design: an older ``models/`` without the file still
+        serves predictions -- it just cannot say which associations are
+        citable, and reports an empty mapping rather than inventing tiers.
+        """
+        path = MODELS_DIR / "condition_provenance.json"
+        if not path.exists():
+            return {}
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):  # pragma: no cover
+            return {}
+        return data if isinstance(data, dict) else {}
 
     @staticmethod
     def _load_validation_report() -> Dict[str, Any]:
@@ -179,13 +198,16 @@ class SymptomPredictor:
         """
         import pandas as pd
 
-        path = ROOT / "Training.csv"
+        path = ROOT / "datasets" / "processed" / "training.csv"
         if not path.exists():
             return {}
         frame = pd.read_csv(path)
-        features = [c for c in frame.columns if c != "prognosis"]
+        label_col = ("condition" if "condition" in frame.columns
+                     else "prognosis")
+        meta = {label_col, "prognosis", "source_row_count", "profile_id"}
+        features = [c for c in frame.columns if c not in meta]
         typical: Dict[str, List[str]] = {}
-        for disease, group in frame.groupby("prognosis"):
+        for disease, group in frame.groupby(label_col):
             share = (group[features] == 1).mean()
             # Core symptoms only: present in a clear majority of that
             # condition's rows.  Sorted by how defining they are.
@@ -213,6 +235,24 @@ class SymptomPredictor:
     @property
     def validation_report(self) -> Dict[str, Any]:
         return dict(self._validation_report)
+
+    @property
+    def condition_provenance(self) -> Dict[str, Any]:
+        """Which conditions rest on a citable source, and which do not.
+
+        Returned as a whole document (legend, counts, per-class tier) so a
+        client can label an uncited candidate without having to know the
+        tier vocabulary in advance.  Empty when the asset is absent.
+        """
+        data = self._provenance
+        classes = data.get("classes") or {}
+        return {
+            "tiers": dict(data.get("tiers") or {}),
+            "tier_counts": dict(data.get("tier_counts") or {}),
+            "classes": {name: dict(entry)
+                        for name, entry in classes.items()},
+            "source": data.get("source"),
+        }
 
     def symptom_label(self, key: str) -> str:
         for entry in self._catalog:
@@ -330,7 +370,7 @@ class SymptomPredictor:
             reason = "no_consistent_condition"
         elif len(known) < MIN_SYMPTOMS_TO_CORROBORATE:
             # A single symptom has nothing to corroborate it against, and
-            # Training.csv never contains a record with fewer than
+            # The training data never contains a record with fewer than
             # `symptoms_per_row_min` symptoms.
             reason = "too_few_symptoms"
         elif support_fraction <= MIN_SUPPORT_FRACTION:
@@ -460,7 +500,7 @@ class SymptomPredictor:
                     "Raw SVM decision-function values, kept for audit. They "
                     "are not probabilities and they do not set the ranking; "
                     "the ranking comes from symptom support measured in "
-                    "Training.csv."
+                    "datasets/processed/training.csv."
                 ),
             },
             "model_info": self.model_info(),
@@ -590,6 +630,12 @@ class SymptomPredictor:
             "limitations": report.get("limitations", []),
             "robustness_curve": report.get("robustness_by_symptoms_removed", []),
             "generated_by": report.get("generated_by"),
+            # How many of the ranked classes rest on a citable association
+            # and how many are uncited legacy, so the caveat is visible
+            # wherever the model is described, not only in the docs.
+            "provenance_tiers": dict(
+                (self._provenance or {}).get("tier_counts") or {}
+            ),
         }
 
 

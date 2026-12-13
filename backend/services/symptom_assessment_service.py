@@ -538,6 +538,12 @@ def build_condition_cards(prediction: Dict[str, Any],
             "when_to_consult": consultation,
             "reference_data_available": payload["has_reference_data"],
             "source_files": payload.get("source_files", []),
+            # Row-level provenance: the exact page this card's wording was
+            # taken from, its licence, and the publisher's own last-reviewed
+            # date.  Empty for a condition with no reference row (Drug
+            # Reaction), which is what distinguishes "no text" from "text
+            # with no citation".
+            "source": payload.get("source", {}),
         })
     return cards
 
@@ -545,10 +551,28 @@ def build_condition_cards(prediction: Dict[str, Any],
 # --------------------------------------------------------------------------- #
 # Personalized care guidance
 # --------------------------------------------------------------------------- #
+def _unavailable_sections(reason: str) -> Dict[str, Any]:
+    """The five sections in their honest empty state."""
+    return {
+        key: {"available": False, "items": [], "source": {}, "note": reason}
+        for key in ("precautions", "diet", "ayurvedic", "medications",
+                    "lifestyle")
+    }
+
+
 def build_care_guidance(prediction: Dict[str, Any],
                         answers: Dict[str, Any],
                         safety: Dict[str, Any]) -> Dict[str, Any]:
-    """The separate guidance section shown after the condition cards."""
+    """The separate guidance section shown after the condition cards.
+
+    The five condition-specific sections (``precautions``, ``diet``,
+    ``ayurvedic``, ``medications``, ``lifestyle``) come from
+    ``datasets/reference/guidance.json`` as ``{available, items, source,
+    note}`` objects so the page can show the source -- or say plainly that
+    no open-licensed source covers the condition.  Nothing here is a
+    prescription: the medicine section quotes what a source page says and
+    carries ``never_a_prescription`` wording.
+    """
     predictor = get_predictor()
     knowledge = get_knowledge()
     consultation = _when_to_consult(safety, answers)
@@ -561,11 +585,16 @@ def build_care_guidance(prediction: Dict[str, Any],
     if candidates:
         condition = candidates[0]["condition"]
         payload = knowledge.condition_payload(condition)
+        sections = knowledge.guidance_sections(condition)
     else:
         condition = None
         payload = {"description": "", "lifestyle": [], "diet": [],
                    "ayurvedic": [], "precautions": [],
                    "has_reference_data": False}
+        sections = _unavailable_sections(
+            "No condition was matched to the symptoms you reported, so no "
+            "condition-specific guidance can be shown. The general advice "
+            "in this block still applies.")
 
     general = []
     if payload["description"]:
@@ -590,22 +619,6 @@ def build_care_guidance(prediction: Dict[str, Any],
             "condition-specific. The safety advice below still applies."
         )
 
-    lifestyle = list(payload["lifestyle"])[:5]
-    if not lifestyle:
-        lifestyle = [
-            "Keep activities gentle while symptoms are active.",
-            "Avoid alcohol and anything else that could irritate the symptom.",
-            "Give your body time to recover rather than pushing through.",
-        ]
-
-    diet = list(payload["diet"])[:6]
-    if not diet:
-        diet = [
-            "Eat light, regular meals you normally tolerate well.",
-            "Drink water steadily through the day.",
-            "Avoid anything that has made the symptom worse before.",
-        ]
-
     sleep_activity = [
         "Prioritise sleep -- aim for a regular bed and wake time.",
         "Rest while symptoms are active; skip strenuous exercise for now.",
@@ -628,22 +641,28 @@ def build_care_guidance(prediction: Dict[str, Any],
                                           f"{alert['action_required']}")
     urgent_triggers = list(dict.fromkeys(urgent_triggers))[:7]
 
-    ayurvedic_items = list(payload["ayurvedic"])[:5]
+    precautions = dict(sections["precautions"])
+    lifestyle = dict(sections["lifestyle"])
+    diet = dict(sections["diet"])
+    medications = dict(sections["medications"])
+    ayurvedic = dict(sections["ayurvedic"])
+    # The disclaimer is safety wording, not source text: it is attached
+    # whenever the section is shown so a reader never meets herb names
+    # without the warning that goes with them.
+    ayurvedic["disclaimer"] = AYURVEDIC_DISCLAIMER
 
     return {
         "condition": condition,
         "general_information": general[:4],
+        "precautions": precautions,
         "lifestyle": lifestyle,
         "diet": diet,
         "sleep_and_activity": sleep_activity,
         "monitoring": list(MONITORING_ADVICE)[:5],
         "medical_evaluation": evaluation,
         "urgent_care_triggers": urgent_triggers,
-        "ayurvedic": {
-            "included": bool(ayurvedic_items),
-            "items": ayurvedic_items,
-            "disclaimer": AYURVEDIC_DISCLAIMER if ayurvedic_items else None,
-        },
+        "ayurvedic": ayurvedic,
+        "medications": medications,
         "note": (
             "This guidance is generated from reference datasets plus your "
             "answers. It does not come from a clinician and does not replace "

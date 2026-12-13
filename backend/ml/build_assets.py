@@ -3,13 +3,18 @@
 Creates:
 
 * ``models/class_labels.json`` -- maps the SVC's integer classes back to the
-  condition names used in ``Training.csv``.  Derived from the training labels
-  in ``LabelEncoder`` order (sorted), which is the order ``classes_`` was fit
-  in, then cross-checked against the hand-written ``diseases_list`` in the
-  root ``main.py`` so the two can never silently disagree.
+  condition names.  Derived from the training labels in ``LabelEncoder``
+  order (sorted), which is the order ``classes_`` was fit in, then
+  cross-checked against the hand-written ``diseases_list`` in the root
+  ``main.py`` so the two can never silently disagree.  **This module is the
+  only writer of that file** -- ``backend.ml.train`` deliberately does not
+  touch it.
 * ``models/symptom_catalog.json`` -- user-facing labels and categories for the
   132 model features, derived from ``svc.pkl``'s own ``feature_names_in_`` so
   the catalog cannot drift away from what the model was trained on.
+* ``models/condition_provenance.json`` -- per-class provenance tier, copied
+  from ``datasets/processed/class_provenance.json`` so the API can label a
+  condition whose symptom associations are uncited.
 
 Run from the project root::
 
@@ -30,6 +35,7 @@ warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[2]
 LABELS_PATH = ROOT / "models" / "class_labels.json"
 CATALOG_PATH = ROOT / "models" / "symptom_catalog.json"
+PROVENANCE_PATH = ROOT / "models" / "condition_provenance.json"
 
 # Words the model was trained on that are typos or awkward snake_case.  The
 # key must match ``feature_names_in_`` exactly; only the display label differs.
@@ -269,8 +275,20 @@ def _load_model_feature_names() -> list[str]:
 
 
 def _build_class_labels() -> dict[str, str]:
-    frame = pd.read_csv(ROOT / "Training.csv")
-    ordered = sorted(frame["prognosis"].unique().tolist())
+    """The label the model was actually fitted on, in ``classes_`` order.
+
+    Read from the rebuilt dataset rather than the legacy ``Training.csv``:
+    the class set changed when unsupported conditions were removed, and
+    deriving the labels from anything but the file the model was trained on
+    would let the two disagree silently.
+    """
+    frame = pd.read_csv(ROOT / "datasets" / "processed" / "training.csv")
+    if "condition" not in frame.columns:
+        raise RuntimeError(
+            "datasets/processed/training.csv has no 'condition' column; run "
+            "`python -m backend.ml.ingest && python -m backend.ml.build_dataset`."
+        )
+    ordered = sorted(frame["condition"].astype(str).unique().tolist())
     labels = {str(index): name for index, name in enumerate(ordered)}
 
     # Cross-check against the mapping the legacy Flask route relies on.
@@ -291,6 +309,11 @@ def _build_class_labels() -> dict[str, str]:
             "class_labels.json would disagree with main.diseases_list: "
             f"{mismatches[:5]}"
         )
+    if len(legacy) != len(ordered):
+        raise RuntimeError(
+            f"main.diseases_list has {len(legacy)} entries but the training "
+            f"data has {len(ordered)} classes"
+        )
 
     # And confirm the model agrees there are exactly this many classes.
     import pickle
@@ -302,10 +325,47 @@ def _build_class_labels() -> dict[str, str]:
         model = pickle.load(handle)
     if len(model.classes_) != len(ordered):
         raise RuntimeError(
-            f"model has {len(model.classes_)} classes but Training.csv has "
-            f"{len(ordered)} labels"
+            f"model has {len(model.classes_)} classes but the training data "
+            f"has {len(ordered)} labels; re-run `python -m backend.ml.train`"
         )
     return labels
+
+
+def _build_condition_provenance(labels: dict[str, str]) -> dict:
+    """Per-class provenance tier, for the API to surface honestly.
+
+    A class whose symptom associations come only from the unattributed legacy
+    matrix must not be presented as if it were sourced like the rest.
+    """
+    src = ROOT / "datasets" / "processed" / "class_provenance.json"
+    if not src.exists():
+        raise FileNotFoundError(
+            "datasets/processed/class_provenance.json is missing. Run "
+            "`python -m backend.ml.build_dataset` first."
+        )
+    provenance = json.loads(src.read_text(encoding="utf-8"))
+    out: dict[str, dict] = {}
+    for name in labels.values():
+        record = provenance["classes"].get(name)
+        if record is None:
+            raise RuntimeError(
+                f"{name!r} has no provenance record; it is in the model but "
+                "not in class_provenance.json"
+            )
+        entry = {
+            "tier": record["provenance_tier"],
+            "s4_corroboration": record["s4_corroboration"],
+        }
+        if record.get("tier_caveat"):
+            entry["caveat"] = record["tier_caveat"]
+        out[name] = entry
+    return {
+        "generated_by": "backend/ml/build_assets.py",
+        "source": "datasets/processed/class_provenance.json",
+        "tiers": provenance.get("tiers", {}),
+        "tier_counts": provenance.get("tier_counts", {}),
+        "classes": out,
+    }
 
 
 def main() -> None:
@@ -321,16 +381,20 @@ def main() -> None:
         ]
     }
     labels = _build_class_labels()
+    provenance = _build_condition_provenance(labels)
 
     CATALOG_PATH.parent.mkdir(parents=True, exist_ok=True)
     CATALOG_PATH.write_text(json.dumps(catalog, indent=2), encoding="utf-8")
     LABELS_PATH.write_text(json.dumps(labels, indent=2), encoding="utf-8")
+    PROVENANCE_PATH.write_text(json.dumps(provenance, indent=2),
+                               encoding="utf-8")
 
     categories: dict[str, int] = {}
     for entry in catalog["symptoms"]:
         categories[entry["category"]] = categories.get(entry["category"], 0) + 1
     print(f"wrote {CATALOG_PATH} ({len(catalog['symptoms'])} symptoms)")
     print(f"wrote {LABELS_PATH} ({len(labels)} conditions)")
+    print(f"wrote {PROVENANCE_PATH} ({json.dumps(provenance['tier_counts'])})")
     print("categories:", json.dumps(categories, indent=2))
 
 

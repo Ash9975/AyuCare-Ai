@@ -61,6 +61,17 @@ export interface CatalogResponse {
   total: number;
   model_features: number;
   known_conditions: string[];
+  /**
+   * Which of those conditions rest on a citable association (tier 1) and
+   * which are uncited legacy (tier 2). Optional because it is additive:
+   * an older server simply omits it.
+   */
+  condition_provenance?: {
+    tiers: Record<string, string>;
+    tier_counts: Record<string, number>;
+    classes: Record<string, { tier: string; caveat?: string }>;
+    source?: string;
+  };
 }
 
 export interface QuestionOption {
@@ -132,6 +143,25 @@ export interface ConditionCard {
   severity_considerations: string;
   next_steps: string[];
   when_to_consult: { urgency: string; timeframe: string; reason: string };
+  /** Whether a reference row backed this card's wording at all. */
+  reference_data_available?: boolean;
+  /** Local files that contributed text (e.g. datasets/reference/conditions.csv). */
+  source_files?: string[];
+  /**
+   * Row-level provenance for the quoted wording: the exact page, its
+   * licence, and the publisher's last-reviewed date. Empty object for a
+   * condition with no reference row, which is how "no text" differs from
+   * "text with no citation".
+   */
+  source?: {
+    name?: string;
+    url?: string;
+    section?: string;
+    license?: string;
+    attribution?: string;
+    reviewed?: string;
+    file?: string;
+  };
 }
 
 export interface Uncertainty {
@@ -155,16 +185,82 @@ export interface Prediction {
   model_info: Record<string, any>;
 }
 
+/** Provenance recorded on every condition-specific guidance section. */
+export interface GuidanceSource {
+  name?: string;
+  url?: string;
+  section?: string;
+  license?: string;
+  attribution?: string;
+  reviewed?: string;
+  fetched?: string;
+  file?: string;
+}
+
+/**
+ * One condition-specific guidance section.  `available: false` is the
+ * honest empty state (no open-licensed source covers this condition) and
+ * `note` says so; `available: true` with empty `items` means the source
+ * was consulted and named nothing.
+ */
+export interface GuidanceSection<T = Record<string, unknown>> {
+  available: boolean;
+  items: T[];
+  source?: GuidanceSource | null;
+  note?: string | null;
+}
+
+export interface DietItem {
+  kind: 'advice' | 'include' | 'limit';
+  text: string;
+}
+
+export interface HerbItem {
+  herb: string;
+  purpose_verbatim: string;
+  evidence_class: string;
+  evidence_verbatim: string;
+  risks_verbatim: string;
+  contraindications_verbatim: string;
+  interactions_verbatim: string;
+  source_name?: string;
+  source_url: string;
+  source_license?: string;
+  source_attribution?: string;
+}
+
+export interface MedicineItem {
+  name: string;
+  purpose_verbatim: string;
+  warnings_verbatim: string;
+}
+
+export interface HerbSection extends GuidanceSection<HerbItem> {
+  warnings?: string[];
+  global_warnings?: string[];
+  consult_note?: string | null;
+  authored_note?: string | null;
+  disclaimer?: string;
+  evidence_class_vocabulary?: string[];
+}
+
+export interface MedicineSection extends GuidanceSection<MedicineItem> {
+  warnings?: string[];
+  never_a_prescription?: string;
+}
+
 export interface CareGuidance {
-  condition: string;
+  condition: string | null;
   general_information: string[];
-  lifestyle: string[];
-  diet: string[];
+  precautions: GuidanceSection<string>;
+  lifestyle: GuidanceSection<string>;
+  diet: GuidanceSection<DietItem>;
   sleep_and_activity: string[];
   monitoring: string[];
   medical_evaluation: { recommended: boolean; timeframe: string; reason: string };
   urgent_care_triggers: string[];
-  ayurvedic: { included: boolean; tips: string[]; disclaimer: string };
+  ayurvedic: HerbSection;
+  medications: MedicineSection;
   note: string;
 }
 
@@ -175,6 +271,10 @@ export interface SourceFile {
   attribution: string;
   reviewed_on: string;
   limitation?: string;
+  url?: string;
+  license?: string;
+  retrieved_on?: string;
+  covers?: string;
 }
 
 export interface SourceBlock {

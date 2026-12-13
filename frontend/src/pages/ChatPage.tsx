@@ -1264,7 +1264,13 @@ export function ChatPage() {
     : 'Start a conversation';
 
   return (
-    <div className="h-screen bg-sage-50 flex overflow-hidden">
+    // Height must leave room for the layout's sticky 4rem header + main
+    // padding (p-4 mobile / p-6 desktop). A bare `h-screen` here made the
+    // document 112px taller than the viewport, so `scrollIntoView` on the
+    // message list scrolled the page and slid this header underneath the
+    // app header (z-30 > z-20) — its Rename/Export/Clear/Delete buttons
+    // then became impossible to click.
+    <div className="h-[calc(100vh_-_6rem)] lg:h-[calc(100vh_-_7rem)] bg-sage-50 flex overflow-hidden">
       {/* Sidebar */}
       <aside
         className={`fixed lg:relative left-0 top-0 z-40 h-full w-80 bg-sidebar border-r border-sage-200 transform transition-transform duration-300 lg:translate-x-0 ${showSidebar ? 'translate-x-0' : '-translate-x-full'}`}
@@ -1329,8 +1335,10 @@ export function ChatPage() {
         <div className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={() => setShowSidebar(false)} aria-hidden="true" />
       )}
 
-      {/* Main Chat Area */}
-      <div className="flex-1 lg:ml-80 flex flex-col min-h-screen">
+      {/* Main Chat Area — `min-h-screen` here would make this column taller
+          than the height-capped root above and push the composer out of view;
+          the flex row already stretches it to the root's height. */}
+      <div className="flex-1 lg:ml-80 flex flex-col h-full">
         {/* Chat Header */}
         <header className="bg-card border-b border-sage-100 sticky top-0 z-20">
           <div className="flex items-center justify-between h-16 px-4 lg:px-6">

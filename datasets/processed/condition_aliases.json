@@ -1,0 +1,252 @@
+{
+  "generated_by": "backend/ml/ingest.py",
+  "purpose": "reconcile condition spellings between the training matrix and the reference CSVs so reference text is not silently dropped. String reconciliation only.",
+  "confidence_levels": {
+    "exact": "identical spelling",
+    "normalized": "differs only by case or whitespace",
+    "manual_alias": "hand-reviewed bridge; reason recorded"
+  },
+  "model_labels": [
+    "(vertigo) Paroymsal  Positional Vertigo",
+    "AIDS",
+    "Acne",
+    "Alcoholic hepatitis",
+    "Allergy",
+    "Arthritis",
+    "Bronchial Asthma",
+    "Cervical spondylosis",
+    "Chicken pox",
+    "Chronic cholestasis",
+    "Common Cold",
+    "Dengue",
+    "Diabetes ",
+    "Dimorphic hemmorhoids(piles)",
+    "Drug Reaction",
+    "Fungal infection",
+    "GERD",
+    "Gastroenteritis",
+    "Heart attack",
+    "Hepatitis B",
+    "Hepatitis C",
+    "Hepatitis D",
+    "Hepatitis E",
+    "Hypertension ",
+    "Hyperthyroidism",
+    "Hypoglycemia",
+    "Hypothyroidism",
+    "Impetigo",
+    "Jaundice",
+    "Malaria",
+    "Migraine",
+    "Osteoarthristis",
+    "Paralysis (brain hemorrhage)",
+    "Peptic ulcer diseae",
+    "Pneumonia",
+    "Psoriasis",
+    "Tuberculosis",
+    "Typhoid",
+    "Urinary tract infection",
+    "Varicose veins",
+    "hepatitis A"
+  ],
+  "aliases": [
+    {
+      "canonical": "(vertigo) Paroymsal  Positional Vertigo",
+      "alias": "(vertigo) Paroymsal Positional Vertigo",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/ayurvedic.csv",
+      "confidence": "normalized",
+      "reason": "differs only by case or whitespace"
+    },
+    {
+      "canonical": "(vertigo) Paroymsal  Positional Vertigo",
+      "alias": "(vertigo) Paroymsal Positional Vertigo",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/description.csv",
+      "confidence": "normalized",
+      "reason": "differs only by case or whitespace"
+    },
+    {
+      "canonical": "(vertigo) Paroymsal  Positional Vertigo",
+      "alias": "(vertigo) Paroymsal Positional Vertigo",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/diets.csv",
+      "confidence": "normalized",
+      "reason": "differs only by case or whitespace"
+    },
+    {
+      "canonical": "(vertigo) Paroymsal  Positional Vertigo",
+      "alias": "(vertigo) Paroymsal Positional Vertigo",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/medications.csv",
+      "confidence": "normalized",
+      "reason": "differs only by case or whitespace"
+    },
+    {
+      "canonical": "Diabetes ",
+      "alias": "Diabetes",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/ayurvedic.csv",
+      "confidence": "normalized",
+      "reason": "differs only by case or whitespace"
+    },
+    {
+      "canonical": "Diabetes ",
+      "alias": "Diabetes",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/description.csv",
+      "confidence": "normalized",
+      "reason": "differs only by case or whitespace"
+    },
+    {
+      "canonical": "Diabetes ",
+      "alias": "Diabetes",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/diets.csv",
+      "confidence": "normalized",
+      "reason": "differs only by case or whitespace"
+    },
+    {
+      "canonical": "Diabetes ",
+      "alias": "Diabetes",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/medications.csv",
+      "confidence": "normalized",
+      "reason": "differs only by case or whitespace"
+    },
+    {
+      "canonical": "Diabetes ",
+      "alias": "Diabetes",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/workout_df.csv",
+      "confidence": "normalized",
+      "reason": "differs only by case or whitespace"
+    },
+    {
+      "canonical": "Dimorphic hemmorhoids(piles)",
+      "alias": "Dimorphic hemmorhoids(piles)",
+      "file": "(self)",
+      "confidence": "exact",
+      "reason": "model label"
+    },
+    {
+      "canonical": "Dimorphic hemmorhoids(piles)",
+      "alias": "Dimorphic hemorrhoids (piles)",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/ayurvedic.csv",
+      "confidence": "manual_alias",
+      "reason": "training matrix misspells 'hemorrhoids' and omits the space before the parenthesis; ayurvedic.csv uses the correct spelling"
+    },
+    {
+      "canonical": "Hypertension ",
+      "alias": "Hypertension",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/ayurvedic.csv",
+      "confidence": "normalized",
+      "reason": "differs only by case or whitespace"
+    },
+    {
+      "canonical": "Hypertension ",
+      "alias": "Hypertension",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/description.csv",
+      "confidence": "normalized",
+      "reason": "differs only by case or whitespace"
+    },
+    {
+      "canonical": "Hypertension ",
+      "alias": "Hypertension",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/diets.csv",
+      "confidence": "normalized",
+      "reason": "differs only by case or whitespace"
+    },
+    {
+      "canonical": "Hypertension ",
+      "alias": "Hypertension",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/medications.csv",
+      "confidence": "normalized",
+      "reason": "differs only by case or whitespace"
+    },
+    {
+      "canonical": "Hypertension ",
+      "alias": "Hypertension",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/workout_df.csv",
+      "confidence": "normalized",
+      "reason": "differs only by case or whitespace"
+    },
+    {
+      "canonical": "Osteoarthristis",
+      "alias": "Osteoarthristis",
+      "file": "(self)",
+      "confidence": "exact",
+      "reason": "model label"
+    },
+    {
+      "canonical": "Osteoarthristis",
+      "alias": "Osteoarthritis",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/ayurvedic.csv",
+      "confidence": "manual_alias",
+      "reason": "training matrix misspells 'Osteoarthritis'; ayurvedic.csv uses the correct spelling"
+    },
+    {
+      "canonical": "Paralysis (brain hemorrhage)",
+      "alias": "Paralysis (brain hemorrhage)",
+      "file": "(self)",
+      "confidence": "exact",
+      "reason": "model label"
+    },
+    {
+      "canonical": "Paralysis (brain hemorrhage)",
+      "alias": "Paralysis (brain hemorrhage",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/ayurvedic.csv",
+      "confidence": "manual_alias",
+      "reason": "ayurvedic.csv is missing the closing parenthesis"
+    },
+    {
+      "canonical": "Peptic ulcer diseae",
+      "alias": "Peptic ulcer diseae",
+      "file": "(self)",
+      "confidence": "exact",
+      "reason": "model label"
+    },
+    {
+      "canonical": "Peptic ulcer diseae",
+      "alias": "Peptic ulcer disease",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/ayurvedic.csv",
+      "confidence": "manual_alias",
+      "reason": "training matrix misspells 'disease' as 'diseae'; description/diets/medications/workout/ayurvedic use the correct spelling"
+    },
+    {
+      "canonical": "Peptic ulcer diseae",
+      "alias": "Peptic ulcer disease",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/description.csv",
+      "confidence": "manual_alias",
+      "reason": "training matrix misspells 'disease' as 'diseae'; description/diets/medications/workout/ayurvedic use the correct spelling"
+    },
+    {
+      "canonical": "Peptic ulcer diseae",
+      "alias": "Peptic ulcer disease",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/diets.csv",
+      "confidence": "manual_alias",
+      "reason": "training matrix misspells 'disease' as 'diseae'; description/diets/medications/workout/ayurvedic use the correct spelling"
+    },
+    {
+      "canonical": "Peptic ulcer diseae",
+      "alias": "Peptic ulcer disease",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/medications.csv",
+      "confidence": "manual_alias",
+      "reason": "training matrix misspells 'disease' as 'diseae'; description/diets/medications/workout/ayurvedic use the correct spelling"
+    },
+    {
+      "canonical": "Peptic ulcer diseae",
+      "alias": "Peptic ulcer disease",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/workout_df.csv",
+      "confidence": "manual_alias",
+      "reason": "training matrix misspells 'disease' as 'diseae'; description/diets/medications/workout/ayurvedic use the correct spelling"
+    },
+    {
+      "canonical": "hepatitis A",
+      "alias": "Hepatitis A",
+      "file": "datasets/archive/v1_unattributed_originals/datasets/ayurvedic.csv",
+      "confidence": "normalized",
+      "reason": "differs only by case or whitespace"
+    }
+  ],
+  "unresolved_reference_terms": [],
+  "defects_detected": [
+    "training matrix misspells 'Peptic ulcer disease' as 'Peptic ulcer diseae'",
+    "training matrix misspells 'Osteoarthritis' as 'Osteoarthristis'",
+    "training matrix misspells 'Dimorphic hemorrhoids (piles)' as 'Dimorphic hemmorhoids(piles)'",
+    "ayurvedic.csv is missing the closing parenthesis on 'Paralysis (brain hemorrhage'",
+    "training matrix carries trailing whitespace on 'Diabetes ' and 'Hypertension '"
+  ],
+  "applied_by": "backend/ml/knowledge.py (reference-text lookup only; model class labels are unchanged)"
+}

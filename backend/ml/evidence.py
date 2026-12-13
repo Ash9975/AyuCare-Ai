@@ -10,7 +10,7 @@ Nothing in the old path asked whether a condition was even *consistent* with
 the symptoms the user reported.
 
 This module supplies the missing question, using only quantities measured
-from ``Training.csv``:
+from the training data (``datasets/processed/training.csv``):
 
 ``P(s | c)``
     Of the training rows labelled ``c``, the share that contain symptom ``s``.
@@ -64,6 +64,7 @@ from typing import Any, Dict, List, Optional, Sequence
 ROOT = Path(__file__).resolve().parents[2]
 MODELS_DIR = ROOT / "models"
 STATS_PATH = MODELS_DIR / "evidence_stats.json"
+PROCESSED_TRAINING = ROOT / "datasets" / "processed" / "training.csv"
 
 # A condition's "common" symptoms: present in at least this share of its own
 # training rows.  Descriptive only -- used to say what is still unknown.
@@ -81,7 +82,7 @@ class EvidenceError(RuntimeError):
 
 
 class EvidenceModel:
-    """Symptom/condition association statistics read from ``Training.csv``."""
+    """Symptom/condition association statistics read from the training data."""
 
     _lock = threading.Lock()
     _instance: Optional["EvidenceModel"] = None
@@ -90,6 +91,7 @@ class EvidenceModel:
         self.total_rows = int(stats["total_rows"])
         self.features: List[str] = list(stats["features"])
         self.classes: List[str] = list(stats["classes"])
+        self.source = str(stats.get("generated_from", "unknown"))
 
         self._symptom_rows: Dict[str, int] = {
             str(k): int(v) for k, v in stats["symptom_rows"].items()
@@ -116,16 +118,25 @@ class EvidenceModel:
     # ------------------------------------------------------------- builders
     @classmethod
     def build_stats(cls, csv_path: Optional[Path] = None) -> Dict[str, Any]:
-        """Derive the association counts straight from ``Training.csv``."""
+        """Derive the association counts straight from the training data.
+
+        Defaults to the rebuilt dataset (``datasets/processed/training.csv``).
+        The legacy ``Training.csv`` can still be passed explicitly for
+        comparison, but it is no longer the source: its 41 labels include
+        conditions the model no longer emits.
+        """
         import pandas as pd
 
-        path = csv_path or (ROOT / "Training.csv")
+        path = csv_path or (PROCESSED_TRAINING)
         if not path.exists():
-            raise EvidenceError(f"Training.csv not found at {path}")
+            raise EvidenceError(f"training data not found at {path}")
 
         frame = pd.read_csv(path)
-        features = [c for c in frame.columns if c != "prognosis"]
-        y = frame["prognosis"].astype(str)
+        label_col = ("condition" if "condition" in frame.columns
+                     else "prognosis")
+        meta = {label_col, "prognosis", "source_row_count", "profile_id"}
+        features = [c for c in frame.columns if c not in meta]
+        y = frame[label_col].astype(str)
 
         symptom_rows = {f: int(frame[f].sum()) for f in features}
         class_rows = {str(k): int(v) for k, v in y.value_counts().items()}
@@ -315,7 +326,7 @@ class EvidenceModel:
                 "median": self.symptoms_per_row_median,
                 "max": self.symptoms_per_row_max,
             },
-            "source": "Training.csv",
+            "source": self.source,
             "note": (
                 "Association counts measured from the training set. They "
                 "describe how symptoms co-occur with labels in that file; "

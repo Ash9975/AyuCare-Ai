@@ -1,0 +1,24 @@
+{
+  "source": {
+    "name": "Human Phenotype Ontology \u2014 disease to phenotype annotations (phenotype.hpoa)",
+    "publisher": "HPO Consortium / Jackson Laboratory & Monarch Initiative",
+    "url": "https://hpo.jax.org/annotations",
+    "license": "HPO custom permissive licence \u2014 free to use with attribution, version display, and no alteration of content (not Creative Commons)",
+    "data_type": "CURATED ASSOCIATIONS from the medical literature \u2014 no patient records",
+    "version": null,
+    "fetched_on": "2026-12-11"
+  },
+  "files": [
+    {
+      "name": "phenotype.hpoa",
+      "source_url": "http://purl.obolibrary.org/obo/hp/phenotype.hpoa",
+      "bytes": 36317805,
+      "sha256": "ea804e729c3560e095bfe88b475911006c4abc9150bd64eedb7a0cb0d84e9f74"
+    }
+  ],
+  "usage": "Read-only external corroboration (criterion S4). Used to ask 'does an independent, citable source document this condition and these phenotypes?'. Never used to generate training rows.",
+  "limitations": [
+    "Skews towards rare and genetic conditions; coverage of common infectious and lifestyle conditions is expected to be partial.",
+    "Annotations carry frequency and evidence codes; we do not modify the file."
+  ]
+}

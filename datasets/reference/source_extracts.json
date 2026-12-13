@@ -1,0 +1,727 @@
+{
+  "_meta": {
+    "fetched_on": "2026-12-11",
+    "note": "verbatim extracts from NHS.uk and WHO; not written or edited by the project"
+  },
+  "Arthritis": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/arthritis/",
+    "page_title": "Arthritis",
+    "page_last_reviewed": "19 January 2026",
+    "definition_verbatim": "Arthritis is a condition that causes pain, swelling and stiffness in one or more joints. It can make moving the affected joints difficult.",
+    "definition_url_section": "Arthritis (opening of page)",
+    "self_care_verbatim": [
+      "exercise regularly – low impact activities are best, such as swimming, walking, pilates and yoga",
+      "eat a healthy, balanced diet",
+      "keep to a healthy weight – being overweight can put strain on your joints",
+      "do not smoke because it can make your symptoms worse",
+      "do not drink too much alcohol"
+    ],
+    "see_a_doctor_verbatim": [
+      "you have unexplained pain, swelling or stiffness in your joints that does not go away in a few days"
+    ],
+    "urgent_verbatim": [
+      "you have severe pain and swelling in just 1 joint that started suddenly",
+      "your pain does not get better with painkillers, such as paracetamol",
+      "the skin around your joint is red or hot (redness may be harder to see on brown and black skin)",
+      "you have sore joints with a high or low temperature, or you feel hot, cold or shivery",
+      "you have sore joints and conjunctivitis, or sore eyes and problems with your vision",
+      "you have sore joints and pain when you pee, discharge from your penis or vagina, or a rash or sores on your genitals"
+    ],
+    "notes": "Hub-style page linking to separate osteoarthritis, gout, rheumatoid arthritis etc pages. No 'See a GP if' 999 section; urgent section is 'Ask for an urgent GP appointment or get help from NHS 111'.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Benign paroxysmal positional vertigo (BPPV)": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/vertigo/",
+    "page_title": "Vertigo",
+    "page_last_reviewed": "02 May 2023",
+    "definition_verbatim": "Vertigo feels like you or everything around you is spinning – enough to affect your balance. It's more than just feeling dizzy.",
+    "definition_url_section": "Symptoms of vertigo",
+    "self_care_verbatim": [
+      "lie still in a quiet, dark room to reduce the spinning feeling",
+      "move your head carefully and slowly during daily activities",
+      "sit down straight away when you feel dizzy",
+      "turn on the lights if you get up at night",
+      "use a walking stick if you're at risk of falling",
+      "sleep with your head slightly raised on 2 or more pillows",
+      "get out of bed slowly and sit on the edge of the bed for a while before standing up",
+      "try to relax – anxiety can make vertigo worse",
+      "do not bend over to pick things up – squat to lower yourself instead",
+      "do not stretch your neck – for example, while reaching up to a high shelf"
+    ],
+    "see_a_doctor_verbatim": [
+      "you have vertigo that will not go away or keeps coming back"
+    ],
+    "urgent_verbatim": [
+      "have a severe headache",
+      "are being sick or feel very sick",
+      "have a very high temperature, or feel hot, cold or shivery",
+      "double vision or loss of vision",
+      "hearing loss",
+      "trouble speaking",
+      "leg or arm weakness, numbness or tingling"
+    ],
+    "notes": "Page covers vertigo generally, not BPPV specifically. BPPV appears only once, under 'What causes vertigo': 'benign paroxysmal positional vertigo (BPPV) – where specific head movements cause vertigo'. The page links out to the Ménière's Society for BPPV information.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Bronchial Asthma": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/asthma/",
+    "page_title": "Asthma",
+    "page_last_reviewed": "07 April 2025",
+    "definition_verbatim": "Asthma is a common condition that affects your breathing. It cannot currently be cured, but if it's well treated you should not have problems with symptoms.",
+    "definition_url_section": "Asthma (opening of page)",
+    "self_care_verbatim": [
+      "always have your inhaler with you",
+      "use your inhalers as recommended by your care team",
+      "try to avoid things that trigger your asthma symptoms, such as air pollution, smoke, pollen or animals",
+      "exercise regularly – get advice from your doctor or nurse about exercising safely if exercise triggers your asthma symptoms",
+      "keep to a healthy weight",
+      "have vaccinations such as the flu vaccine – viruses such as flu can make asthma symptoms worse",
+      "do not smoke – get help to quit smoking if you need it",
+      "do not take medicines for other conditions without checking with a pharmacist or doctor – some medicines such as aspirin, ibuprofen and beta blockers can trigger asthma symptoms in some people"
+    ],
+    "see_a_doctor_verbatim": [
+      "you or your child have asthma symptoms",
+      "you or your child have asthma and treatments are not helping, you're needing to use your inhaler more often, or you need advice about using your inhaler",
+      "you or your child have asthma and your symptoms are not improving or are stopping you doing your usual activities or waking you up at night"
+    ],
+    "urgent_verbatim": [
+      "start to feel worse at any time",
+      "do not feel better after taking the maximum dose using an asthma reliever inhaler",
+      "do not have an asthma inhaler",
+      "you've had an asthma attack and have recovered"
+    ],
+    "notes": "NHS page is titled 'Asthma' (not 'Bronchial Asthma'). Last urgent bullet is from 'Urgent advice: Ask for an urgent GP appointment if' section; the other three are from 'Immediate action required: Call 999 if'.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Dengue": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/dengue/",
+    "page_title": "Dengue",
+    "page_last_reviewed": "13 August 2026",
+    "definition_verbatim": "Dengue, also known as dengue fever, is an infection spread by mosquitoes. It's not usually serious and often gets better on its own. Some people get a more severe type of dengue, but this is rare.",
+    "definition_url_section": "Dengue (opening of page)",
+    "self_care_verbatim": [
+      "resting",
+      "drinking plenty of fluids",
+      "taking paracetamol to help bring down your temperature and ease any pain",
+      "Do not take anti-inflammatory painkillers like ibuprofen or aspirin. These can cause bleeding problems if you have dengue.",
+      "wear long-sleeved clothing and trousers to cover your arms and legs, particularly during early morning and early evening",
+      "use insect repellent on your skin (ideally one that contains the ingredient DEET)",
+      "close windows and doors whenever possible, or use blinds or screens",
+      "sleep under a mosquito net treated with insecticide, including during the day"
+    ],
+    "see_a_doctor_verbatim": [
+      "you feel unwell after travelling to a country where dengue is found"
+    ],
+    "urgent_verbatim": [
+      "you have travelled to a country where dengue is found and you have symptoms of severe dengue"
+    ],
+    "notes": "NHS page exists after all (WHO fallback not needed). The 'Do not take anti-inflammatory painkillers...' item is a sentence from the Treatments section, not a list bullet.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Diabetes": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/diabetes/",
+    "page_title": "Diabetes",
+    "page_last_reviewed": "26 June 2025",
+    "definition_verbatim": "Diabetes is a condition that causes your blood glucose (sugar) level to become too high.",
+    "definition_url_section": "Diabetes (opening of page)",
+    "self_care_verbatim": [
+      "eating a balanced diet",
+      "exercising regularly",
+      "maintaining a healthy weight"
+    ],
+    "see_a_doctor_verbatim": [
+      "have a higher risk of developing diabetes"
+    ],
+    "urgent_verbatim": [
+      "you or your child has any symptoms of diabetes"
+    ],
+    "notes": "Hub page linking to type 1, type 2 and gestational diabetes pages; it does not describe a single diabetes type in detail. Self-care bullets are from the risk-reduction list under 'Causes of diabetes'.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Drug Reaction": {
+    "status": "not_found",
+    "url": "https://www.nhs.uk/conditions/medicine-side-effects/",
+    "alternative_page": "https://www.nhs.uk/conditions/allergies/ (NHS 'Allergies' page, which lists 'certain medicines' among allergens) and https://www.nhs.uk/conditions/anaphylaxis/ (NHS 'Anaphylaxis' page, which notes reactions caused by medicine). Also tried and 404: https://www.nhs.uk/conditions/allergic-reactions/, https://www.nhs.uk/conditions/drug-reaction/, https://www.nhs.uk/conditions/medicine-allergy/, https://www.nhs.uk/conditions/allergic-reaction-to-medicine/, https://www.nhs.uk/conditions/drug-allergy/",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "GERD": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+    "page_title": "Heartburn and acid reflux",
+    "page_last_reviewed": "20 November 2023",
+    "definition_verbatim": "Heartburn is a burning feeling in the chest caused by stomach acid travelling up towards the throat (acid reflux). If it keeps happening, it may be called gastro-oesophageal reflux disease (GORD).",
+    "definition_url_section": "Heartburn and acid reflux (opening of page)",
+    "self_care_verbatim": [
+      "eat smaller, more frequent meals",
+      "try to lose weight if you're overweight",
+      "try to find ways to relax",
+      "do not have food or drink that triggers your symptoms",
+      "do not eat within 3 or 4 hours before bed",
+      "do not wear clothes that are tight around your waist",
+      "do not smoke",
+      "do not drink too much alcohol",
+      "do not stop taking any prescribed medicine without speaking to a doctor first"
+    ],
+    "see_a_doctor_verbatim": [
+      "lifestyle changes and pharmacy medicines are not helping your heartburn",
+      "you have heartburn most days",
+      "you also have other symptoms, like food getting stuck in your throat, frequently being sick, or losing weight for no reason"
+    ],
+    "urgent_verbatim": [],
+    "notes": "Page is titled 'Heartburn and acid reflux' and uses the spelling 'gastro-oesophageal reflux disease (GORD)'. No urgent or 999 section; it says to contact a GP, 111.nhs.uk or call 111 if symptoms get worse.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Hemorrhoids": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/haemorrhoids/",
+    "page_title": "Piles (haemorrhoids)",
+    "page_last_reviewed": "01 April 2026",
+    "definition_verbatim": "Piles (haemorrhoids) are lumps inside and around your bottom (anus). They often get better on their own after a few days. There are things you can do to treat and prevent piles.",
+    "definition_url_section": "Piles (haemorrhoids) (opening of page)",
+    "self_care_verbatim": [
+      "gently push a pile back inside if you can",
+      "take paracetamol if piles hurt",
+      "use an ice pack wrapped in a towel to ease discomfort",
+      "drink lots of fluid and eat plenty of fibre to keep your poo soft",
+      "take a warm bath to ease itching and pain",
+      "keep your bottom clean and dry – pat (rather than rub) it dry",
+      "cut down on alcohol and caffeine (like tea, coffee and cola) to avoid constipation",
+      "do not ignore the urge to poo",
+      "do not push too hard when pooing",
+      "do not take painkillers that contain codeine, as they can cause constipation",
+      "do not take ibuprofen if your piles are bleeding",
+      "do not spend more time than you need to on the toilet"
+    ],
+    "see_a_doctor_verbatim": [
+      "you have symptoms of piles and they're getting worse or there's no improvement after trying treatments at home",
+      "you keep getting piles",
+      "you notice a change around your anus that is not normal for you"
+    ],
+    "urgent_verbatim": [
+      "your temperature is very high, or you feel hot, cold or shivery and generally unwell",
+      "painless bleeding from the bottom",
+      "pus is leaking from your piles",
+      "you are bleeding non-stop",
+      "there is a lot of blood or you see large blood clots",
+      "you are in severe pain"
+    ],
+    "notes": "URL changed: https://www.nhs.uk/conditions/piles/ returned 404; the live page is https://www.nhs.uk/conditions/haemorrhoids/. Last three urgent bullets are from 'Immediate action required: Go to A&E or call 999 if you have piles and:'.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Hypertension": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/high-blood-pressure-hypertension/",
+    "page_title": "High blood pressure",
+    "page_last_reviewed": "19 July 2024",
+    "definition_verbatim": "High blood pressure (also called hypertension) can lead to serious problems like heart attacks or strokes. But lifestyle changes and blood pressure medicines can help you stay healthy.",
+    "definition_url_section": "High blood pressure (opening of page)",
+    "self_care_verbatim": [
+      "have a healthy, balanced diet",
+      "exercise regularly – aim to do at least 150 minutes of exercise a week",
+      "lose weight if you're overweight",
+      "do not eat too much salt – avoid salty food or adding salt to your meals",
+      "do not drink too much alcohol – avoid drinking more than 14 alcohol units a week on a regular basis",
+      "do not drink too much caffeine – drinks high in caffeine include coffee, tea and cola",
+      "do not smoke"
+    ],
+    "see_a_doctor_verbatim": [
+      "you think you might have high blood pressure or might be at risk of having high blood pressure",
+      "you're aged 40 or over and have not had your blood pressure checked for more than 5 years"
+    ],
+    "urgent_verbatim": [
+      "you often have headaches or blurred vision",
+      "you have chest pain that comes and goes",
+      "you have other symptoms you're worried could be caused by high blood pressure",
+      "you get sudden pain or discomfort in your chest that does not go away – the pain can feel like squeezing or pressure inside your chest, burning or indigestion",
+      "you get pain that spreads to your left or right arm, or your neck, jaw, stomach or back",
+      "you have chest pain and you feel sweaty, sick, light headed or short of breath"
+    ],
+    "notes": "Page title is 'High blood pressure'; hypertension only appears in the opening sentence. The see-a-doctor bullets are actually from 'Non-urgent advice: Get your blood pressure checked at a pharmacy or GP surgery if:'. Last three urgent bullets are from the 'Call 999 if' section.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Hyperthyroidism": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/",
+    "page_title": "Overview - Overactive thyroid (hyperthyroidism)",
+    "page_last_reviewed": "11 April 2023",
+    "definition_verbatim": "An overactive thyroid, also known as hyperthyroidism or thyrotoxicosis, is where the thyroid gland produces too much of the thyroid hormones.",
+    "definition_url_section": "Overview",
+    "self_care_verbatim": [],
+    "see_a_doctor_verbatim": [
+      "See a GP if you have symptoms of an overactive thyroid."
+    ],
+    "urgent_verbatim": [],
+    "notes": "URL changed: the given .../overactive-thyroid-thyrotoxicosis/ and .../overactive-thyroid/ both 404; live page is .../overactive-thyroid-hyperthyroidism/. Older-style hub page with a Contents list (Overview, Symptoms, Causes, Diagnosis, Treatment, Complications); no Do/Don't self-care section and no urgent/999 section.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Hypoglycemia": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/hypoglycaemia/",
+    "page_title": "Low blood sugar (hypoglycaemia)",
+    "page_last_reviewed": "03 August 2023",
+    "definition_verbatim": "Low blood sugar (hypoglycaemia or a hypo) is usually where your blood sugar (glucose) is below 4mmol/L. It needs to be treated quickly to stop it getting worse, but you can usually treat it yourself.",
+    "definition_url_section": "Low blood sugar (hypoglycaemia) (opening of page)",
+    "self_care_verbatim": [
+      "follow the treatment plan agreed with your diabetes care team, including adjusting your insulin dose when you need to",
+      "check your blood sugar regularly",
+      "carry something with you that will raise your blood sugar quickly, such as sugary drinks, sweets or glucose tablets",
+      "carry a glucagon injection kit and medical ID with you",
+      "make sure your family and friends know how to treat severe low blood sugar",
+      "do not skip or delay meals",
+      "do not drink too much alcohol – keep to the recommended guidelines of no more than 14 units of alcohol a week, spread over 3 days or more",
+      "do not drink alcohol without eating"
+    ],
+    "see_a_doctor_verbatim": [
+      "you have diabetes and you get low blood sugar (hypos) often, you've had severe hypos or you've had hypos at night",
+      "you have diabetes and you do not always recognise the symptoms when you have low blood sugar",
+      "you do not have diabetes and you get symptoms of low blood sugar such as shaking, sweating, a fast heartbeat and feeling confused"
+    ],
+    "urgent_verbatim": [
+      "a glucagon injection is not available or you do not know how to use it",
+      "you've given a glucagon injection and they have not recovered within 10 minutes",
+      "they've been drinking alcohol"
+    ],
+    "notes": "Page title is 'Low blood sugar (hypoglycaemia)'. The urgent bullets are from 'Immediate action required: Call 999 if'.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Hypothyroidism": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/",
+    "page_title": "Underactive thyroid (hypothyroidism)",
+    "page_last_reviewed": "28 April 2025",
+    "definition_verbatim": "An underactive thyroid (hypothyroidism) is a common condition where the thyroid gland in your neck does not make enough hormones. This can cause symptoms like tiredness and weight gain. It can be managed with treatment.",
+    "definition_url_section": "Underactive thyroid (hypothyroidism) (opening of page)",
+    "self_care_verbatim": [],
+    "see_a_doctor_verbatim": [
+      "you think you might have an underactive thyroid"
+    ],
+    "urgent_verbatim": [],
+    "notes": "No Do/Don't self-care section and no urgent/999 section on this page.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Impetigo": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/impetigo/",
+    "page_title": "Impetigo",
+    "page_last_reviewed": "06 June 2024",
+    "definition_verbatim": "Impetigo is a skin infection that's very contagious but not usually serious. Anyone can get it, but it's more common in young children. With treatment, impetigo often gets better in a few days.",
+    "definition_url_section": "Impetigo (opening of page)",
+    "self_care_verbatim": [
+      "stay away from work, school or nursery until no longer contagious",
+      "wash affected areas with soap and water and dry them thoroughly",
+      "wash your hands frequently, particularly before and after using antibiotic cream",
+      "wash flannels, towels, sheets and pillowcases at a high temperature",
+      "wash toys with detergent and warm water if your children have impetigo",
+      "do not touch or scratch sores, blisters or crusty patches – this also helps stop scarring",
+      "do not have close contact with children or people with diabetes or a weakened immune system (if they're having chemotherapy, for example)",
+      "do not share flannels, towels, sheets or pillowcases",
+      "do not prepare food for other people if you have impetigo",
+      "do not go to the gym or play contact sports like football"
+    ],
+    "see_a_doctor_verbatim": [
+      "your child is aged 11 months or younger",
+      "you're breastfeeding and the impetigo sores are on your breasts",
+      "have a weakened immune system, for example, from chemotherapy",
+      "have had treatment but the symptoms have changed or become worse",
+      "have had impetigo in the past year and it has come back"
+    ],
+    "urgent_verbatim": [],
+    "notes": "No urgent or 999 section; there is a 'Non-urgent advice: See a pharmacist if:' section instead.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Malaria": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/malaria/",
+    "page_title": "Malaria",
+    "page_last_reviewed": "29 July 2025",
+    "definition_verbatim": "Malaria is a serious infection spread by mosquitoes found in some parts of the world. You can die from it if it's not diagnosed and treated quickly.",
+    "definition_url_section": "Malaria (opening of page)",
+    "self_care_verbatim": [
+      "take any antimalarial medicine you're prescribed – you usually need to start taking it a few days or weeks before you go, until a few weeks after you get back",
+      "use insect repellent on your skin – make sure it's 50% DEET-based",
+      "sleep under mosquito nets treated with insecticide",
+      "wear long-sleeved clothing and trousers to cover your arms and legs in the evening, when mosquitos are most active"
+    ],
+    "see_a_doctor_verbatim": [],
+    "urgent_verbatim": [
+      "you have malaria symptoms and you've travelled to a country where malaria is found during the last 12 months"
+    ],
+    "notes": "Page has no separate 'See a GP if' section; the only help-seeking bullet is in 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Migraine": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/migraine/",
+    "page_title": "Migraine",
+    "page_last_reviewed": "10 March 2026",
+    "definition_verbatim": "Migraine is a condition that causes symptoms such as a severe headache, feeling sick and sensitivity to light. There is treatment to help manage symptoms.",
+    "definition_url_section": "Migraine (opening of page)",
+    "self_care_verbatim": [
+      "try sleeping or lying down in a darkened room during a migraine attack",
+      "try to avoid things you know trigger your migraine attacks",
+      "stay well hydrated, and limit how much caffeine and alcohol you drink",
+      "try to keep to a healthy weight",
+      "eat meals at regular times",
+      "get regular exercise",
+      "get plenty of sleep",
+      "try to manage your stress"
+    ],
+    "see_a_doctor_verbatim": [
+      "your migraine attacks are severe or getting worse, or lasting longer than usual",
+      "you have migraine attacks more than once a week",
+      "you're finding it difficult to control your migraine",
+      "you regularly get migraine before or during your period"
+    ],
+    "urgent_verbatim": [
+      "it's lasted longer than 72 hours",
+      "aura symptoms last longer than 1 hour at a time",
+      "you're pregnant or just had a baby",
+      "have a headache that came on suddenly and is extremely painful",
+      "have problems speaking or remembering things",
+      "lose your vision, or have blurred or double vision",
+      "feel drowsy or confused",
+      "have a seizure or fit",
+      "have a very high temperature and symptoms of meningitis",
+      "cannot move or have weakness in the arms or legs on 1 side of your body, or 1 side of your face",
+      "have recently had a head injury"
+    ],
+    "notes": "First three urgent bullets from 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:', the rest from 'Immediate action required: Call 999 if you or your child:'.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Peptic ulcer disease": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/stomach-ulcer/",
+    "page_title": "Stomach ulcer",
+    "page_last_reviewed": "12 August 2025",
+    "definition_verbatim": "Stomach ulcers (also called peptic or gastric ulcers) are sores in the stomach. They can be serious, but most people recover with treatment.",
+    "definition_url_section": "Stomach ulcer (opening of page)",
+    "self_care_verbatim": [
+      "eat smaller meals",
+      "eat your evening meal 3 to 4 hours before going to bed",
+      "try to keep to a healthy weight",
+      "take steps to manage stress",
+      "do not take anti-inflammatory painkillers (such as ibuprofen) without speaking to a doctor first",
+      "do not have food or drink that triggers your symptoms, which can include fatty or spicy foods, coffee and chocolate",
+      "do not smoke",
+      "do not drink too much alcohol"
+    ],
+    "see_a_doctor_verbatim": [
+      "you have indigestion that does not go away with treatment",
+      "your tummy pain keeps coming back"
+    ],
+    "urgent_verbatim": [
+      "your tummy pain is getting worse or does not go away",
+      "you've lost your appetite",
+      "you feel full after a very small amount of food",
+      "you've lost weight without trying to",
+      "it feels like you have a lump in your tummy",
+      "it's painful or difficult to swallow",
+      "you keep being sick (vomiting)",
+      "you feel tired all the time",
+      "you're vomiting bright red blood or your vomit looks like ground coffee",
+      "your poo has blood in it, or is black, sticky and very smelly",
+      "you have severe tummy pain",
+      "it's painful to touch your tummy",
+      "you have chest pain that started suddenly"
+    ],
+    "notes": "Page title 'Stomach ulcer'; it notes 'This page also covers sores in the intestine (duodenal ulcers).' First eight urgent bullets from the 111 section, last five from 'Immediate action required: Call 999 or go to A&E if:'.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Pneumonia": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/pneumonia/",
+    "page_title": "Pneumonia",
+    "page_last_reviewed": "17 July 2026",
+    "definition_verbatim": "Pneumonia is inflammation of the lungs, usually caused by an infection. Some people will need to be treated with antibiotics, but babies, older people, and people with heart or lung conditions are at risk of getting seriously ill and may need treatment in hospital.",
+    "definition_url_section": "Pneumonia (opening of page)",
+    "self_care_verbatim": [
+      "rest until you feel better – try to stay at home if you have a high temperature or do not feel well enough to do normal activities",
+      "drink plenty of fluids",
+      "take paracetamol or ibuprofen (if you have been told you can take it) to help with pain or a high temperature",
+      "cover your mouth and nose with a tissue when you cough or sneeze",
+      "put used tissues in the bin as quickly as possible",
+      "wash your hands regularly with water and soap",
+      "do not take cough medicine – coughing helps your body get rid of the infection",
+      "do not smoke"
+    ],
+    "see_a_doctor_verbatim": [],
+    "urgent_verbatim": [
+      "you've had a cough for up to 3 weeks",
+      "you're coughing up yellow or green mucus (phlegm)",
+      "you have chest pain that comes and goes, or happens when breathing or coughing",
+      "you're feeling short of breath",
+      "you're struggling to breathe – you're choking, gasping and unable to speak",
+      "you have pale, blue or blotchy skin, lips or tongue",
+      "you're coughing up blood",
+      "you suddenly feel confused – for example, you do not know where you are",
+      "you cannot wake your baby or they feel floppy"
+    ],
+    "notes": "Page has no 'See a GP if' section, only 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:' and 'Immediate action required: Call 999 or go to A&E if:'.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Psoriasis": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/psoriasis/",
+    "page_title": "Psoriasis",
+    "page_last_reviewed": "10 March 2026",
+    "definition_verbatim": "Psoriasis is a common skin condition that causes itchy and painful patches of dry, flaky skin. It cannot be cured, but there are treatments to help manage your symptoms.",
+    "definition_url_section": "Psoriasis (opening of page)",
+    "self_care_verbatim": [
+      "try to avoid the things that make your symptoms worse (triggers)",
+      "have a healthy, balanced diet",
+      "get regular exercise",
+      "try to reduce stress if you can",
+      "try not to drink too much alcohol",
+      "try to stop smoking, if you smoke",
+      "do not share your moisturising treatments (emollients) with anyone else",
+      "do not put your fingers into a pot of emollient – use a spoon, spatula or pump dispenser instead",
+      "do not smoke or go near naked flames if you use an emollient – clothing and bedding that's been in contact with an emollient burns more easily"
+    ],
+    "see_a_doctor_verbatim": [
+      "you have symptoms of psoriasis",
+      "you have psoriasis and your treatment is not working or is giving you side effects",
+      "you have psoriasis and also have pain, stiffness and swelling in your joints that keeps coming back"
+    ],
+    "urgent_verbatim": [
+      "your skin quickly turns red and you develop white, pus-filled bumps that join together – redness may be harder to see on brown or black skin",
+      "have psoriasis patches on your feet that turn yellow-brown and are filled with pus",
+      "your fingers and toes have red, scaly pus-filled bumps on the tips – redness may be harder to see on brown or black skin"
+    ],
+    "notes": "Urgent bullets are from 'Immediate action required: Call 999 or go to A&E if:'.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Tuberculosis": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/tuberculosis-tb/",
+    "page_title": "Tuberculosis (TB)",
+    "page_last_reviewed": "10 September 2026",
+    "definition_verbatim": "Tuberculosis (TB) is an infection that usually affects the lungs. It can be treated with antibiotics but can be serious if not treated. There's a vaccine that helps protect some people who are at risk from TB.",
+    "definition_url_section": "Tuberculosis (TB) (opening of page)",
+    "self_care_verbatim": [],
+    "see_a_doctor_verbatim": [
+      "you've had a cough for more than 3 weeks",
+      "you're feeling tired all the time for no reason",
+      "you have a high temperature or night sweats that do not go away",
+      "you often do not feel hungry",
+      "you keep losing weight without trying",
+      "you've spent a lot of time with someone who has tuberculosis (TB) and has symptoms (for example, you live with someone who has it)"
+    ],
+    "urgent_verbatim": [
+      "you're coughing up blood or mucus (phlegm) with blood in it",
+      "you have a stiff neck and a severe headache",
+      "it's painful to look at bright lights",
+      "you've had a seizure or fit",
+      "you've had a change in behaviour – such as sudden confusion",
+      "you have weakness or loss of movement in part of the body"
+    ],
+    "notes": "No Do/Don't self-care section on this page. First urgent bullet from the NHS 111 section, the rest from 'Immediate action required: Call 999 or go to A&E if:' (signs TB has spread to the brain).",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Typhoid": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/typhoid-fever/",
+    "page_title": "Typhoid fever",
+    "page_last_reviewed": "02 July 2025",
+    "definition_verbatim": "Typhoid fever is an infection spread through unclean food or water. It can cause serious problems if not treated. You should have a typhoid vaccination if you're travelling to an area where there's a risk of getting it.",
+    "definition_url_section": "Typhoid fever (opening of page)",
+    "self_care_verbatim": [
+      "regularly wash your hands with soap and warm water, especially after using the toilet, and before preparing food or eating food",
+      "use sanitiser gel if soap and clean water are not available to wash your hands",
+      "use bottled water or cooled boiled water to brush your teeth",
+      "drink bottled drinks and cans, or drinks made with boiled water",
+      "eat food that has been recently and thoroughly cooked, and is served hot",
+      "do not have ice in your drinks",
+      "do not eat raw or lightly cooked meat or seafood",
+      "do not eat salads or uncooked fruit and vegetables that you have not washed or peeled yourself",
+      "do not have dairy products – like milk, cheese, yoghurt or ice cream – made from unpasteurised milk",
+      "do not eat food that has been left uncovered",
+      "do not prepare or serve food for other people if you have or think you may have typhoid fever"
+    ],
+    "see_a_doctor_verbatim": [],
+    "urgent_verbatim": [
+      "you have travelled to an area with typhoid fever and feel unwell, even if you have been vaccinated",
+      "you have been treated for typhoid fever and your symptoms get worse, do not get better or have come back",
+      "you get a sudden stomach pain that keeps getting worse",
+      "your poo is black or dark red",
+      "you vomit blood or have vomit that looks like ground coffee"
+    ],
+    "notes": "URL changed: https://www.nhs.uk/conditions/typhoid/ 404s; live page is https://www.nhs.uk/conditions/typhoid-fever/. No 'See a GP if' section; first two urgent bullets from 'Urgent advice: Get help from NHS 111 if:', last three from 'Immediate action required: Call 999 or go to A&E if:'.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Varicose veins": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/varicose-veins/",
+    "page_title": "Varicose veins",
+    "page_last_reviewed": "01 July 2024",
+    "definition_verbatim": "Varicose veins are swollen, twisted veins under the skin, usually on the legs. They're common and are not usually serious, but there are treatments that can help if they're causing problems.",
+    "definition_url_section": "Varicose veins (opening of page)",
+    "self_care_verbatim": [
+      "try to keep to a healthy weight",
+      "put your legs up when possible – for example, lie down with your legs on cushions",
+      "exercise regularly, such as running or walking, to improve blood flow",
+      "use a moisturising cream or lotion if you have dry, flaky or itchy skin",
+      "try not to injure your legs, to help prevent bleeding",
+      "do not stand for long periods",
+      "do not sit for long periods, unless your feet are raised",
+      "do not smoke, as it damages your veins – get help to quit smoking"
+    ],
+    "see_a_doctor_verbatim": [
+      "you have symptoms such as pain, itching or swelling in your legs",
+      "you get a sore on your leg that has not healed after 2 weeks",
+      "they are getting worse"
+    ],
+    "urgent_verbatim": [
+      "you have varicose veins that are bleeding"
+    ],
+    "notes": "No 999 section; the urgent bullet is from 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:'.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Chicken pox": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/chickenpox/",
+    "page_title": "Chickenpox",
+    "page_last_reviewed": "31 January 2025",
+    "definition_verbatim": "Chickenpox is a common infection that spreads easily and mostly affects children. It usually gets better on its own after 1 to 2 weeks without needing to see a GP, but can be serious in some people.",
+    "definition_url_section": "Chickenpox (opening of page)",
+    "self_care_verbatim": [
+      "drink plenty of fluids (try ice lollies if your child is not drinking)",
+      "take paracetamol to help with any pain and discomfort",
+      "cut your child's fingernails and put socks on their hands at night to stop them scratching",
+      "use cooling creams or gels from a pharmacy",
+      "speak to a pharmacist about using antihistamine medicine to help itching",
+      "bathe in cool water and pat the skin dry (do not rub)",
+      "dress in loose clothes",
+      "do not use ibuprofen unless you're told to by a doctor, as it may cause serious skin infections",
+      "do not give aspirin to children under 16 years",
+      "do not scratch the spots, as scratching can cause scarring"
+    ],
+    "see_a_doctor_verbatim": [
+      "you're not sure it's chickenpox",
+      "you're breastfeeding and have chickenpox symptoms"
+    ],
+    "urgent_verbatim": [
+      "the symptoms get worse, such as red, hot or painful skin around the blisters (redness may be harder to see on brown or black skin)",
+      "your child has chickenpox and is showing signs of dehydration, such as fewer wet nappies",
+      "you've been near someone with chickenpox and you have a weakened immune system or you're pregnant",
+      "you think your newborn baby has chickenpox or has been near someone with chickenpox",
+      "you have chickenpox and you're more short of breath than usual",
+      "you or your child have any other symptoms you're worried about"
+    ],
+    "notes": "Urgent bullets are from 'Urgent advice: Get help from NHS 111 now if:'. Page also carries a warning: 'Do not go near newborn babies or anyone who's pregnant or has a weakened immune system, as chickenpox can be dangerous for them.'",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Common Cold": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/common-cold/",
+    "page_title": "Common cold",
+    "page_last_reviewed": "22 March 2024",
+    "definition_verbatim": "You can often treat a cold without seeing a GP. You should begin to feel better in about 1 to 2 weeks.",
+    "definition_url_section": "Common cold (opening of page)",
+    "self_care_verbatim": [
+      "get plenty of rest",
+      "drink lots of fluid, such as water, to avoid dehydration",
+      "eat healthy food (it's common for small children to lose their appetite for a few days)",
+      "gargle salt water to soothe a sore throat (not suitable for children)",
+      "drink a hot lemon and honey drink to soothe a sore throat",
+      "breathe in steam to ease a blocked nose – try sitting in the bathroom with a hot shower running",
+      "do not let children breathe in steam from a bowl of hot water because of the risk of scalding",
+      "do not give aspirin to children under the age of 16",
+      "do not smoke as it can make your symptoms worse"
+    ],
+    "see_a_doctor_verbatim": [
+      "you have a high temperature for more than 3 days",
+      "your cold symptoms get worse",
+      "your temperature is very high, or you feel hot, cold or shivery",
+      "you feel short of breath or have chest pain",
+      "you're worried about your child's cold symptoms",
+      "your cold symptoms do not get better after 10 days",
+      "you have a cough for more than 3 weeks",
+      "you get cold symptoms and you have a long-term medical condition (for example, diabetes, or a heart, lung or kidney condition)",
+      "you get cold symptoms and you have a weakened immune system (for example, because you're having chemotherapy)"
+    ],
+    "urgent_verbatim": [],
+    "notes": "Content is thin on definition: the page has no sentence defining a cold, only the opening self-care/prognosis statement quoted above. No urgent or 999 section.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Cervical spondylosis": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+    "page_title": "Cervical spondylosis",
+    "page_last_reviewed": "02 August 2023",
+    "definition_verbatim": "Cervical spondylosis is a common condition that can cause neck and shoulder pain, often in people over 40. A GP should check more serious cases affecting the spine.",
+    "definition_url_section": "Cervical spondylosis (opening of page)",
+    "self_care_verbatim": [
+      "try gentle neck exercises",
+      "improve your posture",
+      "take painkillers, like paracetamol and ibuprofen, to ease any pain and stiffness"
+    ],
+    "see_a_doctor_verbatim": [
+      "neck pain or stiffness that does not go away after a few weeks",
+      "neck pain that is worse when you move"
+    ],
+    "urgent_verbatim": [
+      "you have severe neck pain that starts suddenly, or pain that is getting worse quickly",
+      "heaviness or weakness in your arms or legs",
+      "pins and needles in an arm, as well as pain in your neck or arm",
+      "pain between your shoulder blades",
+      "new problems walking",
+      "loss of bladder or bowel control",
+      "sudden lack of co-ordination – for example, with tasks like buttoning a shirt",
+      "somebody's face droops on 1 side (the mouth or eye may have drooped)",
+      "a person cannot lift up both arms and keep them there",
+      "a person has difficulty speaking (speech may be slurred or garbled)"
+    ],
+    "notes": "First four urgent bullets from 'Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if you have:', the rest from 'Immediate action required: Call 999 if you have any of these:'.",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  },
+  "Osteoarthritis": {
+    "status": "ok",
+    "url": "https://www.nhs.uk/conditions/osteoarthritis/",
+    "page_title": "Overview - Osteoarthritis",
+    "page_last_reviewed": "20 March 2023",
+    "definition_verbatim": "Osteoarthritis is a condition that causes joints to become painful and stiff. It's the most common type of arthritis in the UK.",
+    "definition_url_section": "Overview",
+    "self_care_verbatim": [
+      "regular exercise",
+      "losing weight if you're overweight",
+      "wearing suitable footwear",
+      "using special devices to reduce the strain on your joints during your everyday activities"
+    ],
+    "see_a_doctor_verbatim": [
+      "You should see your GP if you have persistent symptoms of osteoarthritis so they can confirm the diagnosis and prescribe any necessary treatment."
+    ],
+    "urgent_verbatim": [],
+    "notes": "Older-style hub page with a Contents list (Overview, Symptoms, Treatment and support, Living with); no Do/Don't section and no urgent/999 section. Self-care bullets are from 'Treating osteoarthritis'. Page last reviewed 20 March 2023, next review due 20 March 2026 (overdue).",
+    "license": "Open Government Licence v3.0",
+    "attribution": "© Crown copyright / NHS"
+  }
+}

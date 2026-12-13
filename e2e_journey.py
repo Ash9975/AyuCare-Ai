@@ -74,7 +74,7 @@ def main():
     # 2. catalog
     st, cat = call("GET", "/api/symptoms", token=token)
     check("catalog 132 symptoms", st == 200 and cat.get("total") == 132, str(cat.get("total")))
-    check("catalog has 41 conditions", len(cat.get("known_conditions", [])) == 41)
+    check("catalog has 25 conditions", len(cat.get("known_conditions", [])) == 25)
 
     # 3. preview -> follow-up questions
     st, prev = call("POST", "/api/symptom-assessments/preview",
@@ -103,11 +103,46 @@ def main():
     check("information level present", unc.get("information_level") in
           ("limited", "moderate", "good"), str(unc.get("information_level")))
     guid = result.get("guidance") or {}
+    # Key presence plus shape: the five condition-specific sections are
+    # objects ({available, items, source, note}) so the page can show a
+    # source or an honest "unavailable" state instead of a bare list.
     check("care guidance sections",
-          all(guid.get(k) for k in ("general_information", "lifestyle", "diet",
-                                    "sleep_and_activity", "monitoring",
-                                    "medical_evaluation", "urgent_care_triggers")))
-    check("no medication section", "medications" not in guid and "medicines" not in guid)
+          all(k in guid for k in ("general_information", "lifestyle", "diet",
+                                  "sleep_and_activity", "monitoring",
+                                  "medical_evaluation",
+                                  "urgent_care_triggers", "ayurvedic",
+                                  "precautions", "medications")))
+    five = ("precautions", "diet", "ayurvedic", "medications", "lifestyle")
+    check("guidance sections are structured",
+          all(isinstance(guid.get(k), dict)
+              and {"available", "items", "source", "note"} <= set(guid[k])
+              for k in five))
+    check("available guidance sections cite a source",
+          all((not guid[k]["available"]) or (guid[k]["source"] or {}).get("url")
+              for k in five))
+    check("unavailable sections explain themselves",
+          all(guid[k]["note"] for k in five
+              if not guid[k]["available"]))
+    # The medicine section exists because an open-licensed NHS page can be
+    # quoted -- so it must never carry a dose or a direction.
+    import re as _re
+    dose_patterns = [
+        r"\b\d+\s?(?:mg|mcg|ml|tablets?|pills?|capsules?)\b",
+        r"(?<!than )\b(?:once|twice|three times|four times)\s+(?:a|per)\s+"
+        r"(?:day|night|week)\b",
+        r"\bevery\s+\d+\s?(?:minutes|hours|days)\b",
+        r"\bfor (?:at least )?\d+ (?:days?|weeks?|months?|years?)\b",
+        r"\bkeep taking\b",
+        r"\bfinish (?:all|the|your)\b",
+        r"\btake (?:one|two|three) (?:tablet|pill|capsule|dose)\b",
+    ]
+    blob = json.dumps(guid).lower()
+    check("no dosing or course language in guidance",
+          not any(_re.search(p, blob) for p in dose_patterns),
+          next((p for p in dose_patterns if _re.search(p, blob)), ""))
+    check("medicine section disclaims prescribing",
+          "not a recommendation" in
+          (guid["medications"].get("never_a_prescription") or ""))
     check("disclaimer present", "not a diagnosis" in (result.get("disclaimer") or ""))
 
     # 5. reload

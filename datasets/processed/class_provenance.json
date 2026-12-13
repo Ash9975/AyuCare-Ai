@@ -1,0 +1,951 @@
+{
+  "generated_by": "backend/ml/build_dataset.py",
+  "purpose": "per-class provenance for the retained classes; records how well each class's symptom associations are sourced",
+  "tiers": {
+    "tier_1_citable": "an independent citable source (HPO or DDXPlus) documents this condition",
+    "tier_2_uncited_legacy": "symptom associations come only from the unattributed legacy matrix; no citable source covers it"
+  },
+  "n_classes": 25,
+  "tier_counts": {
+    "tier_2_uncited_legacy": 14,
+    "tier_1_citable": 11
+  },
+  "retention_rules": {
+    "R1_insufficient_symptom_pool": "pool_size < 5",
+    "R2_no_distinguishing_feature": "core_symptoms == 0 and n_signature_symptoms == 0",
+    "R3_liver_cluster_no_lab_separation": "member of the 8-condition liver cluster",
+    "high_confusability": "max_pool_jaccard >= 0.45; recorded as a warning only, NOT a removal rule"
+  },
+  "label_corrections": [
+    {
+      "from": "(vertigo) Paroymsal  Positional Vertigo",
+      "to": "Benign paroxysmal positional vertigo (BPPV)"
+    },
+    {
+      "from": "Diabetes ",
+      "to": "Diabetes"
+    },
+    {
+      "from": "Dimorphic hemmorhoids(piles)",
+      "to": "Hemorrhoids"
+    },
+    {
+      "from": "Hypertension ",
+      "to": "Hypertension"
+    },
+    {
+      "from": "Osteoarthristis",
+      "to": "Osteoarthritis"
+    },
+    {
+      "from": "Peptic ulcer diseae",
+      "to": "Peptic ulcer disease"
+    }
+  ],
+  "classes": {
+    "Arthritis": {
+      "original_label": "Arthritis",
+      "label": "Arthritis",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Arthritis",
+        "unique_profiles": 6,
+        "pool_size": 5,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 1,
+        "non_symptom_features": [],
+        "most_confusable": "Osteoarthristis",
+        "max_pool_jaccard": 0.222
+      },
+      "provenance_tier": "tier_2_uncited_legacy"
+    },
+    "Benign paroxysmal positional vertigo (BPPV)": {
+      "original_label": "(vertigo) Paroymsal  Positional Vertigo",
+      "label": "Benign paroxysmal positional vertigo (BPPV)",
+      "label_corrected": true,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "(vertigo) Paroymsal  Positional Vertigo",
+        "unique_profiles": 7,
+        "pool_size": 6,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 2,
+        "non_symptom_features": [],
+        "most_confusable": "Malaria",
+        "max_pool_jaccard": 0.273
+      },
+      "provenance_tier": "tier_2_uncited_legacy"
+    },
+    "Bronchial Asthma": {
+      "original_label": "Bronchial Asthma",
+      "label": "Bronchial Asthma",
+      "label_corrected": false,
+      "s4_corroboration": "partial",
+      "hpo": {
+        "status": "variant",
+        "match": "Asthma, susceptibility to",
+        "candidates": [
+          "Asthma, susceptibility to"
+        ],
+        "synonym": "Asthma",
+        "annotations": 5
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Bronchial Asthma",
+        "unique_profiles": 7,
+        "pool_size": 6,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 1,
+        "non_symptom_features": [
+          "family_history"
+        ],
+        "most_confusable": "Pneumonia",
+        "max_pool_jaccard": 0.308
+      },
+      "provenance_tier": "tier_1_citable",
+      "tier_caveat": "HPO documents this only as a susceptibility locus or a narrower subtype, not as the condition itself"
+    },
+    "Cervical spondylosis": {
+      "original_label": "Cervical spondylosis",
+      "label": "Cervical spondylosis",
+      "label_corrected": false,
+      "s4_corroboration": "corroborated",
+      "hpo": {
+        "status": "exact",
+        "match": "Spondylosis, cervical",
+        "candidates": [
+          "Spondylosis, cervical"
+        ],
+        "synonym": null,
+        "annotations": 6
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Cervical spondylosis",
+        "unique_profiles": 6,
+        "pool_size": 5,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 1,
+        "non_symptom_features": [],
+        "most_confusable": "Hypertension ",
+        "max_pool_jaccard": 0.25
+      },
+      "provenance_tier": "tier_1_citable"
+    },
+    "Chicken pox": {
+      "original_label": "Chicken pox",
+      "label": "Chicken pox",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Chicken pox",
+        "unique_profiles": 10,
+        "pool_size": 11,
+        "core_symptoms": 2,
+        "n_signature_symptoms": 0,
+        "non_symptom_features": [],
+        "most_confusable": "Dengue",
+        "max_pool_jaccard": 0.389
+      },
+      "provenance_tier": "tier_2_uncited_legacy"
+    },
+    "Common Cold": {
+      "original_label": "Common Cold",
+      "label": "Common Cold",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Common Cold",
+        "unique_profiles": 9,
+        "pool_size": 17,
+        "core_symptoms": 9,
+        "n_signature_symptoms": 6,
+        "non_symptom_features": [],
+        "most_confusable": "Pneumonia",
+        "max_pool_jaccard": 0.333
+      },
+      "provenance_tier": "tier_2_uncited_legacy"
+    },
+    "Dengue": {
+      "original_label": "Dengue",
+      "label": "Dengue",
+      "label_corrected": false,
+      "s4_corroboration": "corroborated",
+      "hpo": {
+        "status": "exact",
+        "match": "Dengue fever",
+        "candidates": [
+          "Dengue fever"
+        ],
+        "synonym": null,
+        "annotations": 22
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Dengue",
+        "unique_profiles": 10,
+        "pool_size": 14,
+        "core_symptoms": 5,
+        "n_signature_symptoms": 1,
+        "non_symptom_features": [],
+        "most_confusable": "Chicken pox",
+        "max_pool_jaccard": 0.389
+      },
+      "provenance_tier": "tier_1_citable"
+    },
+    "Diabetes": {
+      "original_label": "Diabetes ",
+      "label": "Diabetes",
+      "label_corrected": true,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Diabetes ",
+        "unique_profiles": 9,
+        "pool_size": 10,
+        "core_symptoms": 2,
+        "n_signature_symptoms": 3,
+        "non_symptom_features": [],
+        "most_confusable": "Hyperthyroidism",
+        "max_pool_jaccard": 0.235
+      },
+      "provenance_tier": "tier_2_uncited_legacy"
+    },
+    "Drug Reaction": {
+      "original_label": "Drug Reaction",
+      "label": "Drug Reaction",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Drug Reaction",
+        "unique_profiles": 6,
+        "pool_size": 5,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 1,
+        "non_symptom_features": [],
+        "most_confusable": "Fungal infection",
+        "max_pool_jaccard": 0.286
+      },
+      "provenance_tier": "tier_2_uncited_legacy"
+    },
+    "GERD": {
+      "original_label": "GERD",
+      "label": "GERD",
+      "label_corrected": false,
+      "s4_corroboration": "corroborated",
+      "hpo": {
+        "status": "exact",
+        "match": "Gastroesophageal reflux",
+        "candidates": [
+          "Gastroesophageal reflux"
+        ],
+        "synonym": "Gastroesophageal reflux",
+        "annotations": 5
+      },
+      "ddxplus": {
+        "status": "exact",
+        "match": "GERD",
+        "candidates": [
+          "GERD"
+        ],
+        "synonym": null,
+        "icd10": "K21",
+        "symptom_count": 13
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "GERD",
+        "unique_profiles": 7,
+        "pool_size": 6,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 1,
+        "non_symptom_features": [],
+        "most_confusable": "Heart attack",
+        "max_pool_jaccard": 0.25
+      },
+      "provenance_tier": "tier_1_citable"
+    },
+    "Hemorrhoids": {
+      "original_label": "Dimorphic hemmorhoids(piles)",
+      "label": "Hemorrhoids",
+      "label_corrected": true,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Dimorphic hemmorhoids(piles)",
+        "unique_profiles": 6,
+        "pool_size": 5,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 4,
+        "non_symptom_features": [],
+        "most_confusable": "Typhoid",
+        "max_pool_jaccard": 0.067
+      },
+      "provenance_tier": "tier_2_uncited_legacy"
+    },
+    "Hypertension": {
+      "original_label": "Hypertension ",
+      "label": "Hypertension",
+      "label_corrected": true,
+      "s4_corroboration": "corroborated",
+      "hpo": {
+        "status": "exact",
+        "match": "Hypertension, essential",
+        "candidates": [
+          "Hypertension, essential"
+        ],
+        "synonym": "Essential hypertension",
+        "annotations": 4
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Hypertension ",
+        "unique_profiles": 6,
+        "pool_size": 5,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 1,
+        "non_symptom_features": [],
+        "most_confusable": "Cervical spondylosis",
+        "max_pool_jaccard": 0.25
+      },
+      "provenance_tier": "tier_1_citable"
+    },
+    "Hyperthyroidism": {
+      "original_label": "Hyperthyroidism",
+      "label": "Hyperthyroidism",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Hyperthyroidism",
+        "unique_profiles": 9,
+        "pool_size": 11,
+        "core_symptoms": 3,
+        "n_signature_symptoms": 0,
+        "non_symptom_features": [],
+        "most_confusable": "Diabetes ",
+        "max_pool_jaccard": 0.235
+      },
+      "provenance_tier": "tier_2_uncited_legacy"
+    },
+    "Hypoglycemia": {
+      "original_label": "Hypoglycemia",
+      "label": "Hypoglycemia",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Hypoglycemia",
+        "unique_profiles": 9,
+        "pool_size": 12,
+        "core_symptoms": 4,
+        "n_signature_symptoms": 4,
+        "non_symptom_features": [],
+        "most_confusable": "Malaria",
+        "max_pool_jaccard": 0.25
+      },
+      "provenance_tier": "tier_2_uncited_legacy"
+    },
+    "Hypothyroidism": {
+      "original_label": "Hypothyroidism",
+      "label": "Hypothyroidism",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Hypothyroidism",
+        "unique_profiles": 8,
+        "pool_size": 13,
+        "core_symptoms": 6,
+        "n_signature_symptoms": 6,
+        "non_symptom_features": [],
+        "most_confusable": "Hyperthyroidism",
+        "max_pool_jaccard": 0.2
+      },
+      "provenance_tier": "tier_2_uncited_legacy"
+    },
+    "Impetigo": {
+      "original_label": "Impetigo",
+      "label": "Impetigo",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Impetigo",
+        "unique_profiles": 6,
+        "pool_size": 5,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 3,
+        "non_symptom_features": [],
+        "most_confusable": "Chicken pox",
+        "max_pool_jaccard": 0.143
+      },
+      "provenance_tier": "tier_2_uncited_legacy"
+    },
+    "Malaria": {
+      "original_label": "Malaria",
+      "label": "Malaria",
+      "label_corrected": false,
+      "s4_corroboration": "corroborated",
+      "hpo": {
+        "status": "exact",
+        "match": "Malaria",
+        "candidates": [
+          "Malaria"
+        ],
+        "synonym": null,
+        "annotations": 16
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": true,
+      "measurements": {
+        "condition": "Malaria",
+        "unique_profiles": 8,
+        "pool_size": 8,
+        "core_symptoms": 1,
+        "n_signature_symptoms": 0,
+        "non_symptom_features": [],
+        "most_confusable": "Typhoid",
+        "max_pool_jaccard": 0.462
+      },
+      "provenance_tier": "tier_1_citable"
+    },
+    "Migraine": {
+      "original_label": "Migraine",
+      "label": "Migraine",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Migraine",
+        "unique_profiles": 10,
+        "pool_size": 9,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 1,
+        "non_symptom_features": [],
+        "most_confusable": "Hypoglycemia",
+        "max_pool_jaccard": 0.235
+      },
+      "provenance_tier": "tier_2_uncited_legacy"
+    },
+    "Osteoarthritis": {
+      "original_label": "Osteoarthristis",
+      "label": "Osteoarthritis",
+      "label_corrected": true,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Osteoarthristis",
+        "unique_profiles": 7,
+        "pool_size": 6,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 2,
+        "non_symptom_features": [],
+        "most_confusable": "Arthritis",
+        "max_pool_jaccard": 0.222
+      },
+      "provenance_tier": "tier_2_uncited_legacy"
+    },
+    "Peptic ulcer disease": {
+      "original_label": "Peptic ulcer diseae",
+      "label": "Peptic ulcer disease",
+      "label_corrected": true,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Peptic ulcer diseae",
+        "unique_profiles": 7,
+        "pool_size": 6,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 2,
+        "non_symptom_features": [],
+        "most_confusable": "Chronic cholestasis",
+        "max_pool_jaccard": 0.3
+      },
+      "provenance_tier": "tier_2_uncited_legacy"
+    },
+    "Pneumonia": {
+      "original_label": "Pneumonia",
+      "label": "Pneumonia",
+      "label_corrected": false,
+      "s4_corroboration": "corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "exact",
+        "match": "Pneumonia",
+        "candidates": [
+          "Pneumonia"
+        ],
+        "synonym": null,
+        "icd10": "j17, j18",
+        "symptom_count": 27
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": true,
+      "measurements": {
+        "condition": "Pneumonia",
+        "unique_profiles": 9,
+        "pool_size": 11,
+        "core_symptoms": 3,
+        "n_signature_symptoms": 1,
+        "non_symptom_features": [],
+        "most_confusable": "Tuberculosis",
+        "max_pool_jaccard": 0.5
+      },
+      "provenance_tier": "tier_1_citable"
+    },
+    "Psoriasis": {
+      "original_label": "Psoriasis",
+      "label": "Psoriasis",
+      "label_corrected": false,
+      "s4_corroboration": "partial",
+      "hpo": {
+        "status": "variant",
+        "match": "Psoriasis 1, susceptibility to",
+        "candidates": [
+          "Psoriasis 1, susceptibility to",
+          "Psoriasis 2"
+        ],
+        "synonym": null,
+        "annotations": 12
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Psoriasis",
+        "unique_profiles": 7,
+        "pool_size": 6,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 4,
+        "non_symptom_features": [],
+        "most_confusable": "Acne",
+        "max_pool_jaccard": 0.111
+      },
+      "provenance_tier": "tier_1_citable",
+      "tier_caveat": "HPO documents this only as a susceptibility locus or a narrower subtype, not as the condition itself"
+    },
+    "Tuberculosis": {
+      "original_label": "Tuberculosis",
+      "label": "Tuberculosis",
+      "label_corrected": false,
+      "s4_corroboration": "corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "exact",
+        "match": "Tuberculosis",
+        "candidates": [
+          "Tuberculosis"
+        ],
+        "synonym": null,
+        "icd10": "a15",
+        "symptom_count": 5
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": true,
+      "measurements": {
+        "condition": "Tuberculosis",
+        "unique_profiles": 9,
+        "pool_size": 16,
+        "core_symptoms": 8,
+        "n_signature_symptoms": 1,
+        "non_symptom_features": [],
+        "most_confusable": "Pneumonia",
+        "max_pool_jaccard": 0.5
+      },
+      "provenance_tier": "tier_1_citable"
+    },
+    "Typhoid": {
+      "original_label": "Typhoid",
+      "label": "Typhoid",
+      "label_corrected": false,
+      "s4_corroboration": "corroborated",
+      "hpo": {
+        "status": "exact",
+        "match": "Typhoid",
+        "candidates": [
+          "Typhoid"
+        ],
+        "synonym": null,
+        "annotations": 27
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": true,
+      "measurements": {
+        "condition": "Typhoid",
+        "unique_profiles": 9,
+        "pool_size": 11,
+        "core_symptoms": 3,
+        "n_signature_symptoms": 2,
+        "non_symptom_features": [],
+        "most_confusable": "Malaria",
+        "max_pool_jaccard": 0.462
+      },
+      "provenance_tier": "tier_1_citable"
+    },
+    "Varicose veins": {
+      "original_label": "Varicose veins",
+      "label": "Varicose veins",
+      "label_corrected": false,
+      "s4_corroboration": "corroborated",
+      "hpo": {
+        "status": "exact",
+        "match": "Varicose veins",
+        "candidates": [
+          "Varicose veins"
+        ],
+        "synonym": null,
+        "annotations": 3
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": true,
+      "failed_rules": [],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Varicose veins",
+        "unique_profiles": 8,
+        "pool_size": 7,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 5,
+        "non_symptom_features": [],
+        "most_confusable": "Diabetes ",
+        "max_pool_jaccard": 0.133
+      },
+      "provenance_tier": "tier_1_citable"
+    }
+  }
+}

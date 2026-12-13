@@ -1,0 +1,31 @@
+{
+  "source": {
+    "name": "DDXPlus Dataset (English)",
+    "doi": "10.6084/m9.figshare.22687585.v2",
+    "figshare_url": "https://figshare.com/articles/dataset/DDXPlus_Dataset_English_/22687585",
+    "publisher": "figshare / Mila (Universite de Montreal)",
+    "citation": "Fansi Tchango, Arsene; Goel, Rishab; Wen, Zhi; Martel, Julien; Ghosn, Joumana (2023). DDXPlus Dataset (English). figshare. Dataset. https://doi.org/10.6084/m9.figshare.22687585.v2",
+    "license_as_stated_by_source": "CC-BY (stated verbatim in the figshare dataset description 'We are releasing under the CC-BY licence' and in the project README). NOTE: the figshare API 'license' field is null for this record \u2014 recorded honestly rather than assumed.",
+    "data_type": "SYNTHETIC patients generated from a proprietary medical knowledge base and a rule-based diagnosis system \u2014 NOT real patient records",
+    "fetched_on": "2026-12-11"
+  },
+  "files": [
+    {
+      "name": "release_evidences.json",
+      "bytes": 120263,
+      "expected_md5": "0660962abe0bbf99e1fb77188c253597",
+      "actual_md5": "0660962abe0bbf99e1fb77188c253597",
+      "checksum_ok": true,
+      "status": "downloaded"
+    },
+    {
+      "name": "release_conditions.json",
+      "bytes": 20889,
+      "expected_md5": "a992eadcff3099dd72e1820fbd2115aa",
+      "actual_md5": "a992eadcff3099dd72e1820fbd2115aa",
+      "checksum_ok": true,
+      "status": "downloaded"
+    }
+  ],
+  "note": "Fetched automatically because the source publishes direct download URLs and MD5 checksums. No file was modified after download."
+}

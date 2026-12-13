@@ -1,0 +1,388 @@
+{
+ "_meta": {
+  "fetched_on": "2026-12-12",
+  "purpose": "verbatim NHS condition-specific dietary extracts; no quantities recorded",
+  "license": "Open Government Licence v3.0",
+  "attribution": "\u00a9 Crown copyright, NHS",
+  "authored_fields": [],
+  "note": "Every string in this file is quoted verbatim from the NHS page named in that record's url. No quantities, portion sizes or numeric targets were recorded."
+ },
+ "Arthritis": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/arthritis/",
+  "page_title": "Arthritis",
+  "page_last_reviewed": "19 January 2026",
+  "section": "Things you can do to help ease the symptoms of arthritis",
+  "recommended": [],
+  "limit": [
+   "alcohol"
+  ],
+  "guidance": [
+   "eat a healthy, balanced diet",
+   "do not drink too much alcohol"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "\u00a9 Crown copyright, NHS"
+ },
+ "Benign paroxysmal positional vertigo (BPPV)": {
+  "status": "not_found",
+  "reason": "no NHS.uk condition page for BPPV carries dietary advice; the NHS vertigo page only lists BPPV as a cause and gives posture/balance advice"
+ },
+ "Bronchial Asthma": {
+  "status": "not_found",
+  "reason": "https://www.nhs.uk/conditions/asthma/ has no dietary wording; only 'keep to a healthy weight' and exercise advice"
+ },
+ "Cervical spondylosis": {
+  "status": "not_found",
+  "reason": "https://www.nhs.uk/conditions/cervical-spondylosis/ has no dietary wording; only neck exercises, posture and painkillers"
+ },
+ "Chicken pox": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/chickenpox/",
+  "page_title": "Chickenpox",
+  "page_last_reviewed": "31 January 2025",
+  "section": "How you can treat chickenpox yourself",
+  "recommended": [
+   "ice lollies"
+  ],
+  "limit": [],
+  "guidance": [
+   "drink plenty of fluids (try ice lollies if your child is not drinking)"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "\u00a9 Crown copyright, NHS"
+ },
+ "Common Cold": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/common-cold/",
+  "page_title": "Common cold",
+  "page_last_reviewed": "22 March 2024",
+  "section": "How you can treat a cold yourself",
+  "recommended": [
+   "water",
+   "hot lemon and honey drink"
+  ],
+  "limit": [],
+  "guidance": [
+   "drink lots of fluid, such as water, to avoid dehydration",
+   "eat healthy food (it's common for small children to lose their appetite for a few days)",
+   "drink a hot lemon and honey drink to soothe a sore throat",
+   "There's little evidence that supplements such as vitamin C, echinacea or garlic prevent colds or help you get better more quickly."
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "\u00a9 Crown copyright, NHS"
+ },
+ "Dengue": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/dengue/",
+  "page_title": "Dengue",
+  "page_last_reviewed": "13 August 2026",
+  "section": "Treatments for dengue",
+  "recommended": [
+   "fluids"
+  ],
+  "limit": [],
+  "guidance": [
+   "drinking plenty of fluids"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "\u00a9 Crown copyright, NHS"
+ },
+ "Diabetes": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/type-2-diabetes/treatment/",
+  "page_title": "Treatment for type 2 diabetes",
+  "page_last_reviewed": "10 February 2025",
+  "section": "Lifestyle changes to help with type 2 diabetes",
+  "recommended": [
+   "fruit",
+   "vegetables",
+   "wholemeal bread",
+   "oats",
+   "chickpeas",
+   "lentils"
+  ],
+  "limit": [
+   "bacon",
+   "chips",
+   "cheese",
+   "sweets",
+   "biscuits",
+   "alcohol"
+  ],
+  "guidance": [
+   "try to eat a healthy diet including fruit, vegetables, wholegrain foods such as wholemeal bread and oats, and pulses such as chickpeas and lentils",
+   "do not eat too much processed foods with lots of salt and sugar \u2013 this may include things like bacon, chips, cheese, sweets and biscuits",
+   "try to limit how much alcohol you drink"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "\u00a9 Crown copyright, NHS"
+ },
+ "Drug Reaction": {
+  "status": "not_found",
+  "reason": "no NHS.uk condition page for drug reactions carries dietary advice (www.nhs.uk/conditions/drug-allergy/ returns 404)"
+ },
+ "GERD": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+  "page_title": "Heartburn and acid reflux",
+  "page_last_reviewed": "20 November 2023",
+  "section": "How you can ease heartburn and acid reflux yourself",
+  "recommended": [],
+  "limit": [
+   "coffee",
+   "tomatoes",
+   "alcohol",
+   "chocolate",
+   "fatty or spicy foods",
+   "spicy foods"
+  ],
+  "guidance": [
+   "certain food and drink \u2013 such as coffee, tomatoes, alcohol, chocolate and fatty or spicy foods",
+   "eat smaller, more frequent meals",
+   "do not have food or drink that triggers your symptoms",
+   "do not eat within 3 or 4 hours before bed",
+   "do not drink too much alcohol"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "\u00a9 Crown copyright, NHS"
+ },
+ "Hemorrhoids": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/haemorrhoids/",
+  "page_title": "Piles (haemorrhoids)",
+  "page_last_reviewed": "01 April 2026",
+  "section": "How you can treat or prevent piles",
+  "recommended": [
+   "fluid",
+   "fibre"
+  ],
+  "limit": [
+   "alcohol",
+   "caffeine",
+   "tea",
+   "coffee",
+   "cola"
+  ],
+  "guidance": [
+   "drink lots of fluid and eat plenty of fibre to keep your poo soft",
+   "cut down on alcohol and caffeine (like tea, coffee and cola) to avoid constipation"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "\u00a9 Crown copyright, NHS"
+ },
+ "Hypertension": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/high-blood-pressure-hypertension/",
+  "page_title": "High blood pressure",
+  "page_last_reviewed": "19 July 2024",
+  "section": "How you can help lower your blood pressure",
+  "recommended": [],
+  "limit": [
+   "salt",
+   "salty food",
+   "alcohol",
+   "coffee",
+   "tea",
+   "cola"
+  ],
+  "guidance": [
+   "have a healthy, balanced diet",
+   "do not eat too much salt \u2013 avoid salty food or adding salt to your meals",
+   "do not drink too much alcohol",
+   "do not drink too much caffeine \u2013 drinks high in caffeine include coffee, tea and cola"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "\u00a9 Crown copyright, NHS"
+ },
+ "Hyperthyroidism": {
+  "status": "not_found",
+  "reason": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/ has no dietary advice"
+ },
+ "Hypoglycemia": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/hypoglycaemia/",
+  "page_title": "Low blood sugar (hypoglycaemia)",
+  "page_last_reviewed": "03 August 2023",
+  "section": "How to treat low blood sugar yourself",
+  "recommended": [
+   "fruit juice",
+   "sugary fizzy drink",
+   "glucose or dextrose tablets",
+   "jelly babies",
+   "glucose gel",
+   "biscuits",
+   "sandwich",
+   "sugary drinks",
+   "sweets",
+   "glucose tablets"
+  ],
+  "limit": [],
+  "guidance": [
+   "Once your symptoms have improved and your blood sugar is above 4mmol/L, eat something that will keep your blood sugar up for longer, such as some biscuits, a sandwich, or your next meal if it's due.",
+   "carry something with you that will raise your blood sugar quickly, such as sugary drinks, sweets or glucose tablets",
+   "do not skip or delay meals",
+   "do not drink alcohol without eating"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "\u00a9 Crown copyright, NHS"
+ },
+ "Hypothyroidism": {
+  "status": "not_found",
+  "reason": "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/ has no dietary advice (only mentions iodine in diet as a rare cause)"
+ },
+ "Impetigo": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/impetigo/",
+  "page_title": "Impetigo",
+  "page_last_reviewed": "06 June 2024",
+  "section": "How to stop impetigo spreading or getting worse",
+  "recommended": [],
+  "limit": [],
+  "guidance": [
+   "do not prepare food for other people if you have impetigo"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "\u00a9 Crown copyright, NHS"
+ },
+ "Malaria": {
+  "status": "not_found",
+  "reason": "https://www.nhs.uk/conditions/malaria/ has no dietary advice"
+ },
+ "Migraine": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/migraine/",
+  "page_title": "Migraine",
+  "page_last_reviewed": "10 March 2026",
+  "section": "Things you can do to ease or reduce migraine",
+  "recommended": [],
+  "limit": [
+   "caffeine",
+   "alcohol"
+  ],
+  "guidance": [
+   "stay well hydrated, and limit how much caffeine and alcohol you drink",
+   "eat meals at regular times",
+   "A GP may also recommend making changes to your lifestyle to help manage migraine, such as eating at regular times and drinking less caffeine.",
+   "skipping meals or not eating regularly",
+   "too much caffeine"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "\u00a9 Crown copyright, NHS"
+ },
+ "Osteoarthritis": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/osteoarthritis/treatment/",
+  "page_title": "Treatment and support - Osteoarthritis",
+  "page_last_reviewed": "20 March 2023",
+  "section": "Lifestyle changes",
+  "recommended": [],
+  "limit": [],
+  "guidance": [
+   "If you're overweight or obese, try to lose weight by doing more physical activity and eating a healthier diet."
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "\u00a9 Crown copyright, NHS"
+ },
+ "Peptic ulcer disease": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/stomach-ulcer/",
+  "page_title": "Stomach ulcer",
+  "page_last_reviewed": "12 August 2025",
+  "section": "Things you can do to help with stomach ulcer symptoms",
+  "recommended": [],
+  "limit": [
+   "fatty or spicy foods",
+   "spicy foods",
+   "coffee",
+   "chocolate",
+   "alcohol"
+  ],
+  "guidance": [
+   "eat smaller meals",
+   "eat your evening meal 3 to 4 hours before going to bed",
+   "do not have food or drink that triggers your symptoms, which can include fatty or spicy foods, coffee and chocolate",
+   "do not drink too much alcohol"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "\u00a9 Crown copyright, NHS"
+ },
+ "Pneumonia": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/pneumonia/",
+  "page_title": "Pneumonia",
+  "page_last_reviewed": "17 July 2026",
+  "section": "Things you can do if you have pneumonia",
+  "recommended": [
+   "fluids"
+  ],
+  "limit": [],
+  "guidance": [
+   "drink plenty of fluids"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "\u00a9 Crown copyright, NHS"
+ },
+ "Psoriasis": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/psoriasis/",
+  "page_title": "Psoriasis",
+  "page_last_reviewed": "10 March 2026",
+  "section": "Things you can do to help with psoriasis",
+  "recommended": [],
+  "limit": [
+   "alcohol"
+  ],
+  "guidance": [
+   "have a healthy, balanced diet",
+   "try not to drink too much alcohol"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "\u00a9 Crown copyright, NHS"
+ },
+ "Tuberculosis": {
+  "status": "not_found",
+  "reason": "https://www.nhs.uk/conditions/tuberculosis/ has no dietary advice"
+ },
+ "Typhoid": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/typhoid-fever/",
+  "page_title": "Typhoid fever",
+  "page_last_reviewed": "02 July 2025",
+  "section": "How to lower your risk of typhoid fever",
+  "recommended": [
+   "bottled drinks",
+   "cans"
+  ],
+  "limit": [
+   "ice",
+   "raw or lightly cooked meat",
+   "lightly cooked meat",
+   "seafood",
+   "salads",
+   "uncooked fruit and vegetables",
+   "unpasteurised milk",
+   "milk",
+   "cheese",
+   "yoghurt",
+   "ice cream"
+  ],
+  "guidance": [
+   "eat food that has been recently and thoroughly cooked, and is served hot",
+   "drink bottled drinks and cans, or drinks made with boiled water",
+   "use bottled water or cooled boiled water to brush your teeth",
+   "do not have ice in your drinks",
+   "do not eat raw or lightly cooked meat or seafood",
+   "do not eat salads or uncooked fruit and vegetables that you have not washed or peeled yourself",
+   "do not have dairy products \u2013 like milk, cheese, yoghurt or ice cream \u2013 made from unpasteurised milk",
+   "do not eat food that has been left uncovered",
+   "do not prepare or serve food for other people if you have or think you may have typhoid fever"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "\u00a9 Crown copyright, NHS"
+ },
+ "Varicose veins": {
+  "status": "not_found",
+  "reason": "https://www.nhs.uk/conditions/varicose-veins/ has no dietary advice; only 'try to keep to a healthy weight', exercise and posture advice"
+ }
+}

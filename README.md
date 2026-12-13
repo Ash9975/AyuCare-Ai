@@ -18,12 +18,13 @@ The project combines Machine Learning, AI-powered explanations, symptom assessme
 - Structured symptom review before assessment submission.
 
 ### 🧠 Machine Learning Prediction
-- ML-based exploration of possible conditions.
+- ML-based exploration of possible conditions (25 conditions, 132 symptom features).
 - Evidence-gated candidate ranking.
 - Symptom relevance analysis.
 - Identification of matching and missing information.
 - Abstention when evidence is insufficient.
 - Avoids forcing a condition prediction for every assessment.
+- Per-condition provenance tiers on `/api/symptoms`: 11 conditions rest on a citable association, 14 are uncited legacy and are labelled as such (`models/condition_provenance.json`).
 
 ### 🛡️ Safety Screening
 - Early screening for emergency symptoms and red flags.
@@ -39,9 +40,10 @@ The project combines Machine Learning, AI-powered explanations, symptom assessme
 
 ### 🌱 Personalized Health Guidance
 - General lifestyle and wellness suggestions.
-- Diet, sleep, activity, and symptom monitoring guidance.
+- Sleep, activity, and symptom monitoring guidance.
 - Guidance on when to seek professional medical evaluation.
-- Optional Ayurveda-inspired wellness information.
+- Plain-English condition descriptions and next steps quoted verbatim from NHS pages, each row carrying its own source URL and licence (`datasets/reference/SOURCES.md`).
+- Five condition-specific sections — **precautions, diet, ayurvedic herbs, medicines and lifestyle** — served from `datasets/reference/guidance.json` (built by `backend/ml/build_guidance.py` from verbatim NHS.uk extracts under the Open Government Licence v3.0 and NCCIH herb fact sheets in the public domain). Every section names its source; a condition no open-licensed source covers gets an explicit "unavailable" state instead of borrowed text. The medicine section quotes what a source page says (names, purposes, warnings) and carries no dose and no instruction to start, stop or change anything.
 
 ### 📊 Assessment History
 - User assessment records.

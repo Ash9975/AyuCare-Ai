@@ -968,6 +968,10 @@ def get_symptom_catalog():
         'total': len(catalog),
         'model_features': predictor.n_features,
         'known_conditions': predictor.conditions,
+        # Additive: which of those conditions rest on a citable association
+        # and which are uncited legacy, so a client can label them rather
+        # than repeating the list as if all 25 were equally sourced.
+        'condition_provenance': predictor.condition_provenance,
     })
 
 

@@ -24,6 +24,20 @@ This document provides a comprehensive audit of the existing "AyurSutra" Ayurved
 
 ### 1.2 Existing Project Structure
 
+> **Post-rebuild note (2026-12-11).** The tree below is the state this
+> audit was written against and is kept as a record of it. Since then the
+> seven unattributed reference CSVs (`description.csv`,
+> `precautions_df.csv`, `workout_df.csv`, `medications.csv`, `diets.csv`,
+> `ayurvedic.csv`, `Symptom-severity.csv`) have been **retired** out of
+> `datasets/` — they carried no licence, author or citation — and preserved
+> byte-identically under
+> `datasets/archive/v1_unattributed_originals/datasets/`. They are read
+> only from there, by `backend/ml/ingest.py`, so condition-name
+> reconciliation stays reproducible. The model now emits **25** conditions
+> rather than 41, and the plain-English card text comes from
+> `datasets/reference/conditions.csv` (quoted NHS wording, Open Government
+> Licence v3.0). See `datasets/reference/SOURCES.md`.
+
 ```
 Ayurvedic Medicine/
 ├── main.py                    # Flask backend (455 lines)
@@ -69,7 +83,7 @@ Ayurvedic Medicine/
 
 **✅ Working Features:**
 1. **Symptom Recognition** - Natural language input with fuzzy matching, synonyms, semantic similarity
-2. **ML Disease Prediction** - SVC model predicts from 132 symptoms → 41 diseases
+2. **ML Disease Prediction** - SVC model predicts from 132 symptoms → 41 diseases *(now 25 — see the post-rebuild note in §1.2)*
 3. **Dosha Assessment** - Prakriti (10 Q) + Vikriti (30 Q) questionnaire
 4. **Treatment Plans** - Herbal formulations, diet (pathya/apathya), lifestyle (dinacharya)
 5. **Safety Checks** - Herb-drug interactions, contraindications, red flags

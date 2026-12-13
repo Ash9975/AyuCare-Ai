@@ -1,0 +1,662 @@
+{
+  "generated_by": "backend/ml/build_dataset.py",
+  "purpose": "every removed class, with the measured rule it failed; removed from ranked output, never deleted from the archive",
+  "n_dropped": 16,
+  "classes": {
+    "AIDS": {
+      "original_label": "AIDS",
+      "label": "AIDS",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": false,
+      "failed_rules": [
+        {
+          "rule": "R1_insufficient_symptom_pool",
+          "detail": "symptom pool 4 < 5; 5 distinct profiles, 0 core symptoms"
+        }
+      ],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "AIDS",
+        "unique_profiles": 5,
+        "pool_size": 4,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 3,
+        "non_symptom_features": [
+          "extra_marital_contacts"
+        ],
+        "most_confusable": "Impetigo",
+        "max_pool_jaccard": 0.125
+      }
+    },
+    "Acne": {
+      "original_label": "Acne",
+      "label": "Acne",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": false,
+      "failed_rules": [
+        {
+          "rule": "R1_insufficient_symptom_pool",
+          "detail": "symptom pool 4 < 5; 5 distinct profiles, 0 core symptoms"
+        }
+      ],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Acne",
+        "unique_profiles": 5,
+        "pool_size": 4,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 3,
+        "non_symptom_features": [],
+        "most_confusable": "Fungal infection",
+        "max_pool_jaccard": 0.143
+      }
+    },
+    "Alcoholic hepatitis": {
+      "original_label": "Alcoholic hepatitis",
+      "label": "Alcoholic hepatitis",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": false,
+      "failed_rules": [
+        {
+          "rule": "R3_liver_cluster_no_lab_separation",
+          "detail": "member of the liver cluster, which is separated in practice by blood tests absent from this dataset"
+        }
+      ],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Alcoholic hepatitis",
+        "unique_profiles": 8,
+        "pool_size": 7,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 4,
+        "non_symptom_features": [
+          "fluid_overload.1",
+          "history_of_alcohol_consumption"
+        ],
+        "most_confusable": "Chronic cholestasis",
+        "max_pool_jaccard": 0.273
+      }
+    },
+    "Allergy": {
+      "original_label": "Allergy",
+      "label": "Allergy",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": false,
+      "failed_rules": [
+        {
+          "rule": "R1_insufficient_symptom_pool",
+          "detail": "symptom pool 4 < 5; 5 distinct profiles, 0 core symptoms"
+        }
+      ],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Allergy",
+        "unique_profiles": 5,
+        "pool_size": 4,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 2,
+        "non_symptom_features": [],
+        "most_confusable": "Common Cold",
+        "max_pool_jaccard": 0.105
+      }
+    },
+    "Chronic cholestasis": {
+      "original_label": "Chronic cholestasis",
+      "label": "Chronic cholestasis",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": false,
+      "failed_rules": [
+        {
+          "rule": "R2_no_distinguishing_feature",
+          "detail": "no symptom appears in every row and no symptom is unique to this class"
+        },
+        {
+          "rule": "R3_liver_cluster_no_lab_separation",
+          "detail": "member of the liver cluster, which is separated in practice by blood tests absent from this dataset"
+        }
+      ],
+      "high_confusability": true,
+      "measurements": {
+        "condition": "Chronic cholestasis",
+        "unique_profiles": 8,
+        "pool_size": 7,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 0,
+        "non_symptom_features": [],
+        "most_confusable": "Hepatitis D",
+        "max_pool_jaccard": 0.6
+      }
+    },
+    "Fungal infection": {
+      "original_label": "Fungal infection",
+      "label": "Fungal infection",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": false,
+      "failed_rules": [
+        {
+          "rule": "R1_insufficient_symptom_pool",
+          "detail": "symptom pool 4 < 5; 5 distinct profiles, 0 core symptoms"
+        }
+      ],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Fungal infection",
+        "unique_profiles": 5,
+        "pool_size": 4,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 2,
+        "non_symptom_features": [],
+        "most_confusable": "Drug Reaction",
+        "max_pool_jaccard": 0.286
+      }
+    },
+    "Gastroenteritis": {
+      "original_label": "Gastroenteritis",
+      "label": "Gastroenteritis",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": false,
+      "failed_rules": [
+        {
+          "rule": "R1_insufficient_symptom_pool",
+          "detail": "symptom pool 4 < 5; 5 distinct profiles, 0 core symptoms"
+        }
+      ],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Gastroenteritis",
+        "unique_profiles": 5,
+        "pool_size": 4,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 2,
+        "non_symptom_features": [],
+        "most_confusable": "Malaria",
+        "max_pool_jaccard": 0.2
+      }
+    },
+    "Heart attack": {
+      "original_label": "Heart attack",
+      "label": "Heart attack",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": false,
+      "failed_rules": [
+        {
+          "rule": "R1_insufficient_symptom_pool",
+          "detail": "symptom pool 4 < 5; 5 distinct profiles, 0 core symptoms"
+        },
+        {
+          "rule": "R2_no_distinguishing_feature",
+          "detail": "no symptom appears in every row and no symptom is unique to this class"
+        }
+      ],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Heart attack",
+        "unique_profiles": 5,
+        "pool_size": 4,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 0,
+        "non_symptom_features": [],
+        "most_confusable": "GERD",
+        "max_pool_jaccard": 0.25
+      }
+    },
+    "Hepatitis B": {
+      "original_label": "Hepatitis B",
+      "label": "Hepatitis B",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": false,
+      "failed_rules": [
+        {
+          "rule": "R3_liver_cluster_no_lab_separation",
+          "detail": "member of the liver cluster, which is separated in practice by blood tests absent from this dataset"
+        }
+      ],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Hepatitis B",
+        "unique_profiles": 9,
+        "pool_size": 12,
+        "core_symptoms": 4,
+        "n_signature_symptoms": 3,
+        "non_symptom_features": [
+          "receiving_blood_transfusion",
+          "receiving_unsterile_injections"
+        ],
+        "most_confusable": "Hepatitis D",
+        "max_pool_jaccard": 0.4
+      }
+    },
+    "Hepatitis C": {
+      "original_label": "Hepatitis C",
+      "label": "Hepatitis C",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": false,
+      "failed_rules": [
+        {
+          "rule": "R2_no_distinguishing_feature",
+          "detail": "no symptom appears in every row and no symptom is unique to this class"
+        },
+        {
+          "rule": "R3_liver_cluster_no_lab_separation",
+          "detail": "member of the liver cluster, which is separated in practice by blood tests absent from this dataset"
+        }
+      ],
+      "high_confusability": true,
+      "measurements": {
+        "condition": "Hepatitis C",
+        "unique_profiles": 7,
+        "pool_size": 6,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 0,
+        "non_symptom_features": [
+          "family_history"
+        ],
+        "most_confusable": "Hepatitis D",
+        "max_pool_jaccard": 0.5
+      }
+    },
+    "Hepatitis D": {
+      "original_label": "Hepatitis D",
+      "label": "Hepatitis D",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": false,
+      "failed_rules": [
+        {
+          "rule": "R2_no_distinguishing_feature",
+          "detail": "no symptom appears in every row and no symptom is unique to this class"
+        },
+        {
+          "rule": "R3_liver_cluster_no_lab_separation",
+          "detail": "member of the liver cluster, which is separated in practice by blood tests absent from this dataset"
+        }
+      ],
+      "high_confusability": true,
+      "measurements": {
+        "condition": "Hepatitis D",
+        "unique_profiles": 10,
+        "pool_size": 9,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 0,
+        "non_symptom_features": [],
+        "most_confusable": "Hepatitis E",
+        "max_pool_jaccard": 0.692
+      }
+    },
+    "Hepatitis E": {
+      "original_label": "Hepatitis E",
+      "label": "Hepatitis E",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": false,
+      "failed_rules": [
+        {
+          "rule": "R3_liver_cluster_no_lab_separation",
+          "detail": "member of the liver cluster, which is separated in practice by blood tests absent from this dataset"
+        }
+      ],
+      "high_confusability": true,
+      "measurements": {
+        "condition": "Hepatitis E",
+        "unique_profiles": 9,
+        "pool_size": 13,
+        "core_symptoms": 5,
+        "n_signature_symptoms": 3,
+        "non_symptom_features": [],
+        "most_confusable": "Hepatitis D",
+        "max_pool_jaccard": 0.692
+      }
+    },
+    "Jaundice": {
+      "original_label": "Jaundice",
+      "label": "Jaundice",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": false,
+      "failed_rules": [
+        {
+          "rule": "R2_no_distinguishing_feature",
+          "detail": "no symptom appears in every row and no symptom is unique to this class"
+        },
+        {
+          "rule": "R3_liver_cluster_no_lab_separation",
+          "detail": "member of the liver cluster, which is separated in practice by blood tests absent from this dataset"
+        }
+      ],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Jaundice",
+        "unique_profiles": 9,
+        "pool_size": 8,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 0,
+        "non_symptom_features": [],
+        "most_confusable": "Hepatitis D",
+        "max_pool_jaccard": 0.417
+      }
+    },
+    "Paralysis (brain hemorrhage)": {
+      "original_label": "Paralysis (brain hemorrhage)",
+      "label": "Paralysis (brain hemorrhage)",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": false,
+      "failed_rules": [
+        {
+          "rule": "R1_insufficient_symptom_pool",
+          "detail": "symptom pool 4 < 5; 5 distinct profiles, 0 core symptoms"
+        }
+      ],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Paralysis (brain hemorrhage)",
+        "unique_profiles": 5,
+        "pool_size": 4,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 2,
+        "non_symptom_features": [],
+        "most_confusable": "(vertigo) Paroymsal  Positional Vertigo",
+        "max_pool_jaccard": 0.25
+      }
+    },
+    "Urinary tract infection": {
+      "original_label": "Urinary tract infection",
+      "label": "Urinary tract infection",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": false,
+      "failed_rules": [
+        {
+          "rule": "R1_insufficient_symptom_pool",
+          "detail": "symptom pool 4 < 5; 5 distinct profiles, 0 core symptoms"
+        }
+      ],
+      "high_confusability": false,
+      "measurements": {
+        "condition": "Urinary tract infection",
+        "unique_profiles": 5,
+        "pool_size": 4,
+        "core_symptoms": 0,
+        "n_signature_symptoms": 3,
+        "non_symptom_features": [],
+        "most_confusable": "Drug Reaction",
+        "max_pool_jaccard": 0.125
+      }
+    },
+    "hepatitis A": {
+      "original_label": "hepatitis A",
+      "label": "hepatitis A",
+      "label_corrected": false,
+      "s4_corroboration": "not_corroborated",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "retained": false,
+      "failed_rules": [
+        {
+          "rule": "R3_liver_cluster_no_lab_separation",
+          "detail": "member of the liver cluster, which is separated in practice by blood tests absent from this dataset"
+        }
+      ],
+      "high_confusability": true,
+      "measurements": {
+        "condition": "hepatitis A",
+        "unique_profiles": 9,
+        "pool_size": 11,
+        "core_symptoms": 3,
+        "n_signature_symptoms": 0,
+        "non_symptom_features": [],
+        "most_confusable": "Hepatitis D",
+        "max_pool_jaccard": 0.667
+      }
+    }
+  },
+  "safety_note": "Removing a class from ranked output does NOT remove emergency detection. backend/ml/safety_screen.py maps emergency presentations (chest_pain, breathlessness, coma, altered_sensorium, weakness_of_one_body_side, slurred_speech, acute_liver_failure) to an emergency decision that short-circuits before any prediction, and backend/services/safety_service.py holds independent red-flag keyword lists. 'Heart attack' and 'Paralysis (brain hemorrhage)' are dropped here for data insufficiency, not because their presentations are no longer screened."
+}

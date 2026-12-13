@@ -1,0 +1,819 @@
+{
+  "tally": {
+    "total_labels": 41,
+    "corroborated": 9,
+    "partial": 2,
+    "not_corroborated": 30,
+    "hpo_concepts": 12412,
+    "hpo_annotations_total": 289954,
+    "ddxplus_conditions": 49,
+    "method": "order-insensitive content-token set comparison; generic words dropped; single-letter tokens can never match by substring",
+    "interpretation": "S4 measures whether a citable source documents the condition as named. 'not_corroborated' means these two sources do not cover it \u2014 HPO skews to rare/genetic disease and DDXPlus has only 49 conditions. It does NOT mean the condition is unreal or that its symptoms are wrong."
+  },
+  "per_condition": [
+    {
+      "label": "(vertigo) Paroymsal  Positional Vertigo",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "AIDS",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Acne",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Alcoholic hepatitis",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Allergy",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Arthritis",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Bronchial Asthma",
+      "hpo": {
+        "status": "variant",
+        "match": "Asthma, susceptibility to",
+        "candidates": [
+          "Asthma, susceptibility to"
+        ],
+        "synonym": "Asthma",
+        "annotations": 5
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "partial"
+    },
+    {
+      "label": "Cervical spondylosis",
+      "hpo": {
+        "status": "exact",
+        "match": "Spondylosis, cervical",
+        "candidates": [
+          "Spondylosis, cervical"
+        ],
+        "synonym": null,
+        "annotations": 6
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "corroborated"
+    },
+    {
+      "label": "Chicken pox",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Chronic cholestasis",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Common Cold",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Dengue",
+      "hpo": {
+        "status": "exact",
+        "match": "Dengue fever",
+        "candidates": [
+          "Dengue fever"
+        ],
+        "synonym": null,
+        "annotations": 22
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "corroborated"
+    },
+    {
+      "label": "Diabetes",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Dimorphic hemmorhoids(piles)",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Drug Reaction",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Fungal infection",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "GERD",
+      "hpo": {
+        "status": "exact",
+        "match": "Gastroesophageal reflux",
+        "candidates": [
+          "Gastroesophageal reflux"
+        ],
+        "synonym": "Gastroesophageal reflux",
+        "annotations": 5
+      },
+      "ddxplus": {
+        "status": "exact",
+        "match": "GERD",
+        "candidates": [
+          "GERD"
+        ],
+        "synonym": null,
+        "icd10": "K21",
+        "symptom_count": 13
+      },
+      "s4_verdict": "corroborated"
+    },
+    {
+      "label": "Gastroenteritis",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Heart attack",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Hepatitis B",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Hepatitis C",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Hepatitis D",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Hepatitis E",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Hypertension",
+      "hpo": {
+        "status": "exact",
+        "match": "Hypertension, essential",
+        "candidates": [
+          "Hypertension, essential"
+        ],
+        "synonym": "Essential hypertension",
+        "annotations": 4
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "corroborated"
+    },
+    {
+      "label": "Hyperthyroidism",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Hypoglycemia",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Hypothyroidism",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Impetigo",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Jaundice",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Malaria",
+      "hpo": {
+        "status": "exact",
+        "match": "Malaria",
+        "candidates": [
+          "Malaria"
+        ],
+        "synonym": null,
+        "annotations": 16
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "corroborated"
+    },
+    {
+      "label": "Migraine",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Osteoarthristis",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Paralysis (brain hemorrhage)",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Peptic ulcer diseae",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Pneumonia",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "exact",
+        "match": "Pneumonia",
+        "candidates": [
+          "Pneumonia"
+        ],
+        "synonym": null,
+        "icd10": "j17, j18",
+        "symptom_count": 27
+      },
+      "s4_verdict": "corroborated"
+    },
+    {
+      "label": "Psoriasis",
+      "hpo": {
+        "status": "variant",
+        "match": "Psoriasis 1, susceptibility to",
+        "candidates": [
+          "Psoriasis 1, susceptibility to",
+          "Psoriasis 2"
+        ],
+        "synonym": null,
+        "annotations": 12
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "partial"
+    },
+    {
+      "label": "Tuberculosis",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "exact",
+        "match": "Tuberculosis",
+        "candidates": [
+          "Tuberculosis"
+        ],
+        "synonym": null,
+        "icd10": "a15",
+        "symptom_count": 5
+      },
+      "s4_verdict": "corroborated"
+    },
+    {
+      "label": "Typhoid",
+      "hpo": {
+        "status": "exact",
+        "match": "Typhoid",
+        "candidates": [
+          "Typhoid"
+        ],
+        "synonym": null,
+        "annotations": 27
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "corroborated"
+    },
+    {
+      "label": "Urinary tract infection",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    },
+    {
+      "label": "Varicose veins",
+      "hpo": {
+        "status": "exact",
+        "match": "Varicose veins",
+        "candidates": [
+          "Varicose veins"
+        ],
+        "synonym": null,
+        "annotations": 3
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "corroborated"
+    },
+    {
+      "label": "hepatitis A",
+      "hpo": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "annotations": 0
+      },
+      "ddxplus": {
+        "status": "absent",
+        "match": null,
+        "candidates": [],
+        "synonym": null,
+        "icd10": "",
+        "symptom_count": 0
+      },
+      "s4_verdict": "not_corroborated"
+    }
+  ]
+}

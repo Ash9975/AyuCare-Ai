@@ -1,15 +1,17 @@
 """Honest validation of the symptom -> condition SVC.
 
 The notebook that trained ``svc.pkl`` reported ``SVC Accuracy: 1.0`` from a
-random 70/30 ``train_test_split``.  That number is meaningless for this
-dataset: ``Training.csv`` holds 4 920 rows but only **304 unique feature
-vectors**, so every single test row also appears verbatim in the training
-fold.  The model is being scored on rows it has already memorised.
+random 70/30 ``train_test_split``.  That number was meaningless:
+``Training.csv`` held 4 920 rows but only **304 unique feature vectors**, so
+every single test row also appeared verbatim in the training fold.  The model
+was being scored on rows it had already memorised.
 
-This script re-evaluates the shipped model the way it would actually be used:
+This script re-evaluates the shipped model the way it would actually be used,
+on the rebuilt dataset (``datasets/processed/training.csv``):
 
 * **Group split** -- rows are grouped by their exact feature vector, so no
-  vector can appear in both the train and the test fold (``StratifiedGroupKFold``).
+  vector can appear in both the train and the test fold
+  (``StratifiedGroupKFold``).
 * **Partial-symptom robustness** -- real people report a handful of symptoms,
   not the full signature.  Accuracy is measured as symptoms are removed.
 * **Margin calibration** -- ``SVC(probability=False)`` exposes no calibrated
@@ -18,6 +20,12 @@ This script re-evaluates the shipped model the way it would actually be used:
   correlates with being right, and derive three *agreement* bands from that.
   These bands describe model self-consistency, **not** the probability that a
   person has a disease.
+
+A structural caveat is recorded alongside the scores: on the rebuilt data the
+largest within-class distance is smaller than the smallest between-class
+distance, so the classes are separable by distance alone and a near-perfect
+score is guaranteed by the shape of the data.  See
+``reports/model_evaluation.md``.
 
 Run it from the project root::
 
@@ -49,9 +57,13 @@ RANDOM_STATE = 42
 
 
 def load_dataset() -> tuple[np.ndarray, np.ndarray, list[str]]:
-    frame = pd.read_csv(ROOT / "Training.csv")
-    features = frame.drop(columns=["prognosis"])
-    return features.values, frame["prognosis"].values, list(features.columns)
+    """The data the shipped model was actually fitted on."""
+    frame = pd.read_csv(ROOT / "datasets" / "processed" / "training.csv")
+    meta = {"condition", "prognosis", "source_row_count", "profile_id"}
+    features = frame.drop(columns=[c for c in frame.columns if c in meta])
+    label_col = "condition" if "condition" in frame.columns else "prognosis"
+    return (features.values, frame[label_col].astype(str).values,
+            list(features.columns))
 
 
 def margin_calibration(model: SVC, X: np.ndarray, y: np.ndarray,
@@ -145,6 +157,38 @@ def robustness_by_symptom_count(model: SVC, X: np.ndarray, y: np.ndarray,
     return rows
 
 
+def _legacy_leakage() -> dict:
+    """The leakage in the file this one replaced, so it stays admitted.
+
+    Read from the phase-1 audit rather than retyped: a figure that is
+    copied by hand is a figure that will eventually drift from its source.
+    """
+    fallback = {
+        "rows": 4920,
+        "unique_feature_vectors": 304,
+        "duplicate_rows": 4616,
+        "pct_test_profiles_also_in_train": 100.0,
+        "source": "reports/phase1_dataset_audit.md (JSON not readable)",
+    }
+    path = ROOT / "reports" / "phase1_dataset_audit.json"
+    if not path.exists():
+        return fallback
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        matrix = data["training_matrix"]
+        split = matrix["leakage"]["random_80_20_row_split"]
+    except (ValueError, KeyError, TypeError):
+        return fallback
+    rows = int(matrix["rows"])
+    return {
+        "rows": rows,
+        "unique_feature_vectors": int(matrix["unique_symptom_profiles"]),
+        "duplicate_rows": int(matrix["exact_duplicate_rows"]),
+        "pct_test_profiles_also_in_train": float(split["pct"]),
+        "source": "reports/phase1_dataset_audit.json",
+    }
+
+
 def main() -> dict:
     X, y, feature_names = load_dataset()
     model = SVC(**{k: v for k, v in
@@ -180,7 +224,8 @@ def main() -> dict:
     robustness = robustness_by_symptom_count(model, X, y, rng)
     calibration = margin_calibration(_load_shipped_model(), X, y, groups)
 
-    # How much of the data is duplicated?  This is the leakage headline.
+    # How much of the data is duplicated?  On the rebuilt file this is the
+    # proof that the original exact-duplicate leak is gone.
     leakage = {
         "rows": int(len(X)),
         "unique_feature_vectors": int(unique_vectors),
@@ -190,8 +235,11 @@ def main() -> dict:
         "vectors_per_class_max": int(max(
             len(set(groups[y == label].tolist())) for label in set(y))),
         "note": (
-            "A random train/test split puts identical vectors in both folds, "
-            "which is why the original notebook reported 100% accuracy."
+            "The rebuilt file has no duplicated vectors, so a random split "
+            "no longer shares exact rows between folds. That was not true of "
+            "the file it replaced: Training.csv held 4 920 rows but only 304 "
+            "distinct profiles, and 100% of test profiles also appeared in "
+            "train (reports/phase1_dataset_audit.md)."
         ),
     }
 
@@ -202,6 +250,9 @@ def main() -> dict:
         "feature_names_source": "svc.pkl feature_names_in_",
         "random_split_accuracy_is_invalid": True,
         "leakage": leakage,
+        # The leak this rebuild removed, kept in the report so admitting it
+        # does not depend on anyone reading a separate document.
+        "legacy_leakage": _legacy_leakage(),
         "grouped_cross_validation": {
             "n_splits": N_SPLITS,
             "fold_accuracies": [round(a, 4) for a in fold_accuracies],
@@ -219,9 +270,12 @@ def main() -> dict:
             "Trained on a small synthetic dataset with only "
             f"{unique_vectors} distinct symptom patterns across "
             f"{int(len(set(y.tolist())))} conditions.",
-            "Every row in a random train/test split also appears in training, "
-            "so the notebook's 100% accuracy does not reflect real-world "
-            "performance.",
+            "The classes are separable by distance alone (largest "
+            "within-class distance 2, smallest between-class distance 4), so "
+            "a near-perfect accuracy is guaranteed by the shape of the data "
+            "and is not evidence of model skill. Every profile also has a "
+            "same-class twin within distance 2, so nothing here estimates "
+            "performance on a presentation the model has never seen.",
             "No external or clinical validation has been performed. These "
             "outputs are not a diagnosis and must not be used as one.",
             "SVC was trained with probability=False; raw decision scores are "

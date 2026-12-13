@@ -1,0 +1,3565 @@
+{
+ "_meta": {
+  "built_on": "2026-12-13",
+  "builder": "backend/ml/build_guidance.py",
+  "sections": [
+   "precautions",
+   "diet",
+   "ayurvedic",
+   "medications",
+   "lifestyle"
+  ],
+  "inputs": {
+   "precautions/lifestyle": "datasets/reference/source_extracts.json (NHS.uk, Open Government Licence v3.0, fetched 2026-12-11)",
+   "diet": "datasets/reference/source_extracts_diet.json (NHS.uk, Open Government Licence v3.0, fetched 2026-12-12)",
+   "medicines": "datasets/reference/source_extracts_medicines.json (NHS.uk, Open Government Licence v3.0, fetched 2026-12-12)",
+   "ayurvedic": "datasets/reference/source_extracts_herbs.json (NCCIH, public domain, fetched 2026-12-12)"
+  },
+  "methodology": "Each item is quoted verbatim from the page named in its section's source.url (whitespace normalised only); quotes were checked mechanically against the fetched page text before this file was built. Nothing is paraphrased, combined across sources or invented. The medicines and herb extracts additionally exclude any dose, frequency, treatment duration and any instruction to start, continue, finish or adjust a product; the same course-of-treatment rule is applied to the precautions and lifestyle wording (counted in _meta.course_rule_items_dropped). 'evidence_class' on an herb is a controlled label describing what the source says about the evidence, not an endorsement.",
+  "authored_fields": [
+   "_meta",
+   "section 'note' text when it explains coverage (an unavailable reason or a source-has-none line)",
+   "authored_note carried over from the source extracts on 'not_found' records"
+  ],
+  "sections_unavailable_are_honest": "available=false means no open-licensed source covering that condition was found; available=true with empty items means the source was consulted and named nothing.",
+  "coverage": {
+   "precautions": {
+    "available": 24,
+    "unavailable": 1,
+    "empty": 0
+   },
+   "diet": {
+    "available": 16,
+    "unavailable": 9,
+    "empty": 0
+   },
+   "ayurvedic": {
+    "available": 15,
+    "unavailable": 10,
+    "empty": 0
+   },
+   "medications": {
+    "available": 20,
+    "unavailable": 1,
+    "empty": 4
+   },
+   "lifestyle": {
+    "available": 21,
+    "unavailable": 1,
+    "empty": 3
+   }
+  },
+  "conditions": 25,
+  "course_rule_items_dropped": 2
+ },
+ "Arthritis": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you have unexplained pain, swelling or stiffness in your joints that does not go away in a few days",
+    "you have severe pain and swelling in just 1 joint that started suddenly",
+    "your pain does not get better with painkillers, such as paracetamol",
+    "the skin around your joint is red or hot (redness may be harder to see on brown and black skin)",
+    "you have sore joints with a high or low temperature, or you feel hot, cold or shivery",
+    "you have sore joints and conjunctivitis, or sore eyes and problems with your vision"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/arthritis/",
+    "section": "Arthritis (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2026-01-19",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "exercise regularly \u2013 low impact activities are best, such as swimming, walking, pilates and yoga",
+    "eat a healthy, balanced diet",
+    "keep to a healthy weight \u2013 being overweight can put strain on your joints",
+    "do not smoke because it can make your symptoms worse",
+    "do not drink too much alcohol"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/arthritis/",
+    "section": "Arthritis (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2026-01-19",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": true,
+   "items": [
+    {
+     "kind": "advice",
+     "text": "eat a healthy, balanced diet"
+    },
+    {
+     "kind": "advice",
+     "text": "do not drink too much alcohol"
+    },
+    {
+     "kind": "limit",
+     "text": "alcohol"
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/arthritis/",
+    "section": "Things you can do to help ease the symptoms of arthritis",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright, NHS",
+    "reviewed": "2026-01-19",
+    "file": "datasets/reference/source_extracts_diet.json"
+   },
+   "note": null
+  },
+  "ayurvedic": {
+   "available": true,
+   "items": [
+    {
+     "herb": "Boswellia",
+     "purpose_verbatim": "Traditionally, boswellia has been used in Ayurveda practices to improve arthritis, reduce inflammation and pain, and relieve symptoms of some respiratory and cardiovascular diseases and other disorders.",
+     "evidence_class": "promising_preliminary",
+     "evidence_verbatim": "Several studies have shown taking boswellia orally may help reduce inflammation and pain associated with osteoarthritis, but larger, higher quality studies are needed.",
+     "risks_verbatim": "",
+     "contraindications_verbatim": "Do not substitute other approaches for treatments recommended or prescribed by your health care provider.",
+     "interactions_verbatim": "",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/boswellia",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Turmeric",
+     "purpose_verbatim": "Historically, turmeric has been used in Chinese, Indian (e.g., Ayurvedic), Islamic, and Thai traditional medicine systems for conditions such as indigestion, the common cold, skin infections, arthritis, abdominal pain, and liver disease.",
+     "evidence_class": "promising_preliminary",
+     "evidence_verbatim": "Several meta-analyses have evaluated oral turmeric or curcumin for osteoarthritis measures related to relieving knee pain and stiffness, increasing the strength of the joints, improving joint mobility, and other functions. The initial evidence is positive; higher-quality evidence is needed to reach definitive conclusions, and more research is needed to understand the impact of bioavailability on curcumin\u2019s effects.",
+     "risks_verbatim": "Oral turmeric can cause adverse effects such as nausea and vomiting, acid reflux, stomach upset, diarrhea, or constipation.",
+     "contraindications_verbatim": "Highly bioavailable formulations of curcumin, which enhance the body\u2019s ability to absorb the curcumin, may harm your liver.",
+     "interactions_verbatim": "",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/turmeric",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Ginger",
+     "purpose_verbatim": "Ginger is currently promoted for nausea and vomiting, osteoarthritis, menstrual cramps, and other conditions.",
+     "evidence_class": "insufficient_evidence",
+     "evidence_verbatim": "Ginger dietary supplements might be helpful for symptoms of knee osteoarthritis, but much of the research has been of poor quality.",
+     "risks_verbatim": "Ginger can have side effects such as abdominal discomfort, heartburn, diarrhea, and mouth and throat irritation when taken orally.",
+     "contraindications_verbatim": "",
+     "interactions_verbatim": "If you take any type of medicine, talk with your health care provider before using ginger or any other herbal products; some herbs and medicines interact in harmful ways.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/ginger",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    }
+   ],
+   "source": {
+    "name": "NCCIH",
+    "url": "https://www.nccih.nih.gov",
+    "section": "NCCIH herb fact sheets (one source_url per item)",
+    "license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+    "attribution": "NCCIH (National Institutes of Health), quoted verbatim",
+    "reviewed": "",
+    "fetched": "2026-12-12",
+    "file": "datasets/reference/source_extracts_herbs.json"
+   },
+   "note": null,
+   "authored_note": null,
+   "warnings": [],
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use.",
+   "evidence_class_vocabulary": [
+    "traditional_use_only",
+    "insufficient_evidence",
+    "promising_preliminary",
+    "mixed_or_inconclusive",
+    "no_benefit_found",
+    "not_studied_for_this_condition"
+   ]
+  },
+  "medications": {
+   "available": true,
+   "items": [],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/arthritis/",
+    "section": "Treatment for arthritis",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2026-01-19",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "There\u2019s currently no cure for arthritis but there are treatments that can help you manage your symptoms.",
+   "warnings": [],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Benign paroxysmal positional vertigo (BPPV)": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you have vertigo that will not go away or keeps coming back",
+    "have a severe headache",
+    "are being sick or feel very sick",
+    "have a very high temperature, or feel hot, cold or shivery",
+    "double vision or loss of vision",
+    "hearing loss"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/vertigo/",
+    "section": "Symptoms of vertigo",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2023-05-02",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "lie still in a quiet, dark room to reduce the spinning feeling",
+    "move your head carefully and slowly during daily activities",
+    "sit down straight away when you feel dizzy",
+    "turn on the lights if you get up at night",
+    "use a walking stick if you're at risk of falling"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/vertigo/",
+    "section": "Symptoms of vertigo",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2023-05-02",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No sourced dietary information is available for this condition: no open-licensed source page covering it was found."
+  },
+  "ayurvedic": {
+   "available": true,
+   "items": [
+    {
+     "herb": "Ginkgo",
+     "purpose_verbatim": "",
+     "evidence_class": "mixed_or_inconclusive",
+     "evidence_verbatim": "For various health conditions, including anxiety, PMS, schizophrenia, and vertigo, a small amount of evidence suggests a benefit from taking ginkgo orally (by mouth), but the overall evidence is not conclusive.",
+     "risks_verbatim": "Ginkgo leaf extract is generally well tolerated; the most common side effects are dizziness, gastrointestinal symptoms, and headache.",
+     "contraindications_verbatim": "",
+     "interactions_verbatim": "Ginkgo may increase the risk of bleeding in people who are taking anticoagulant drugs, such as warfarin. Ginkgo may also interact with other drugs.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/ginkgo",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    }
+   ],
+   "source": {
+    "name": "NCCIH",
+    "url": "https://www.nccih.nih.gov",
+    "section": "NCCIH herb fact sheets (one source_url per item)",
+    "license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+    "attribution": "NCCIH (National Institutes of Health), quoted verbatim",
+    "reviewed": "",
+    "fetched": "2026-12-12",
+    "file": "datasets/reference/source_extracts_herbs.json"
+   },
+   "note": null,
+   "authored_note": null,
+   "warnings": [],
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use.",
+   "evidence_class_vocabulary": [
+    "traditional_use_only",
+    "insufficient_evidence",
+    "promising_preliminary",
+    "mixed_or_inconclusive",
+    "no_benefit_found",
+    "not_studied_for_this_condition"
+   ]
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "antibiotics",
+     "purpose_verbatim": "A GP might prescribe antibiotics if it's caused by an infection.",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "antihistamines",
+     "purpose_verbatim": "Antihistamines can sometimes help with vertigo symptoms.",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/vertigo/treatment/",
+    "section": "Treatment for vertigo",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2023-05-02",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "Most people with vertigo get better without treatment.",
+   "warnings": [],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Bronchial Asthma": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you or your child have asthma symptoms",
+    "you or your child have asthma and treatments are not helping, you're needing to use your inhaler more often, or you need advice about using your inhaler",
+    "you or your child have asthma and your symptoms are not improving or are stopping you doing your usual activities or waking you up at night",
+    "start to feel worse at any time",
+    "do not feel better after taking the maximum dose using an asthma reliever inhaler",
+    "do not have an asthma inhaler"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/asthma/",
+    "section": "Asthma (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2025-04-07",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "always have your inhaler with you",
+    "use your inhalers as recommended by your care team",
+    "try to avoid things that trigger your asthma symptoms, such as air pollution, smoke, pollen or animals",
+    "exercise regularly \u2013 get advice from your doctor or nurse about exercising safely if exercise triggers your asthma symptoms",
+    "keep to a healthy weight"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/asthma/",
+    "section": "Asthma (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2025-04-07",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No sourced dietary information is available for this condition: no open-licensed source page covering it was found."
+  },
+  "ayurvedic": {
+   "available": true,
+   "items": [
+    {
+     "herb": "Boswellia",
+     "purpose_verbatim": "Traditionally, boswellia has been used in Ayurveda practices to improve arthritis, reduce inflammation and pain, and relieve symptoms of some respiratory and cardiovascular diseases and other disorders.",
+     "evidence_class": "insufficient_evidence",
+     "evidence_verbatim": "A few small studies suggest that taking boswellia orally may reduce asthma symptoms. However, there is not enough rigorous evidence to determine whether boswellia is a useful treatment for asthma.",
+     "risks_verbatim": "",
+     "contraindications_verbatim": "Do not substitute other approaches for treatments recommended or prescribed by your health care provider.",
+     "interactions_verbatim": "Consult your health care provider about adding any complementary health products or practices to your asthma management program. If you take medicine for asthma, talk with your provider before starting to take a dietary supplement. Some dietary supplements and medicines can interact in harmful ways.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/boswellia",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Licorice root",
+     "purpose_verbatim": "Licorice root has a long history of use, going back to ancient Assyrian, Egyptian, Greek, Arab, Chinese, Tibetan, and Indian cultures. It was used in traditional medicine practices for coughing, asthma, and wound healing, as well as for diseases of the lungs, liver, and arteries.",
+     "evidence_class": "insufficient_evidence",
+     "evidence_verbatim": "Some studies of licorice in people have been completed, but there isn\u2019t enough high-quality evidence to clearly support its use for any health condition.",
+     "risks_verbatim": "Licorice contains a component called glycyrrhizin, or glycyrrhizic acid, that can cause serious adverse effects, such as irregular heartbeat and cardiac arrest, especially when consumed in large amounts or in the long term.",
+     "contraindications_verbatim": "Even small amounts of glycyrrhizin from licorice root products have been linked to severe adverse effects in people who consume a lot of salt, in people with hypertension, and in people with heart or kidney conditions.",
+     "interactions_verbatim": "Interactions between licorice and corticosteroids have been reported.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/licorice-root",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Ashwagandha",
+     "purpose_verbatim": "Ashwagandha has been in use as a medicinal plant for thousands of years, especially in traditional Ayurvedic medicine.",
+     "evidence_class": "insufficient_evidence",
+     "evidence_verbatim": "There isn\u2019t enough evidence to determine if ashwagandha is helpful for any other health conditions, such as asthma, athletic performance, cognitive function, diabetes, menopause, and female infertility.",
+     "risks_verbatim": "In some individuals, ashwagandha preparations may cause drowsiness, stomach upset, diarrhea, and vomiting.",
+     "contraindications_verbatim": "Ashwagandha should be avoided during pregnancy and should not be used while breastfeeding.",
+     "interactions_verbatim": "There is evidence that ashwagandha might interact with some medications, including those for diabetes and high blood pressure, medicines that decrease the immune system response (immunosuppressants), sedatives, anti-seizure medications (anticonvulsants), and thyroid hormone medications.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/ashwagandha",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Ginger",
+     "purpose_verbatim": "Ginger has been used in folk medicine since ancient times. It was traditionally used for a variety of conditions such as asthma, flu, indigestion, and gastrointestinal discomfort.",
+     "evidence_class": "traditional_use_only",
+     "evidence_verbatim": "",
+     "risks_verbatim": "Ginger can have side effects such as abdominal discomfort, heartburn, diarrhea, and mouth and throat irritation when taken orally.",
+     "contraindications_verbatim": "",
+     "interactions_verbatim": "If you take any type of medicine, talk with your health care provider before using ginger or any other herbal products; some herbs and medicines interact in harmful ways.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/ginger",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Asian ginseng",
+     "purpose_verbatim": "Asian ginseng has been promoted for stress, cognitive function, flu, fatigue, athletic performance, diabetes, aging, asthma, anxiety, and other conditions.",
+     "evidence_class": "insufficient_evidence",
+     "evidence_verbatim": "There is interest in using Asian ginseng for many other conditions, including aging, asthma, and anxiety, but there isn\u2019t enough reliable information to say whether it might be helpful for these conditions.",
+     "risks_verbatim": "Insomnia (trouble sleeping) is the herb\u2019s most common side effect. Uncommon side effects that have been reported include severe rash, liver damage, and severe allergic reactions.",
+     "contraindications_verbatim": "Asian ginseng may worsen autoimmune disorders and interfere with blood clotting.",
+     "interactions_verbatim": "Asian ginseng might interact with certain medications.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/asian-ginseng",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    }
+   ],
+   "source": {
+    "name": "NCCIH",
+    "url": "https://www.nccih.nih.gov",
+    "section": "NCCIH herb fact sheets (one source_url per item)",
+    "license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+    "attribution": "NCCIH (National Institutes of Health), quoted verbatim",
+    "reviewed": "",
+    "fetched": "2026-12-12",
+    "file": "datasets/reference/source_extracts_herbs.json"
+   },
+   "note": null,
+   "authored_note": null,
+   "warnings": [
+    "If you have asthma, follow your health care provider\u2019s recommendations on how to manage your condition."
+   ],
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use.",
+   "evidence_class_vocabulary": [
+    "traditional_use_only",
+    "insufficient_evidence",
+    "promising_preliminary",
+    "mixed_or_inconclusive",
+    "no_benefit_found",
+    "not_studied_for_this_condition"
+   ]
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "montelukast",
+     "purpose_verbatim": "If inhalers are not enough to stop your symptoms, your care team may also recommend a stronger inhaler or tablets that make breathing easier, such as montelukast.",
+     "warnings_verbatim": "Your care team will discuss with you which treatment is right for you, including any possible side effects."
+    },
+    {
+     "name": "biological therapies",
+     "purpose_verbatim": "If you have severe asthma that's not controlled by inhalers and tablets, you may be offered other treatments, such as medicines that you inject, called biological therapies.",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/asthma/treatment/",
+    "section": "Other treatments for asthma",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2025-04-07",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "Your care team will explain how and when to use your medicines, how to monitor your asthma, ways to avoid triggers and reduce your symptoms, and what to do if your symptoms get worse.",
+   "warnings": [
+    "do not take medicines for other conditions without checking with a pharmacist or doctor \u2013 some medicines such as aspirin, ibuprofen and beta blockers can trigger asthma symptoms in some people"
+   ],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Cervical spondylosis": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "neck pain or stiffness that does not go away after a few weeks",
+    "neck pain that is worse when you move",
+    "you have severe neck pain that starts suddenly, or pain that is getting worse quickly",
+    "heaviness or weakness in your arms or legs",
+    "pins and needles in an arm, as well as pain in your neck or arm",
+    "pain between your shoulder blades"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+    "section": "Cervical spondylosis (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2023-08-02",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "try gentle neck exercises",
+    "improve your posture",
+    "take painkillers, like paracetamol and ibuprofen, to ease any pain and stiffness"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+    "section": "Cervical spondylosis (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2023-08-02",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No sourced dietary information is available for this condition: no open-licensed source page covering it was found."
+  },
+  "ayurvedic": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No fetched NCCIH fact sheet page discusses this condition, so no sourced herb information is available.",
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use."
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "paracetamol and ibuprofen",
+     "purpose_verbatim": "take painkillers, like paracetamol and ibuprofen, to ease any pain and stiffness",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "muscle relaxant",
+     "purpose_verbatim": "You may also be prescribed a muscle relaxant or other medicine if the pain has been coming and going for a long time (chronic pain).",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/cervical-spondylosis/treatment/",
+    "section": "How to ease cervical spondylosis symptoms",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2023-08-02",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "There are things you can do to help ease neck pain caused by cervical spondylosis.",
+   "warnings": [],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Chicken pox": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you're not sure it's chickenpox",
+    "you're breastfeeding and have chickenpox symptoms",
+    "the symptoms get worse, such as red, hot or painful skin around the blisters (redness may be harder to see on brown or black skin)",
+    "your child has chickenpox and is showing signs of dehydration, such as fewer wet nappies",
+    "you've been near someone with chickenpox and you have a weakened immune system or you're pregnant",
+    "you think your newborn baby has chickenpox or has been near someone with chickenpox"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/chickenpox/",
+    "section": "Chickenpox (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2025-01-31",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "drink plenty of fluids (try ice lollies if your child is not drinking)",
+    "take paracetamol to help with any pain and discomfort",
+    "cut your child's fingernails and put socks on their hands at night to stop them scratching",
+    "use cooling creams or gels from a pharmacy",
+    "speak to a pharmacist about using antihistamine medicine to help itching"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/chickenpox/",
+    "section": "Chickenpox (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2025-01-31",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": true,
+   "items": [
+    {
+     "kind": "advice",
+     "text": "drink plenty of fluids (try ice lollies if your child is not drinking)"
+    },
+    {
+     "kind": "include",
+     "text": "ice lollies"
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/chickenpox/",
+    "section": "How you can treat chickenpox yourself",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright, NHS",
+    "reviewed": "2025-01-31",
+    "file": "datasets/reference/source_extracts_diet.json"
+   },
+   "note": null
+  },
+  "ayurvedic": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No fetched NCCIH fact sheet page discusses this condition, so no sourced herb information is available.",
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use."
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "paracetamol",
+     "purpose_verbatim": "paracetamol to help with any pain and discomfort",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "antihistamine medicine",
+     "purpose_verbatim": "speak to a pharmacist about using antihistamine medicine to help itching",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/chickenpox/treatment/",
+    "section": "How you can treat chickenpox yourself",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2025-01-31",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "There are things you can do to treat chickenpox yourself at home without needing to see a GP.",
+   "warnings": [
+    "do not use ibuprofen unless you're told to by a doctor, as it may cause serious skin infections",
+    "do not give aspirin to children under 16 years",
+    "Do not go near newborn babies or anyone who's pregnant or has a weakened immune system, as chickenpox can be dangerous for them."
+   ],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Common Cold": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you have a high temperature for more than 3 days",
+    "your cold symptoms get worse",
+    "your temperature is very high, or you feel hot, cold or shivery",
+    "you feel short of breath or have chest pain",
+    "you're worried about your child's cold symptoms",
+    "your cold symptoms do not get better after 10 days"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/common-cold/",
+    "section": "Common cold (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2024-03-22",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "get plenty of rest",
+    "drink lots of fluid, such as water, to avoid dehydration",
+    "eat healthy food (it's common for small children to lose their appetite for a few days)",
+    "gargle salt water to soothe a sore throat (not suitable for children)",
+    "drink a hot lemon and honey drink to soothe a sore throat"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/common-cold/",
+    "section": "Common cold (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2024-03-22",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": true,
+   "items": [
+    {
+     "kind": "advice",
+     "text": "drink lots of fluid, such as water, to avoid dehydration"
+    },
+    {
+     "kind": "advice",
+     "text": "eat healthy food (it's common for small children to lose their appetite for a few days)"
+    },
+    {
+     "kind": "advice",
+     "text": "drink a hot lemon and honey drink to soothe a sore throat"
+    },
+    {
+     "kind": "advice",
+     "text": "There's little evidence that supplements such as vitamin C, echinacea or garlic prevent colds or help you get better more quickly."
+    },
+    {
+     "kind": "include",
+     "text": "water"
+    },
+    {
+     "kind": "include",
+     "text": "hot lemon and honey drink"
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/common-cold/",
+    "section": "How you can treat a cold yourself",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright, NHS",
+    "reviewed": "2024-03-22",
+    "file": "datasets/reference/source_extracts_diet.json"
+   },
+   "note": null
+  },
+  "ayurvedic": {
+   "available": true,
+   "items": [
+    {
+     "herb": "Echinacea",
+     "purpose_verbatim": "Today, echinacea products are primarily promoted as a dietary supplement for the common cold and other respiratory tract infections, based on the idea that certain species of echinacea may stimulate the immune system.",
+     "evidence_class": "mixed_or_inconclusive",
+     "evidence_verbatim": "Taking echinacea may slightly reduce your chances of catching a cold. It\u2019s still unclear whether echinacea can shorten the length of a cold. More research is needed to confirm these findings.",
+     "risks_verbatim": "However, some people have allergic reactions to echinacea, which may be severe.",
+     "contraindications_verbatim": "There is concern that allergic reactions could be severe in some children.",
+     "interactions_verbatim": "There is conflicting evidence about whether echinacea interacts with some drugs metabolized by the liver, and there are theoretical reasons to suspect that echinacea might interact with immunosuppressants or caffeine.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/echinacea",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Chamomile",
+     "purpose_verbatim": "Today, chamomile is promoted for the common cold, indigestion, anxiety, insomnia, excessive crying in infants (colic), respiratory disorders such as cough and bronchitis, and many other conditions.",
+     "evidence_class": "insufficient_evidence",
+     "evidence_verbatim": "Studies of the effectiveness of chamomile for a variety of specific conditions have not produced sufficient reliable evidence to rate clinical usefulness.",
+     "risks_verbatim": "Side effects are uncommon and may include nausea, dizziness, and allergic reactions, including severe hypersensitivity reactions and anaphylaxis, in some people.",
+     "contraindications_verbatim": "People are more likely to experience allergic reactions to chamomile if they\u2019re allergic to related plants such as ragweed, chrysanthemums, marigolds, or daisies.",
+     "interactions_verbatim": "Preliminary studies suggest that taking chamomile along with birth control pills might decrease the effects of birth control pills.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/chamomile",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Garlic",
+     "purpose_verbatim": "Dietary supplements that contain garlic have been promoted as boosters for the immune system, particularly during cold and flu season.",
+     "evidence_class": "insufficient_evidence",
+     "evidence_verbatim": "However, very little research has been done on this topic. A 2022 review identified only two studies that suggest a possible benefit, and both studies included only small numbers of people and had weaknesses in the research.",
+     "risks_verbatim": "Side effects of garlic consumed orally include breath and body odor, abdominal pain, flatulence, and nausea.",
+     "contraindications_verbatim": "Taking garlic supplements may increase the risk of bleeding.",
+     "interactions_verbatim": "If you take anticoagulants, aspirin, or any other medicine, talk with your health care provider before using garlic or other herbal products; some herbs and medicines interact in harmful ways.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/garlic",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Turmeric",
+     "purpose_verbatim": "Historically, turmeric has been used in Chinese, Indian (e.g., Ayurvedic), Islamic, and Thai traditional medicine systems for conditions such as indigestion, the common cold, skin infections, arthritis, abdominal pain, and liver disease.",
+     "evidence_class": "traditional_use_only",
+     "evidence_verbatim": "",
+     "risks_verbatim": "Oral turmeric can cause adverse effects such as nausea and vomiting, acid reflux, stomach upset, diarrhea, or constipation.",
+     "contraindications_verbatim": "Highly bioavailable formulations of curcumin, which enhance the body\u2019s ability to absorb the curcumin, may harm your liver.",
+     "interactions_verbatim": "",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/turmeric",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    }
+   ],
+   "source": {
+    "name": "NCCIH",
+    "url": "https://www.nccih.nih.gov",
+    "section": "NCCIH herb fact sheets (one source_url per item)",
+    "license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+    "attribution": "NCCIH (National Institutes of Health), quoted verbatim",
+    "reviewed": "",
+    "fetched": "2026-12-12",
+    "file": "datasets/reference/source_extracts_herbs.json"
+   },
+   "note": null,
+   "authored_note": null,
+   "warnings": [],
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use.",
+   "evidence_class_vocabulary": [
+    "traditional_use_only",
+    "insufficient_evidence",
+    "promising_preliminary",
+    "mixed_or_inconclusive",
+    "no_benefit_found",
+    "not_studied_for_this_condition"
+   ]
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "paracetamol or ibuprofen",
+     "purpose_verbatim": "medicines like paracetamol or ibuprofen to ease aches or lower a temperature",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "decongestant nasal sprays, drops or tablets",
+     "purpose_verbatim": "decongestant nasal sprays, drops or tablets to unblock your nose",
+     "warnings_verbatim": "decongestants should not be used by children under 6"
+    },
+    {
+     "name": "vapour rubs",
+     "purpose_verbatim": "vapour rubs to help ease chesty coughs in babies and small children",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/common-cold/treatment/",
+    "section": "A pharmacist can help with cold medicines",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2024-03-22",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "You can usually treat a cold at home without seeing a GP.",
+   "warnings": [
+    "Do not use other cough and cold medicines if you're also taking paracetamol and ibuprofen tablets as you may take more medicine than you should.",
+    "Some cough and cold medicines are also not suitable for babies, children and pregnant women.",
+    "There's little evidence that supplements such as vitamin C, echinacea or garlic prevent colds or help you get better more quickly.",
+    "GPs do not recommend antibiotics for colds because they will not relieve your symptoms or speed up your recovery."
+   ],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Dengue": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you feel unwell after travelling to a country where dengue is found",
+    "you have travelled to a country where dengue is found and you have symptoms of severe dengue"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/dengue/",
+    "section": "Dengue (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2026-08-13",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "resting",
+    "drinking plenty of fluids",
+    "taking paracetamol to help bring down your temperature and ease any pain",
+    "Do not take anti-inflammatory painkillers like ibuprofen or aspirin. These can cause bleeding problems if you have dengue.",
+    "wear long-sleeved clothing and trousers to cover your arms and legs, particularly during early morning and early evening"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/dengue/",
+    "section": "Dengue (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2026-08-13",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": true,
+   "items": [
+    {
+     "kind": "advice",
+     "text": "drinking plenty of fluids"
+    },
+    {
+     "kind": "include",
+     "text": "fluids"
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/dengue/",
+    "section": "Treatments for dengue",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright, NHS",
+    "reviewed": "2026-08-13",
+    "file": "datasets/reference/source_extracts_diet.json"
+   },
+   "note": null
+  },
+  "ayurvedic": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No fetched NCCIH fact sheet page discusses this condition, so no sourced herb information is available.",
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use."
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "paracetamol",
+     "purpose_verbatim": "paracetamol to help bring down your temperature and ease any pain",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "anti-inflammatory painkillers like ibuprofen or aspirin",
+     "purpose_verbatim": "",
+     "warnings_verbatim": "Do not take anti-inflammatory painkillers like ibuprofen or aspirin. These can cause bleeding problems if you have dengue."
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/dengue/",
+    "section": "Treatments for dengue",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2026-08-13",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "There is no treatment for dengue, but you can help ease your symptoms by:",
+   "warnings": [],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Diabetes": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "have a higher risk of developing diabetes",
+    "you or your child has any symptoms of diabetes"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/diabetes/",
+    "section": "Diabetes (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2025-06-26",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "eating a balanced diet",
+    "exercising regularly",
+    "maintaining a healthy weight"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/diabetes/",
+    "section": "Diabetes (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2025-06-26",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": true,
+   "items": [
+    {
+     "kind": "advice",
+     "text": "try to eat a healthy diet including fruit, vegetables, wholegrain foods such as wholemeal bread and oats, and pulses such as chickpeas and lentils"
+    },
+    {
+     "kind": "advice",
+     "text": "do not eat too much processed foods with lots of salt and sugar \u2013 this may include things like bacon, chips, cheese, sweets and biscuits"
+    },
+    {
+     "kind": "advice",
+     "text": "try to limit how much alcohol you drink"
+    },
+    {
+     "kind": "include",
+     "text": "fruit"
+    },
+    {
+     "kind": "include",
+     "text": "vegetables"
+    },
+    {
+     "kind": "include",
+     "text": "wholemeal bread"
+    },
+    {
+     "kind": "include",
+     "text": "oats"
+    },
+    {
+     "kind": "include",
+     "text": "chickpeas"
+    },
+    {
+     "kind": "include",
+     "text": "lentils"
+    },
+    {
+     "kind": "limit",
+     "text": "bacon"
+    },
+    {
+     "kind": "limit",
+     "text": "chips"
+    },
+    {
+     "kind": "limit",
+     "text": "cheese"
+    },
+    {
+     "kind": "limit",
+     "text": "sweets"
+    },
+    {
+     "kind": "limit",
+     "text": "biscuits"
+    },
+    {
+     "kind": "limit",
+     "text": "alcohol"
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/type-2-diabetes/treatment/",
+    "section": "Lifestyle changes to help with type 2 diabetes",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright, NHS",
+    "reviewed": "2025-02-10",
+    "file": "datasets/reference/source_extracts_diet.json"
+   },
+   "note": null
+  },
+  "ayurvedic": {
+   "available": true,
+   "items": [
+    {
+     "herb": "Cinnamon",
+     "purpose_verbatim": "Today, cinnamon products are promoted as a dietary supplement for diabetes and weight loss.",
+     "evidence_class": "insufficient_evidence",
+     "evidence_verbatim": "It\u2019s unclear whether cinnamon supplementation is helpful for diabetes or weight loss. Higher quality research would be needed to clarify any benefits.",
+     "risks_verbatim": "When used in larger amounts or for long periods of time, cinnamon is sometimes associated with side effects, most commonly gastrointestinal problems or allergic reactions.",
+     "contraindications_verbatim": "Ceylon cinnamon in larger amounts during pregnancy is considered unsafe.",
+     "interactions_verbatim": "According to research partially funded by the National Center for Complementary and Integrative Health, there are theoretical reasons to suspect that some components of cinnamon may interact with an anticancer medicine or nicotine.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/cinnamon",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Garlic",
+     "purpose_verbatim": "Currently, garlic is promoted as a dietary supplement for various purposes, including helping to manage high blood cholesterol, high blood pressure, and diabetes; preventing various types of cancer; and enhancing immune function.",
+     "evidence_class": "promising_preliminary",
+     "evidence_verbatim": "Garlic supplements may reduce blood sugar to a small extent in people with diabetes.",
+     "risks_verbatim": "Side effects of garlic consumed orally include breath and body odor, abdominal pain, flatulence, and nausea.",
+     "contraindications_verbatim": "Taking garlic supplements may increase the risk of bleeding.",
+     "interactions_verbatim": "If you take anticoagulants, aspirin, or any other medicine, talk with your health care provider before using garlic or other herbal products; some herbs and medicines interact in harmful ways.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/garlic",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Aloe vera",
+     "purpose_verbatim": "Oral use of aloe is promoted for weight loss, diabetes, and inflammatory bowel disease (a group of conditions caused by gut inflammation that includes Crohn\u2019s disease and ulcerative colitis).",
+     "evidence_class": "promising_preliminary",
+     "evidence_verbatim": "A small amount of research suggests that aloe taken orally may reduce blood sugar and HbA1c in people with diabetes.",
+     "risks_verbatim": "Oral use of aloe latex can cause abdominal pain, cramps, and diarrhea.",
+     "contraindications_verbatim": "The International Agency for Research on Cancer has classified whole leaf extract of aloe vera as a possible carcinogen in humans.",
+     "interactions_verbatim": "Overuse of aloe latex may increase the risk of adverse effects from cardiac glycosides, such as digoxin, which are used for some heart problems.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/aloe-vera",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Asian ginseng",
+     "purpose_verbatim": "Asian ginseng has been promoted for stress, cognitive function, flu, fatigue, athletic performance, diabetes, aging, asthma, anxiety, and other conditions.",
+     "evidence_class": "mixed_or_inconclusive",
+     "evidence_verbatim": "But research on the use of Asian ginseng for improving blood sugar control in people with diabetes is overall inconclusive and conflicting.",
+     "risks_verbatim": "Insomnia (trouble sleeping) is the herb\u2019s most common side effect. Uncommon side effects that have been reported include severe rash, liver damage, and severe allergic reactions.",
+     "contraindications_verbatim": "Some evidence suggests that Asian ginseng might lower blood sugar levels. If you have diabetes, consult your health care provider before using Asian\u00a0ginseng.",
+     "interactions_verbatim": "Asian ginseng might interact with certain medications.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/asian-ginseng",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Milk thistle",
+     "purpose_verbatim": "Milk thistle is promoted as a dietary supplement for liver disorders, diabetes, and other conditions.",
+     "evidence_class": "promising_preliminary",
+     "evidence_verbatim": "Results from a small number of studies in people show that milk thistle extracts may help to control blood sugar in people with type 2 diabetes.",
+     "risks_verbatim": "Milk thistle, when taken orally, appears to be well tolerated. The most common side effects are digestive symptoms such as bloating, nausea, and gas.",
+     "contraindications_verbatim": "",
+     "interactions_verbatim": "If you take any type of medicine, talk with your health care provider before using milk thistle or other herbal products; some herbs and medicines interact in harmful ways.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/milk-thistle",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Ashwagandha",
+     "purpose_verbatim": "Ashwagandha has been in use as a medicinal plant for thousands of years, especially in traditional Ayurvedic medicine.",
+     "evidence_class": "insufficient_evidence",
+     "evidence_verbatim": "There isn\u2019t enough evidence to determine if ashwagandha is helpful for any other health conditions, such as asthma, athletic performance, cognitive function, diabetes, menopause, and female infertility.",
+     "risks_verbatim": "In some individuals, ashwagandha preparations may cause drowsiness, stomach upset, diarrhea, and vomiting.",
+     "contraindications_verbatim": "Ashwagandha is not recommended for people who are about to have surgery, or for those who have autoimmune or thyroid disorders.",
+     "interactions_verbatim": "There is evidence that ashwagandha might interact with some medications, including those for diabetes and high blood pressure, medicines that decrease the immune system response (immunosuppressants), sedatives, anti-seizure medications (anticonvulsants), and thyroid hormone medications.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/ashwagandha",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    }
+   ],
+   "source": {
+    "name": "NCCIH",
+    "url": "https://www.nccih.nih.gov",
+    "section": "NCCIH herb fact sheets (one source_url per item)",
+    "license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+    "attribution": "NCCIH (National Institutes of Health), quoted verbatim",
+    "reviewed": "",
+    "fetched": "2026-12-12",
+    "file": "datasets/reference/source_extracts_herbs.json"
+   },
+   "note": null,
+   "authored_note": null,
+   "warnings": [],
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use.",
+   "evidence_class_vocabulary": [
+    "traditional_use_only",
+    "insufficient_evidence",
+    "promising_preliminary",
+    "mixed_or_inconclusive",
+    "no_benefit_found",
+    "not_studied_for_this_condition"
+   ]
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "insulin",
+     "purpose_verbatim": "Type 1 diabetes treatment includes taking a medicine called insulin",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "metformin or insulin",
+     "purpose_verbatim": "sometimes medicines, such as metformin or insulin",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/diabetes/",
+    "section": "Treatment for diabetes",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2025-06-26",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "The treatment you'll have depends on the type of diabetes you have.",
+   "warnings": [],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Drug Reaction": {
+  "precautions": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No sourced precaution information is available for this condition: no open-licensed source page covering it was found."
+  },
+  "lifestyle": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No sourced lifestyle information is available for this condition: no open-licensed source page covering it was found."
+  },
+  "diet": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No sourced dietary information is available for this condition: no open-licensed source page covering it was found."
+  },
+  "ayurvedic": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No fetched NCCIH fact sheet page discusses this condition, so no sourced herb information is available.",
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use."
+  },
+  "medications": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No NHS conditions page was used for this label, so no sourced medicine information is available.",
+   "warnings": [],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "GERD": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "lifestyle changes and pharmacy medicines are not helping your heartburn",
+    "you have heartburn most days",
+    "you also have other symptoms, like food getting stuck in your throat, frequently being sick, or losing weight for no reason"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+    "section": "Heartburn and acid reflux (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2023-11-20",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "eat smaller, more frequent meals",
+    "try to lose weight if you're overweight",
+    "try to find ways to relax",
+    "do not have food or drink that triggers your symptoms",
+    "do not eat within 3 or 4 hours before bed"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+    "section": "Heartburn and acid reflux (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2023-11-20",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": true,
+   "items": [
+    {
+     "kind": "advice",
+     "text": "certain food and drink \u2013 such as coffee, tomatoes, alcohol, chocolate and fatty or spicy foods"
+    },
+    {
+     "kind": "advice",
+     "text": "eat smaller, more frequent meals"
+    },
+    {
+     "kind": "advice",
+     "text": "do not have food or drink that triggers your symptoms"
+    },
+    {
+     "kind": "advice",
+     "text": "do not eat within 3 or 4 hours before bed"
+    },
+    {
+     "kind": "advice",
+     "text": "do not drink too much alcohol"
+    },
+    {
+     "kind": "limit",
+     "text": "coffee"
+    },
+    {
+     "kind": "limit",
+     "text": "tomatoes"
+    },
+    {
+     "kind": "limit",
+     "text": "alcohol"
+    },
+    {
+     "kind": "limit",
+     "text": "chocolate"
+    },
+    {
+     "kind": "limit",
+     "text": "fatty or spicy foods"
+    },
+    {
+     "kind": "limit",
+     "text": "spicy foods"
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+    "section": "How you can ease heartburn and acid reflux yourself",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright, NHS",
+    "reviewed": "2023-11-20",
+    "file": "datasets/reference/source_extracts_diet.json"
+   },
+   "note": null
+  },
+  "ayurvedic": {
+   "available": true,
+   "items": [
+    {
+     "herb": "Ginger",
+     "purpose_verbatim": "Ginger has been used in folk medicine since ancient times. It was traditionally used for a variety of conditions such as asthma, flu, indigestion, and gastrointestinal discomfort.",
+     "evidence_class": "not_studied_for_this_condition",
+     "evidence_verbatim": "",
+     "risks_verbatim": "Ginger can have side effects such as abdominal discomfort, heartburn, diarrhea, and mouth and throat irritation when taken orally.",
+     "contraindications_verbatim": "",
+     "interactions_verbatim": "If you take any type of medicine, talk with your health care provider before using ginger or any other herbal products; some herbs and medicines interact in harmful ways.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/ginger",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Turmeric",
+     "purpose_verbatim": "",
+     "evidence_class": "not_studied_for_this_condition",
+     "evidence_verbatim": "",
+     "risks_verbatim": "Oral turmeric can cause adverse effects such as nausea and vomiting, acid reflux, stomach upset, diarrhea, or constipation.",
+     "contraindications_verbatim": "Highly bioavailable formulations of curcumin, which enhance the body\u2019s ability to absorb the curcumin, may harm your liver.",
+     "interactions_verbatim": "",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/turmeric",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    }
+   ],
+   "source": {
+    "name": "NCCIH",
+    "url": "https://www.nccih.nih.gov",
+    "section": "NCCIH herb fact sheets (one source_url per item)",
+    "license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+    "attribution": "NCCIH (National Institutes of Health), quoted verbatim",
+    "reviewed": "",
+    "fetched": "2026-12-12",
+    "file": "datasets/reference/source_extracts_herbs.json"
+   },
+   "note": null,
+   "authored_note": "No NCCIH fact sheet supports a herbal product for acid reflux. The entries below come from herb pages that mention acid reflux only as a possible adverse effect.",
+   "warnings": [],
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use.",
+   "evidence_class_vocabulary": [
+    "traditional_use_only",
+    "insufficient_evidence",
+    "promising_preliminary",
+    "mixed_or_inconclusive",
+    "no_benefit_found",
+    "not_studied_for_this_condition"
+   ]
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "antacids or alginates",
+     "purpose_verbatim": "They may recommend medicines called antacids or alginates that can help ease your symptoms.",
+     "warnings_verbatim": "Although antacids and alginates help symptoms in the short term, they will not cure the problem and should not be taken regularly for long periods."
+    },
+    {
+     "name": "proton pump inhibitors (omeprazole, lansoprazole)",
+     "purpose_verbatim": "If you have acid reflux, a GP may prescribe a medicine called a proton pump inhibitor (PPI) that reduces how much acid your stomach makes.",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "H2 receptor antagonist, such as famotidine",
+     "purpose_verbatim": "If a PPI does not help, your doctor may suggest trying a different type of medicine called an H2 receptor antagonist, such as famotidine.",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/treatment/",
+    "section": "Treatment for heartburn and acid reflux from a GP",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2023-11-20",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "Simple lifestyle changes can help stop or reduce heartburn.",
+   "warnings": [
+    "do not stop taking any prescribed medicine without speaking to a doctor first"
+   ],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Hemorrhoids": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you have symptoms of piles and they're getting worse or there's no improvement after trying treatments at home",
+    "you keep getting piles",
+    "you notice a change around your anus that is not normal for you",
+    "your temperature is very high, or you feel hot, cold or shivery and generally unwell",
+    "painless bleeding from the bottom",
+    "pus is leaking from your piles"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/haemorrhoids/",
+    "section": "Piles (haemorrhoids) (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2026-04-01",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "gently push a pile back inside if you can",
+    "take paracetamol if piles hurt",
+    "use an ice pack wrapped in a towel to ease discomfort",
+    "drink lots of fluid and eat plenty of fibre to keep your poo soft",
+    "take a warm bath to ease itching and pain"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/haemorrhoids/",
+    "section": "Piles (haemorrhoids) (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2026-04-01",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": true,
+   "items": [
+    {
+     "kind": "advice",
+     "text": "drink lots of fluid and eat plenty of fibre to keep your poo soft"
+    },
+    {
+     "kind": "advice",
+     "text": "cut down on alcohol and caffeine (like tea, coffee and cola) to avoid constipation"
+    },
+    {
+     "kind": "include",
+     "text": "fluid"
+    },
+    {
+     "kind": "include",
+     "text": "fibre"
+    },
+    {
+     "kind": "limit",
+     "text": "alcohol"
+    },
+    {
+     "kind": "limit",
+     "text": "caffeine"
+    },
+    {
+     "kind": "limit",
+     "text": "tea"
+    },
+    {
+     "kind": "limit",
+     "text": "coffee"
+    },
+    {
+     "kind": "limit",
+     "text": "cola"
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/haemorrhoids/",
+    "section": "How you can treat or prevent piles",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright, NHS",
+    "reviewed": "2026-04-01",
+    "file": "datasets/reference/source_extracts_diet.json"
+   },
+   "note": null
+  },
+  "ayurvedic": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No fetched NCCIH fact sheet page discusses this condition, so no sourced herb information is available.",
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use."
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "paracetamol",
+     "purpose_verbatim": "paracetamol if piles hurt",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "creams",
+     "purpose_verbatim": "creams to ease the pain, itching and swelling",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/haemorrhoids/",
+    "section": "How you can treat or prevent piles",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2026-04-01",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "There are things you can do to treat and prevent piles.",
+   "warnings": [
+    "do not take painkillers that contain codeine, as they can cause constipation",
+    "do not take ibuprofen if your piles are bleeding"
+   ],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Hypertension": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you think you might have high blood pressure or might be at risk of having high blood pressure",
+    "you're aged 40 or over and have not had your blood pressure checked for more than 5 years",
+    "you often have headaches or blurred vision",
+    "you have chest pain that comes and goes",
+    "you have other symptoms you're worried could be caused by high blood pressure",
+    "you get sudden pain or discomfort in your chest that does not go away \u2013 the pain can feel like squeezing or pressure inside your chest, burning or indigestion"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/high-blood-pressure-hypertension/",
+    "section": "High blood pressure (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2024-07-19",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "have a healthy, balanced diet",
+    "exercise regularly \u2013 aim to do at least 150 minutes of exercise a week",
+    "lose weight if you're overweight",
+    "do not eat too much salt \u2013 avoid salty food or adding salt to your meals",
+    "do not drink too much alcohol \u2013 avoid drinking more than 14 alcohol units a week on a regular basis"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/high-blood-pressure-hypertension/",
+    "section": "High blood pressure (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2024-07-19",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": true,
+   "items": [
+    {
+     "kind": "advice",
+     "text": "have a healthy, balanced diet"
+    },
+    {
+     "kind": "advice",
+     "text": "do not eat too much salt \u2013 avoid salty food or adding salt to your meals"
+    },
+    {
+     "kind": "advice",
+     "text": "do not drink too much alcohol"
+    },
+    {
+     "kind": "advice",
+     "text": "do not drink too much caffeine \u2013 drinks high in caffeine include coffee, tea and cola"
+    },
+    {
+     "kind": "limit",
+     "text": "salt"
+    },
+    {
+     "kind": "limit",
+     "text": "salty food"
+    },
+    {
+     "kind": "limit",
+     "text": "alcohol"
+    },
+    {
+     "kind": "limit",
+     "text": "coffee"
+    },
+    {
+     "kind": "limit",
+     "text": "tea"
+    },
+    {
+     "kind": "limit",
+     "text": "cola"
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/high-blood-pressure-hypertension/",
+    "section": "How you can help lower your blood pressure",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright, NHS",
+    "reviewed": "2024-07-19",
+    "file": "datasets/reference/source_extracts_diet.json"
+   },
+   "note": null
+  },
+  "ayurvedic": {
+   "available": true,
+   "items": [
+    {
+     "herb": "Garlic",
+     "purpose_verbatim": "Currently, garlic is promoted as a dietary supplement for various purposes, including helping to manage high blood cholesterol, high blood pressure, and diabetes; preventing various types of cancer; and enhancing immune function.",
+     "evidence_class": "promising_preliminary",
+     "evidence_verbatim": "Limited evidence suggests that garlic supplements may reduce blood pressure to a small extent in people who have high blood pressure.",
+     "risks_verbatim": "Side effects of garlic consumed orally include breath and body odor, abdominal pain, flatulence, and nausea.",
+     "contraindications_verbatim": "Taking garlic supplements may increase the risk of bleeding.",
+     "interactions_verbatim": "If you take anticoagulants, aspirin, or any other medicine, talk with your health care provider before using garlic or other herbal products; some herbs and medicines interact in harmful ways.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/garlic",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Licorice root",
+     "purpose_verbatim": "Today, licorice root is promoted as a dietary supplement for digestive, respiratory, and energy support.",
+     "evidence_class": "insufficient_evidence",
+     "evidence_verbatim": "Some studies of licorice in people have been completed, but there isn\u2019t enough high-quality evidence to clearly support its use for any health condition.",
+     "risks_verbatim": "Licorice contains a component called glycyrrhizin, or glycyrrhizic acid, that can cause serious adverse effects, such as irregular heartbeat and cardiac arrest, especially when consumed in large amounts or in the long term.",
+     "contraindications_verbatim": "Even small amounts of glycyrrhizin from licorice root products have been linked to severe adverse effects in people who consume a lot of salt, in people with hypertension, and in people with heart or kidney conditions.",
+     "interactions_verbatim": "Interactions between licorice and corticosteroids have been reported.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/licorice-root",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Ginkgo",
+     "purpose_verbatim": "",
+     "evidence_class": "no_benefit_found",
+     "evidence_verbatim": "Research suggests that ginkgo\u00a0is not helpful for preventing heart disease, treating high blood pressure, or relieving symptoms of tinnitus or multiple sclerosis.",
+     "risks_verbatim": "Ginkgo leaf extract is generally well tolerated; the most common side effects are dizziness, gastrointestinal symptoms, and headache.",
+     "contraindications_verbatim": "",
+     "interactions_verbatim": "Ginkgo may increase the risk of bleeding in people who are taking anticoagulant drugs, such as warfarin. Ginkgo may also interact with other drugs.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/ginkgo",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Ashwagandha",
+     "purpose_verbatim": "Ashwagandha has been in use as a medicinal plant for thousands of years, especially in traditional Ayurvedic medicine.",
+     "evidence_class": "not_studied_for_this_condition",
+     "evidence_verbatim": "",
+     "risks_verbatim": "In some individuals, ashwagandha preparations may cause drowsiness, stomach upset, diarrhea, and vomiting.",
+     "contraindications_verbatim": "Ashwagandha should be avoided during pregnancy and should not be used while breastfeeding.",
+     "interactions_verbatim": "There is evidence that ashwagandha might interact with some medications, including those for diabetes and high blood pressure, medicines that decrease the immune system response (immunosuppressants), sedatives, anti-seizure medications (anticonvulsants), and thyroid hormone medications.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/ashwagandha",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    }
+   ],
+   "source": {
+    "name": "NCCIH",
+    "url": "https://www.nccih.nih.gov",
+    "section": "NCCIH herb fact sheets (one source_url per item)",
+    "license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+    "attribution": "NCCIH (National Institutes of Health), quoted verbatim",
+    "reviewed": "",
+    "fetched": "2026-12-12",
+    "file": "datasets/reference/source_extracts_herbs.json"
+   },
+   "note": null,
+   "authored_note": null,
+   "warnings": [],
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use.",
+   "evidence_class_vocabulary": [
+    "traditional_use_only",
+    "insufficient_evidence",
+    "promising_preliminary",
+    "mixed_or_inconclusive",
+    "no_benefit_found",
+    "not_studied_for_this_condition"
+   ]
+  },
+  "medications": {
+   "available": true,
+   "items": [],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/high-blood-pressure-hypertension/treatment/",
+    "section": "Medicines for high blood pressure",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2024-07-19",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "The medicine recommended for you depends on things like how high your blood pressure is, your age and your ethnicity.",
+   "warnings": [],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Hyperthyroidism": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "See a GP if you have symptoms of an overactive thyroid."
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/",
+    "section": "Overview",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2023-04-11",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/",
+    "section": "Overview",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2023-04-11",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": "The source page for this condition does not list any self-care wording."
+  },
+  "diet": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No sourced dietary information is available for this condition: no open-licensed source page covering it was found."
+  },
+  "ayurvedic": {
+   "available": true,
+   "items": [
+    {
+     "herb": "Ashwagandha",
+     "purpose_verbatim": "Ashwagandha has been in use as a medicinal plant for thousands of years, especially in traditional Ayurvedic medicine.",
+     "evidence_class": "not_studied_for_this_condition",
+     "evidence_verbatim": "",
+     "risks_verbatim": "Although it is rare, there have been a number of cases that link liver injury to ashwagandha supplements.",
+     "contraindications_verbatim": "Ashwagandha is not recommended for people who are about to have surgery, or for those who have autoimmune or thyroid disorders.",
+     "interactions_verbatim": "There is evidence that ashwagandha might interact with some medications, including those for diabetes and high blood pressure, medicines that decrease the immune system response (immunosuppressants), sedatives, anti-seizure medications (anticonvulsants), and thyroid hormone medications.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/ashwagandha",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    }
+   ],
+   "source": {
+    "name": "NCCIH",
+    "url": "https://www.nccih.nih.gov",
+    "section": "NCCIH herb fact sheets (one source_url per item)",
+    "license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+    "attribution": "NCCIH (National Institutes of Health), quoted verbatim",
+    "reviewed": "",
+    "fetched": "2026-12-12",
+    "file": "datasets/reference/source_extracts_herbs.json"
+   },
+   "note": null,
+   "authored_note": "The only fetched NCCIH page that mentions thyroid disorders does so as a contraindication, not as a treatment.",
+   "warnings": [],
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use.",
+   "evidence_class_vocabulary": [
+    "traditional_use_only",
+    "insufficient_evidence",
+    "promising_preliminary",
+    "mixed_or_inconclusive",
+    "no_benefit_found",
+    "not_studied_for_this_condition"
+   ]
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "thionamides (carbimazole and propylthiouracil)",
+     "purpose_verbatim": "Medicines called thionamides are commonly used to treat an overactive thyroid. They stop your thyroid producing excess hormones.",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "beta blocker",
+     "purpose_verbatim": "medicine called a beta blocker to help relieve some of your symptoms",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "carbimazole",
+     "purpose_verbatim": "",
+     "warnings_verbatim": "Make sure you use effective contraception while taking carbimazole. Taking carbimazole while pregnant can harm your unborn baby."
+    },
+    {
+     "name": "carbimazole",
+     "purpose_verbatim": "",
+     "warnings_verbatim": "A less common but more serious side effect is a sudden drop in your white blood cell count (agranulocytosis), which can make you very vulnerable to infections."
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/treatment/",
+    "section": "Medicine",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2023-04-11",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "An overactive thyroid (hyperthyroidism) is usually treatable.",
+   "warnings": [
+    "Contact your doctor immediately if you get symptoms of agranulocytosis, such as a high temperature, sore throat, or a persistent cough."
+   ],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Hypoglycemia": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you have diabetes and you get low blood sugar (hypos) often, you've had severe hypos or you've had hypos at night",
+    "you have diabetes and you do not always recognise the symptoms when you have low blood sugar",
+    "you do not have diabetes and you get symptoms of low blood sugar such as shaking, sweating, a fast heartbeat and feeling confused",
+    "a glucagon injection is not available or you do not know how to use it",
+    "you've given a glucagon injection and they have not recovered within 10 minutes",
+    "they've been drinking alcohol"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/hypoglycaemia/",
+    "section": "Low blood sugar (hypoglycaemia) (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2023-08-03",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "follow the treatment plan agreed with your diabetes care team, including adjusting your insulin dose when you need to",
+    "check your blood sugar regularly",
+    "carry something with you that will raise your blood sugar quickly, such as sugary drinks, sweets or glucose tablets",
+    "carry a glucagon injection kit and medical ID with you",
+    "make sure your family and friends know how to treat severe low blood sugar"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/hypoglycaemia/",
+    "section": "Low blood sugar (hypoglycaemia) (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2023-08-03",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": true,
+   "items": [
+    {
+     "kind": "advice",
+     "text": "Once your symptoms have improved and your blood sugar is above 4mmol/L, eat something that will keep your blood sugar up for longer, such as some biscuits, a sandwich, or your next meal if it's due."
+    },
+    {
+     "kind": "advice",
+     "text": "carry something with you that will raise your blood sugar quickly, such as sugary drinks, sweets or glucose tablets"
+    },
+    {
+     "kind": "advice",
+     "text": "do not skip or delay meals"
+    },
+    {
+     "kind": "advice",
+     "text": "do not drink alcohol without eating"
+    },
+    {
+     "kind": "include",
+     "text": "fruit juice"
+    },
+    {
+     "kind": "include",
+     "text": "sugary fizzy drink"
+    },
+    {
+     "kind": "include",
+     "text": "glucose or dextrose tablets"
+    },
+    {
+     "kind": "include",
+     "text": "jelly babies"
+    },
+    {
+     "kind": "include",
+     "text": "glucose gel"
+    },
+    {
+     "kind": "include",
+     "text": "biscuits"
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/hypoglycaemia/",
+    "section": "How to treat low blood sugar yourself",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright, NHS",
+    "reviewed": "2023-08-03",
+    "file": "datasets/reference/source_extracts_diet.json"
+   },
+   "note": null
+  },
+  "ayurvedic": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No fetched NCCIH fact sheet page discusses this condition, so no sourced herb information is available.",
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use."
+  },
+  "medications": {
+   "available": true,
+   "items": [],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/hypoglycaemia/",
+    "section": "Symptoms of low blood sugar",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2023-08-03",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "Low blood sugar usually affects people with diabetes who take insulin or some other diabetes medicines.",
+   "warnings": [
+    "Do not give them any food or drink as they will not be able to swallow safely."
+   ],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Hypothyroidism": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you think you might have an underactive thyroid"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/",
+    "section": "Underactive thyroid (hypothyroidism) (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2025-04-28",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/",
+    "section": "Underactive thyroid (hypothyroidism) (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2025-04-28",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": "The source page for this condition does not list any self-care wording."
+  },
+  "diet": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No sourced dietary information is available for this condition: no open-licensed source page covering it was found."
+  },
+  "ayurvedic": {
+   "available": true,
+   "items": [
+    {
+     "herb": "Ashwagandha",
+     "purpose_verbatim": "Ashwagandha has been in use as a medicinal plant for thousands of years, especially in traditional Ayurvedic medicine.",
+     "evidence_class": "not_studied_for_this_condition",
+     "evidence_verbatim": "",
+     "risks_verbatim": "Although it is rare, there have been a number of cases that link liver injury to ashwagandha supplements.",
+     "contraindications_verbatim": "Ashwagandha is not recommended for people who are about to have surgery, or for those who have autoimmune or thyroid disorders.",
+     "interactions_verbatim": "There is evidence that ashwagandha might interact with some medications, including those for diabetes and high blood pressure, medicines that decrease the immune system response (immunosuppressants), sedatives, anti-seizure medications (anticonvulsants), and thyroid hormone medications.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/ashwagandha",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    }
+   ],
+   "source": {
+    "name": "NCCIH",
+    "url": "https://www.nccih.nih.gov",
+    "section": "NCCIH herb fact sheets (one source_url per item)",
+    "license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+    "attribution": "NCCIH (National Institutes of Health), quoted verbatim",
+    "reviewed": "",
+    "fetched": "2026-12-12",
+    "file": "datasets/reference/source_extracts_herbs.json"
+   },
+   "note": null,
+   "authored_note": "The only fetched NCCIH page that mentions thyroid disorders does so as a contraindication, not as a treatment.",
+   "warnings": [
+    "Ashwagandha should be avoided during pregnancy and should not be used while breastfeeding."
+   ],
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use.",
+   "evidence_class_vocabulary": [
+    "traditional_use_only",
+    "insufficient_evidence",
+    "promising_preliminary",
+    "mixed_or_inconclusive",
+    "no_benefit_found",
+    "not_studied_for_this_condition"
+   ]
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "levothyroxine tablets",
+     "purpose_verbatim": "This medicine is usually levothyroxine tablets.",
+     "warnings_verbatim": "Being on the wrong dose can cause side effects, such as feeling or being sick, diarrhoea, headaches or problems sleeping."
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/treatment/",
+    "section": "Treatment for an underactive thyroid",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2025-04-28",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "An underactive thyroid is usually treated with medicine to replace the thyroid hormone that your body cannot produce.",
+   "warnings": [],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Impetigo": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "your child is aged 11 months or younger",
+    "you're breastfeeding and the impetigo sores are on your breasts",
+    "have a weakened immune system, for example, from chemotherapy",
+    "have had treatment but the symptoms have changed or become worse",
+    "have had impetigo in the past year and it has come back"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/impetigo/",
+    "section": "Impetigo (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2024-06-06",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "stay away from work, school or nursery until no longer contagious",
+    "wash affected areas with soap and water and dry them thoroughly",
+    "wash your hands frequently, particularly before and after using antibiotic cream",
+    "wash flannels, towels, sheets and pillowcases at a high temperature",
+    "wash toys with detergent and warm water if your children have impetigo"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/impetigo/",
+    "section": "Impetigo (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2024-06-06",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": true,
+   "items": [
+    {
+     "kind": "advice",
+     "text": "do not prepare food for other people if you have impetigo"
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/impetigo/",
+    "section": "How to stop impetigo spreading or getting worse",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright, NHS",
+    "reviewed": "2024-06-06",
+    "file": "datasets/reference/source_extracts_diet.json"
+   },
+   "note": null
+  },
+  "ayurvedic": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No fetched NCCIH fact sheet page discusses this condition, so no sourced herb information is available.",
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use."
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "hydrogen peroxide cream",
+     "purpose_verbatim": "If it's impetigo, they may prescribe: hydrogen peroxide cream",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "antibiotic cream or tablets",
+     "purpose_verbatim": "Babies and people with a weakened immune system may need antibiotic tablets to stop the infection causing more serious problems.",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/impetigo/treatment/",
+    "section": "Treatment for impetigo",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2024-06-06",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "A pharmacist or GP will check if your symptoms are caused by a more serious skin infection, like cellulitis.",
+   "warnings": [],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Malaria": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you have malaria symptoms and you've travelled to a country where malaria is found during the last 12 months"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/malaria/",
+    "section": "Malaria (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2025-07-29",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "use insect repellent on your skin \u2013 make sure it's 50% DEET-based",
+    "sleep under mosquito nets treated with insecticide",
+    "wear long-sleeved clothing and trousers to cover your arms and legs in the evening, when mosquitos are most active"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/malaria/",
+    "section": "Malaria (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2025-07-29",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No sourced dietary information is available for this condition: no open-licensed source page covering it was found."
+  },
+  "ayurvedic": {
+   "available": true,
+   "items": [
+    {
+     "herb": "Black cohosh",
+     "purpose_verbatim": "Native Americans used black cohosh for treatment of a variety of conditions including kidney ailments, malaria, sore throat, and menstrual cramps.",
+     "evidence_class": "not_studied_for_this_condition",
+     "evidence_verbatim": "There aren\u2019t enough reliable data to show whether black cohosh is effective for other uses.",
+     "risks_verbatim": "While black cohosh has been used safely in research studies that lasted as long as a year and is generally well tolerated, concerns have been raised that it may cause liver damage in some people.",
+     "contraindications_verbatim": "Black cohosh may not be safe for use during pregnancy or while breastfeeding.",
+     "interactions_verbatim": "If you take any type of medicine, talk with your health care provider before using black cohosh or other herbal products; some herbs and medicines interact in harmful ways.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/black-cohosh",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    }
+   ],
+   "source": {
+    "name": "NCCIH",
+    "url": "https://www.nccih.nih.gov",
+    "section": "NCCIH herb fact sheets (one source_url per item)",
+    "license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+    "attribution": "NCCIH (National Institutes of Health), quoted verbatim",
+    "reviewed": "",
+    "fetched": "2026-12-12",
+    "file": "datasets/reference/source_extracts_herbs.json"
+   },
+   "note": null,
+   "authored_note": "NCCIH records only a historical use of black cohosh for malaria. It reports no clinical evidence for malaria.",
+   "warnings": [],
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use.",
+   "evidence_class_vocabulary": [
+    "traditional_use_only",
+    "insufficient_evidence",
+    "promising_preliminary",
+    "mixed_or_inconclusive",
+    "no_benefit_found",
+    "not_studied_for_this_condition"
+   ]
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "antimalarial medicines",
+     "purpose_verbatim": "It's treated with antimalarial medicines.",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "antimalarial tablets",
+     "purpose_verbatim": "antimalarial tablets to reduce the risk of getting malaria",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/malaria/treatment/",
+    "section": "Treatments for malaria",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2025-07-29",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "Malaria is an emergency and needs to be treated quickly.",
+   "warnings": [],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Migraine": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "your migraine attacks are severe or getting worse, or lasting longer than usual",
+    "you have migraine attacks more than once a week",
+    "you're finding it difficult to control your migraine",
+    "you regularly get migraine before or during your period",
+    "it's lasted longer than 72 hours",
+    "aura symptoms last longer than 1 hour at a time"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/migraine/",
+    "section": "Migraine (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2026-03-10",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "try sleeping or lying down in a darkened room during a migraine attack",
+    "try to avoid things you know trigger your migraine attacks",
+    "stay well hydrated, and limit how much caffeine and alcohol you drink",
+    "try to keep to a healthy weight",
+    "eat meals at regular times"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/migraine/",
+    "section": "Migraine (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2026-03-10",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": true,
+   "items": [
+    {
+     "kind": "advice",
+     "text": "stay well hydrated, and limit how much caffeine and alcohol you drink"
+    },
+    {
+     "kind": "advice",
+     "text": "eat meals at regular times"
+    },
+    {
+     "kind": "advice",
+     "text": "A GP may also recommend making changes to your lifestyle to help manage migraine, such as eating at regular times and drinking less caffeine."
+    },
+    {
+     "kind": "advice",
+     "text": "skipping meals or not eating regularly"
+    },
+    {
+     "kind": "advice",
+     "text": "too much caffeine"
+    },
+    {
+     "kind": "limit",
+     "text": "caffeine"
+    },
+    {
+     "kind": "limit",
+     "text": "alcohol"
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/migraine/",
+    "section": "Things you can do to ease or reduce migraine",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright, NHS",
+    "reviewed": "2026-03-10",
+    "file": "datasets/reference/source_extracts_diet.json"
+   },
+   "note": null
+  },
+  "ayurvedic": {
+   "available": true,
+   "items": [
+    {
+     "herb": "Feverfew",
+     "purpose_verbatim": "Feverfew is currently promoted for migraine headaches, blood vessel relaxation, minor pain (especially in the head, such as tension headaches), and joint support.",
+     "evidence_class": "mixed_or_inconclusive",
+     "evidence_verbatim": "Some research suggests that feverfew may help prevent migraine headaches, but results have been mixed.\u00a0Some research suggests it may reduce migraine headache frequency, as well as some symptoms, such as pain, nausea, vomiting, and light and noise sensitivity.",
+     "risks_verbatim": "No serious side effects have been reported from feverfew use. Side effects can include nausea, digestive problems, and bloating.",
+     "contraindications_verbatim": "Do not take feverfew while pregnant because it may affect uterine contractions.",
+     "interactions_verbatim": "Feverfew may interact with some medicines, including those used for migraine.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/feverfew",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Butterbur",
+     "purpose_verbatim": "Today, butterbur is promoted as a dietary supplement for migraine, allergic rhinitis (hay fever), and other conditions.",
+     "evidence_class": "promising_preliminary",
+     "evidence_verbatim": "A butterbur root extract may reduce the frequency of migraines in adults and children when taken orally. In 2012, the American Academy of Neurology recommended butterbur for preventing migraines. However, the Academy stopped recommending it in 2015 because of serious concerns about its safety.",
+     "risks_verbatim": "The butterbur plant contains substances called pyrrolizidine alkaloids (PAs). PAs can damage the liver and lungs and may cause cancer.",
+     "contraindications_verbatim": "Butterbur products with PAs should not be used during pregnancy or while breastfeeding because they may cause birth defects or liver damage.",
+     "interactions_verbatim": "If you take any type of medicine, talk with your health care provider before using butterbur or other herbal products; some herbs and medicines interact in harmful ways.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/butterbur",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Valerian",
+     "purpose_verbatim": "Historically, valerian was used to treat insomnia, migraine, fatigue, and stomach cramps.",
+     "evidence_class": "insufficient_evidence",
+     "evidence_verbatim": "There is not enough evidence to determine whether valerian is useful for any health conditions.",
+     "risks_verbatim": "Side effects of valerian include headache, stomach upset, mental dullness, excitability, uneasiness, and vivid dreams.",
+     "contraindications_verbatim": "Because it is possible (though not proven) that valerian might have a sleep-inducing effect, it should not be taken along with alcohol or sedatives.",
+     "interactions_verbatim": "If you take any type of medicine, talk with your health care provider before using valerian or other herbal products; some herbs and medicines interact in harmful ways.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/valerian",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    }
+   ],
+   "source": {
+    "name": "NCCIH",
+    "url": "https://www.nccih.nih.gov",
+    "section": "NCCIH herb fact sheets (one source_url per item)",
+    "license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+    "attribution": "NCCIH (National Institutes of Health), quoted verbatim",
+    "reviewed": "",
+    "fetched": "2026-12-12",
+    "file": "datasets/reference/source_extracts_herbs.json"
+   },
+   "note": null,
+   "authored_note": null,
+   "warnings": [],
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use.",
+   "evidence_class_vocabulary": [
+    "traditional_use_only",
+    "insufficient_evidence",
+    "promising_preliminary",
+    "mixed_or_inconclusive",
+    "no_benefit_found",
+    "not_studied_for_this_condition"
+   ]
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "ibuprofen and paracetamol",
+     "purpose_verbatim": "painkillers, such as ibuprofen and paracetamol",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "triptans and gepants",
+     "purpose_verbatim": "medicines called triptans and gepants",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "medicines that stop you feeling sick or being sick",
+     "purpose_verbatim": "medicines that stop you feeling sick or being sick",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "beta blockers, antidepressants and medicines for epilepsy",
+     "purpose_verbatim": "medicines that help prevent migraine attacks, such as beta blockers, antidepressants and medicines for epilepsy",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "vitamin B2",
+     "purpose_verbatim": "vitamin B2",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/migraine/treatment/",
+    "section": "Treatment for migraine",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2026-03-10",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "The treatments available will depend on how severe your migraine is and how often you get migraine attacks.",
+   "warnings": [],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Osteoarthritis": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "You should see your GP if you have persistent symptoms of osteoarthritis so they can confirm the diagnosis and prescribe any necessary treatment."
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/osteoarthritis/",
+    "section": "Overview",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2023-03-20",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "regular exercise",
+    "losing weight if you're overweight",
+    "wearing suitable footwear",
+    "using special devices to reduce the strain on your joints during your everyday activities"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/osteoarthritis/",
+    "section": "Overview",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2023-03-20",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": true,
+   "items": [
+    {
+     "kind": "advice",
+     "text": "If you're overweight or obese, try to lose weight by doing more physical activity and eating a healthier diet."
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/osteoarthritis/treatment/",
+    "section": "Lifestyle changes",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright, NHS",
+    "reviewed": "2023-03-20",
+    "file": "datasets/reference/source_extracts_diet.json"
+   },
+   "note": null
+  },
+  "ayurvedic": {
+   "available": true,
+   "items": [
+    {
+     "herb": "Boswellia",
+     "purpose_verbatim": "Traditionally, boswellia has been used in Ayurveda practices to improve arthritis, reduce inflammation and pain, and relieve symptoms of some respiratory and cardiovascular diseases and other disorders.",
+     "evidence_class": "promising_preliminary",
+     "evidence_verbatim": "Several studies have shown taking boswellia orally may help reduce inflammation and pain associated with osteoarthritis, but larger, higher quality studies are needed.",
+     "risks_verbatim": "",
+     "contraindications_verbatim": "Do not substitute other approaches for treatments recommended or prescribed by your health care provider.",
+     "interactions_verbatim": "",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/boswellia",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Turmeric",
+     "purpose_verbatim": "Today, oral (taken by mouth) turmeric is promoted as a dietary supplement for a variety of conditions, including osteoarthritis, depression, allergies, itching, and high cholesterol.",
+     "evidence_class": "promising_preliminary",
+     "evidence_verbatim": "Several meta-analyses have evaluated oral turmeric or curcumin for osteoarthritis measures related to relieving knee pain and stiffness, increasing the strength of the joints, improving joint mobility, and other functions. The initial evidence is positive; higher-quality evidence is needed to reach definitive conclusions, and more research is needed to understand the impact of bioavailability on curcumin\u2019s effects.",
+     "risks_verbatim": "Oral turmeric can cause adverse effects such as nausea and vomiting, acid reflux, stomach upset, diarrhea, or constipation.",
+     "contraindications_verbatim": "Highly bioavailable formulations of curcumin, which enhance the body\u2019s ability to absorb the curcumin, may harm your liver.",
+     "interactions_verbatim": "",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/turmeric",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    },
+    {
+     "herb": "Ginger",
+     "purpose_verbatim": "Ginger is currently promoted for nausea and vomiting, osteoarthritis, menstrual cramps, and other conditions.",
+     "evidence_class": "insufficient_evidence",
+     "evidence_verbatim": "Ginger dietary supplements might be helpful for symptoms of knee osteoarthritis, but much of the research has been of poor quality.",
+     "risks_verbatim": "Ginger can have side effects such as abdominal discomfort, heartburn, diarrhea, and mouth and throat irritation when taken orally.",
+     "contraindications_verbatim": "",
+     "interactions_verbatim": "If you take any type of medicine, talk with your health care provider before using ginger or any other herbal products; some herbs and medicines interact in harmful ways.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/ginger",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    }
+   ],
+   "source": {
+    "name": "NCCIH",
+    "url": "https://www.nccih.nih.gov",
+    "section": "NCCIH herb fact sheets (one source_url per item)",
+    "license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+    "attribution": "NCCIH (National Institutes of Health), quoted verbatim",
+    "reviewed": "",
+    "fetched": "2026-12-12",
+    "file": "datasets/reference/source_extracts_herbs.json"
+   },
+   "note": "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed.",
+   "authored_note": null,
+   "warnings": [],
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use.",
+   "evidence_class_vocabulary": [
+    "traditional_use_only",
+    "insufficient_evidence",
+    "promising_preliminary",
+    "mixed_or_inconclusive",
+    "no_benefit_found",
+    "not_studied_for_this_condition"
+   ]
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "paracetamol",
+     "purpose_verbatim": "your GP might suggest you consider taking paracetamol",
+     "warnings_verbatim": "However, many people find that it doesn't work very well, and it is only normally tried if you can't take other medicines."
+    },
+    {
+     "name": "non-steroidal anti-inflammatory drugs (NSAIDs)",
+     "purpose_verbatim": "These are painkillers that work by reducing inflammation.",
+     "warnings_verbatim": "They may not be suitable for people with certain conditions, such as asthma, a stomach ulcer or angina, or if you have had a heart attack or stroke."
+    },
+    {
+     "name": "proton pump inhibitor (PPI)",
+     "purpose_verbatim": "they'll usually also prescribe a medicine called a proton pump inhibitor (PPI) to take at the same time",
+     "warnings_verbatim": "NSAIDs can break down the lining in your stomach that protects it against stomach acid."
+    },
+    {
+     "name": "opioids, such as codeine",
+     "purpose_verbatim": "Opioids, such as codeine, are another type of painkiller that may help relieve severe pain.",
+     "warnings_verbatim": "GPs will only usually prescribe opioids on a short-term basis because of side effects such as drowsiness, nausea and constipation."
+    },
+    {
+     "name": "capsaicin cream",
+     "purpose_verbatim": "Capsaicin cream works by blocking the nerves that send pain messages in the treated area.",
+     "warnings_verbatim": "Do not use capsaicin cream on broken or inflamed skin"
+    },
+    {
+     "name": "steroid injections",
+     "purpose_verbatim": "Steroids are a type of medication that contain manmade versions of the hormone cortisol, and are sometimes used to treat particularly painful musculoskeletal problems.",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/osteoarthritis/treatment/",
+    "section": "Pain relief medicines",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2023-03-20",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "There's no cure for osteoarthritis, but the condition does not necessarily get any worse over time.",
+   "warnings": [],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Peptic ulcer disease": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you have indigestion that does not go away with treatment",
+    "your tummy pain keeps coming back",
+    "your tummy pain is getting worse or does not go away",
+    "you've lost your appetite",
+    "you feel full after a very small amount of food",
+    "you've lost weight without trying to"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/stomach-ulcer/",
+    "section": "Stomach ulcer (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2025-08-12",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "eat smaller meals",
+    "eat your evening meal 3 to 4 hours before going to bed",
+    "try to keep to a healthy weight",
+    "take steps to manage stress",
+    "do not take anti-inflammatory painkillers (such as ibuprofen) without speaking to a doctor first"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/stomach-ulcer/",
+    "section": "Stomach ulcer (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2025-08-12",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": true,
+   "items": [
+    {
+     "kind": "advice",
+     "text": "eat smaller meals"
+    },
+    {
+     "kind": "advice",
+     "text": "eat your evening meal 3 to 4 hours before going to bed"
+    },
+    {
+     "kind": "advice",
+     "text": "do not have food or drink that triggers your symptoms, which can include fatty or spicy foods, coffee and chocolate"
+    },
+    {
+     "kind": "advice",
+     "text": "do not drink too much alcohol"
+    },
+    {
+     "kind": "limit",
+     "text": "fatty or spicy foods"
+    },
+    {
+     "kind": "limit",
+     "text": "spicy foods"
+    },
+    {
+     "kind": "limit",
+     "text": "coffee"
+    },
+    {
+     "kind": "limit",
+     "text": "chocolate"
+    },
+    {
+     "kind": "limit",
+     "text": "alcohol"
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/stomach-ulcer/",
+    "section": "Things you can do to help with stomach ulcer symptoms",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright, NHS",
+    "reviewed": "2025-08-12",
+    "file": "datasets/reference/source_extracts_diet.json"
+   },
+   "note": null
+  },
+  "ayurvedic": {
+   "available": true,
+   "items": [
+    {
+     "herb": "St. John's wort",
+     "purpose_verbatim": "Historically, St. John\u2019s wort has been used for a variety of conditions, including depression, stomach ulcers, and colds, and to aid wound healing.",
+     "evidence_class": "insufficient_evidence",
+     "evidence_verbatim": "For other conditions, the evidence is insufficient to allow definite conclusions about the usefulness of St. John\u2019s wort to be reached.",
+     "risks_verbatim": "If taken orally in large doses or applied to the skin, St. John\u2019s wort might cause severe skin reactions after sun exposure.",
+     "contraindications_verbatim": "It may be unsafe to use St. John\u2019s wort during pregnancy because it may increase the risk of birth defects.",
+     "interactions_verbatim": "It has been clearly shown that St. John\u2019s wort can interact in dangerous, sometimes life-threatening ways with a variety of medicines.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/st-johns-wort",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    }
+   ],
+   "source": {
+    "name": "NCCIH",
+    "url": "https://www.nccih.nih.gov",
+    "section": "NCCIH herb fact sheets (one source_url per item)",
+    "license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+    "attribution": "NCCIH (National Institutes of Health), quoted verbatim",
+    "reviewed": "",
+    "fetched": "2026-12-12",
+    "file": "datasets/reference/source_extracts_herbs.json"
+   },
+   "note": null,
+   "authored_note": null,
+   "warnings": [],
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use.",
+   "evidence_class_vocabulary": [
+    "traditional_use_only",
+    "insufficient_evidence",
+    "promising_preliminary",
+    "mixed_or_inconclusive",
+    "no_benefit_found",
+    "not_studied_for_this_condition"
+   ]
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "antibiotics",
+     "purpose_verbatim": "antibiotics to treat H pylori infection",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "proton pump inhibitors",
+     "purpose_verbatim": "medicines to reduce the amount of acid in your stomach, such as proton pump inhibitors",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/stomach-ulcer/treatment/",
+    "section": "Treatment for a stomach ulcer",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2025-08-12",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "Treatment for a stomach ulcer depends on what's causing it.",
+   "warnings": [
+    "do not take anti-inflammatory painkillers (such as ibuprofen) without speaking to a doctor first",
+    "do not have food or drink that triggers your symptoms, which can include fatty or spicy foods, coffee and chocolate"
+   ],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Pneumonia": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you've had a cough for up to 3 weeks",
+    "you're coughing up yellow or green mucus (phlegm)",
+    "you have chest pain that comes and goes, or happens when breathing or coughing",
+    "you're feeling short of breath",
+    "you're struggling to breathe \u2013 you're choking, gasping and unable to speak",
+    "you have pale, blue or blotchy skin, lips or tongue"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/pneumonia/",
+    "section": "Pneumonia (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2026-07-17",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "rest until you feel better \u2013 try to stay at home if you have a high temperature or do not feel well enough to do normal activities",
+    "drink plenty of fluids",
+    "take paracetamol or ibuprofen (if you have been told you can take it) to help with pain or a high temperature",
+    "cover your mouth and nose with a tissue when you cough or sneeze",
+    "put used tissues in the bin as quickly as possible"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/pneumonia/",
+    "section": "Pneumonia (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2026-07-17",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": true,
+   "items": [
+    {
+     "kind": "advice",
+     "text": "drink plenty of fluids"
+    },
+    {
+     "kind": "include",
+     "text": "fluids"
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/pneumonia/",
+    "section": "Things you can do if you have pneumonia",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright, NHS",
+    "reviewed": "2026-07-17",
+    "file": "datasets/reference/source_extracts_diet.json"
+   },
+   "note": null
+  },
+  "ayurvedic": {
+   "available": true,
+   "items": [
+    {
+     "herb": "Garlic",
+     "purpose_verbatim": "Ancient writings from Egypt, Greece, and India describe its use for a variety of health problems, such as headache, pneumonia, throat conditions, and gastrointestinal disorders.",
+     "evidence_class": "traditional_use_only",
+     "evidence_verbatim": "",
+     "risks_verbatim": "Side effects of garlic consumed orally include breath and body odor, abdominal pain, flatulence, and nausea.",
+     "contraindications_verbatim": "Taking garlic supplements may increase the risk of bleeding.",
+     "interactions_verbatim": "If you take anticoagulants, aspirin, or any other medicine, talk with your health care provider before using garlic or other herbal products; some herbs and medicines interact in harmful ways.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/garlic",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    }
+   ],
+   "source": {
+    "name": "NCCIH",
+    "url": "https://www.nccih.nih.gov",
+    "section": "NCCIH herb fact sheets (one source_url per item)",
+    "license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+    "attribution": "NCCIH (National Institutes of Health), quoted verbatim",
+    "reviewed": "",
+    "fetched": "2026-12-12",
+    "file": "datasets/reference/source_extracts_herbs.json"
+   },
+   "note": null,
+   "authored_note": null,
+   "warnings": [],
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use.",
+   "evidence_class_vocabulary": [
+    "traditional_use_only",
+    "insufficient_evidence",
+    "promising_preliminary",
+    "mixed_or_inconclusive",
+    "no_benefit_found",
+    "not_studied_for_this_condition"
+   ]
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "antibiotics",
+     "purpose_verbatim": "If you have pneumonia caused by bacteria, you'll usually be given antibiotics.",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "steroids",
+     "purpose_verbatim": "In hospital you'll usually be given antibiotics, and sometimes steroids, to treat the infection.",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/pneumonia/treatment/",
+    "section": "Treatment for pneumonia",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2026-07-17",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "Pneumonia is usually caused by a bacterial or viral infection.",
+   "warnings": [
+    "do not take cough medicine \u2013 coughing helps your body get rid of the infection"
+   ],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Psoriasis": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you have symptoms of psoriasis",
+    "you have psoriasis and your treatment is not working or is giving you side effects",
+    "you have psoriasis and also have pain, stiffness and swelling in your joints that keeps coming back",
+    "your skin quickly turns red and you develop white, pus-filled bumps that join together \u2013 redness may be harder to see on brown or black skin",
+    "have psoriasis patches on your feet that turn yellow-brown and are filled with pus",
+    "your fingers and toes have red, scaly pus-filled bumps on the tips \u2013 redness may be harder to see on brown or black skin"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/psoriasis/",
+    "section": "Psoriasis (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2026-03-10",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "try to avoid the things that make your symptoms worse (triggers)",
+    "have a healthy, balanced diet",
+    "get regular exercise",
+    "try to reduce stress if you can",
+    "try not to drink too much alcohol"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/psoriasis/",
+    "section": "Psoriasis (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2026-03-10",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": true,
+   "items": [
+    {
+     "kind": "advice",
+     "text": "have a healthy, balanced diet"
+    },
+    {
+     "kind": "advice",
+     "text": "try not to drink too much alcohol"
+    },
+    {
+     "kind": "limit",
+     "text": "alcohol"
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/psoriasis/",
+    "section": "Things you can do to help with psoriasis",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright, NHS",
+    "reviewed": "2026-03-10",
+    "file": "datasets/reference/source_extracts_diet.json"
+   },
+   "note": null
+  },
+  "ayurvedic": {
+   "available": true,
+   "items": [
+    {
+     "herb": "Aloe vera",
+     "purpose_verbatim": "Topical use of aloe is promoted for acne, psoriasis, lichen planus (a very itchy rash on the skin or in the mouth), oral submucous fibrosis (a disease that causes scars and tissue fibrosis and can involve a burning sensation in the mouth), burns, and skin damage from radiation therapy.",
+     "evidence_class": "promising_preliminary",
+     "evidence_verbatim": "A small amount of research suggests topical use of aloe also may help people with genital herpes, lichen planus, psoriasis, oral submucous fibrosis, skin damage from radiation therapy, or sores in the mouth from dental appliances.",
+     "risks_verbatim": "Topical use of aloe gel is generally well tolerated; however, there have been occasional reports of burning, itching, rash, and eczema.",
+     "contraindications_verbatim": "The International Agency for Research on Cancer has classified whole leaf extract of aloe vera as a possible carcinogen in humans.",
+     "interactions_verbatim": "If you take any type of medicine, talk with your health care provider before using aloe vera or other herbal products; some herbs and medicines interact in harmful ways.",
+     "source_name": "NCCIH",
+     "source_url": "https://www.nccih.nih.gov/health/aloe-vera",
+     "source_license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+     "source_attribution": "NCCIH (National Institutes of Health), quoted verbatim"
+    }
+   ],
+   "source": {
+    "name": "NCCIH",
+    "url": "https://www.nccih.nih.gov",
+    "section": "NCCIH herb fact sheets (one source_url per item)",
+    "license": "Public domain - text on the NCCIH website is not copyrighted (NCCIH Website Information and Policies, https://nccih.nih.gov/tools/privacy); US Government work under 17 U.S.C. 105",
+    "attribution": "NCCIH (National Institutes of Health), quoted verbatim",
+    "reviewed": "",
+    "fetched": "2026-12-12",
+    "file": "datasets/reference/source_extracts_herbs.json"
+   },
+   "note": null,
+   "authored_note": null,
+   "warnings": [],
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use.",
+   "evidence_class_vocabulary": [
+    "traditional_use_only",
+    "insufficient_evidence",
+    "promising_preliminary",
+    "mixed_or_inconclusive",
+    "no_benefit_found",
+    "not_studied_for_this_condition"
+   ]
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "vitamin D creams, lotions, ointments and gels",
+     "purpose_verbatim": "vitamin D creams, lotions, ointments and gels",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "moisturising creams and emollients",
+     "purpose_verbatim": "moisturising creams, lotions, ointments and gels for your skin and to wash with (emollients)",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "steroid creams, lotions or gels",
+     "purpose_verbatim": "steroid creams, lotions or gels",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "coal tar",
+     "purpose_verbatim": "other treatments for your skin or scalp, such as coal tar",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/psoriasis/treatment/",
+    "section": "Treatment for psoriasis",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2026-03-10",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "How your psoriasis is treated depends on the type of psoriasis you have, how severe it is, and where it is on your body.",
+   "warnings": [
+    "do not put your fingers into a pot of emollient \u2013 use a spoon, spatula or pump dispenser instead",
+    "do not smoke or go near naked flames if you use an emollient \u2013 clothing and bedding that's been in contact with an emollient burns more easily"
+   ],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Tuberculosis": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you've had a cough for more than 3 weeks",
+    "you're feeling tired all the time for no reason",
+    "you have a high temperature or night sweats that do not go away",
+    "you often do not feel hungry",
+    "you keep losing weight without trying",
+    "you've spent a lot of time with someone who has tuberculosis (TB) and has symptoms (for example, you live with someone who has it)"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/tuberculosis-tb/",
+    "section": "Tuberculosis (TB) (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2026-09-10",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/tuberculosis-tb/",
+    "section": "Tuberculosis (TB) (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2026-09-10",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": "The source page for this condition does not list any self-care wording."
+  },
+  "diet": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No sourced dietary information is available for this condition: no open-licensed source page covering it was found."
+  },
+  "ayurvedic": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No fetched NCCIH fact sheet page discusses this condition, so no sourced herb information is available.",
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use."
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "antibiotics",
+     "purpose_verbatim": "The main treatment for tuberculosis (TB) is to take antibiotics",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "steroid medicine",
+     "purpose_verbatim": "you may also need to take steroid medicine",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/tuberculosis-tb/treatment/",
+    "section": "Treatment for tuberculosis (TB)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2026-09-10",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "Tuberculosis (TB) is an infection that usually affects the lungs.",
+   "warnings": [],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Typhoid": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you have travelled to an area with typhoid fever and feel unwell, even if you have been vaccinated",
+    "you have been treated for typhoid fever and your symptoms get worse, do not get better or have come back",
+    "you get a sudden stomach pain that keeps getting worse",
+    "your poo is black or dark red",
+    "you vomit blood or have vomit that looks like ground coffee"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/typhoid-fever/",
+    "section": "Typhoid fever (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2025-07-02",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "regularly wash your hands with soap and warm water, especially after using the toilet, and before preparing food or eating food",
+    "use sanitiser gel if soap and clean water are not available to wash your hands",
+    "use bottled water or cooled boiled water to brush your teeth",
+    "drink bottled drinks and cans, or drinks made with boiled water",
+    "eat food that has been recently and thoroughly cooked, and is served hot"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/typhoid-fever/",
+    "section": "Typhoid fever (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2025-07-02",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": true,
+   "items": [
+    {
+     "kind": "advice",
+     "text": "eat food that has been recently and thoroughly cooked, and is served hot"
+    },
+    {
+     "kind": "advice",
+     "text": "drink bottled drinks and cans, or drinks made with boiled water"
+    },
+    {
+     "kind": "advice",
+     "text": "use bottled water or cooled boiled water to brush your teeth"
+    },
+    {
+     "kind": "advice",
+     "text": "do not have ice in your drinks"
+    },
+    {
+     "kind": "advice",
+     "text": "do not eat raw or lightly cooked meat or seafood"
+    },
+    {
+     "kind": "advice",
+     "text": "do not eat salads or uncooked fruit and vegetables that you have not washed or peeled yourself"
+    },
+    {
+     "kind": "include",
+     "text": "bottled drinks"
+    },
+    {
+     "kind": "include",
+     "text": "cans"
+    },
+    {
+     "kind": "limit",
+     "text": "ice"
+    },
+    {
+     "kind": "limit",
+     "text": "raw or lightly cooked meat"
+    },
+    {
+     "kind": "limit",
+     "text": "lightly cooked meat"
+    },
+    {
+     "kind": "limit",
+     "text": "seafood"
+    },
+    {
+     "kind": "limit",
+     "text": "salads"
+    },
+    {
+     "kind": "limit",
+     "text": "uncooked fruit and vegetables"
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/typhoid-fever/",
+    "section": "How to lower your risk of typhoid fever",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright, NHS",
+    "reviewed": "2025-07-02",
+    "file": "datasets/reference/source_extracts_diet.json"
+   },
+   "note": null
+  },
+  "ayurvedic": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No fetched NCCIH fact sheet page discusses this condition, so no sourced herb information is available.",
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use."
+  },
+  "medications": {
+   "available": true,
+   "items": [
+    {
+     "name": "antibiotics",
+     "purpose_verbatim": "Typhoid fever is treated with antibiotics.",
+     "warnings_verbatim": ""
+    },
+    {
+     "name": "medicine to lower your temperature",
+     "purpose_verbatim": "You may also be given medicine to lower your temperature.",
+     "warnings_verbatim": ""
+    }
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/typhoid-fever/treatment/",
+    "section": "Treatment for typhoid fever",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2025-07-02",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "Typhoid fever is treated with antibiotics.",
+   "warnings": [],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ },
+ "Varicose veins": {
+  "precautions": {
+   "available": true,
+   "items": [
+    "you have symptoms such as pain, itching or swelling in your legs",
+    "you get a sore on your leg that has not healed after 2 weeks",
+    "they are getting worse",
+    "you have varicose veins that are bleeding"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/varicose-veins/",
+    "section": "Varicose veins (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2024-07-01",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "lifestyle": {
+   "available": true,
+   "items": [
+    "try to keep to a healthy weight",
+    "put your legs up when possible \u2013 for example, lie down with your legs on cushions",
+    "exercise regularly, such as running or walking, to improve blood flow",
+    "use a moisturising cream or lotion if you have dry, flaky or itchy skin",
+    "try not to injure your legs, to help prevent bleeding"
+   ],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/varicose-veins/",
+    "section": "Varicose veins (opening of page)",
+    "license": "Open Government Licence v3.0",
+    "attribution": "\u00a9 Crown copyright / NHS",
+    "reviewed": "2024-07-01",
+    "file": "datasets/reference/source_extracts.json"
+   },
+   "note": null
+  },
+  "diet": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No sourced dietary information is available for this condition: no open-licensed source page covering it was found."
+  },
+  "ayurvedic": {
+   "available": false,
+   "items": [],
+   "source": {},
+   "note": "No fetched NCCIH fact sheet page discusses this condition, so no sourced herb information is available.",
+   "global_warnings": [
+    "Some Ayurvedic preparations may contain lead, mercury, or arsenic in amounts that can be toxic.",
+    "A few studies suggest that Ayurvedic preparations may reduce pain and increase function in people with osteoarthritis and help manage symptoms in people with type 2 diabetes, but most of these trials are small or not well-designed. There is little scientific evidence on Ayurveda\u2019s value for other health issues.",
+    "Although rare, Ayurvedic products may cause arsenic poisoning.",
+    "The U.S. Food and Drug Administration warns that the presence of metals in some Ayurvedic products makes them potentially harmful."
+   ],
+   "consult_note": "Take charge of your health\u2014talk with your health care providers about any complementary health approaches you use."
+  },
+  "medications": {
+   "available": true,
+   "items": [],
+   "source": {
+    "name": "NHS",
+    "url": "https://www.nhs.uk/conditions/varicose-veins/treatment/",
+    "section": "Treatment for varicose veins",
+    "license": "Open Government Licence v3.0",
+    "attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+    "reviewed": "2024-07-01",
+    "file": "datasets/reference/source_extracts_medicines.json"
+   },
+   "note": "Varicose veins do not always need treatment.",
+   "warnings": [],
+   "never_a_prescription": "This section reports what the source page says about medicines for this condition. It is not a recommendation, contains no doses, and does not tell you to start, stop or change any medicine. Medication decisions belong with a clinician who knows your history."
+  }
+ }
+}

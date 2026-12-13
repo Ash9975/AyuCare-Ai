@@ -168,6 +168,12 @@ def main():
             (f"/symptoms/{aid}", ["your possible conditions",
                                   "why it was considered",
                                   "care guidance",
+                                  "condition-specific guidance",
+                                  "precautions",
+                                  "diet & nutrition",
+                                  "lifestyle changes",
+                                  "ayurvedic herbs",
+                                  "medicines the source mentions",
                                   "how did it go?"], "result page"),
         ]
 
@@ -196,6 +202,42 @@ def main():
             if js_errs:
                 print(f"        js errors: {js_errs[:3]}")
                 failures.append(f"{label}: js {js_errs[:2]}")
+
+        # All five condition-specific guidance sections must render in
+        # both light and dark theme, and the theme must actually change
+        # the palette (a theme toggle that changes nothing is a failure).
+        section_needles = [
+            "condition-specific guidance",
+            "precautions", "diet & nutrition", "lifestyle changes",
+            "ayurvedic herbs", "medicines the source mentions",
+        ]
+
+        def theme_snapshot(theme):
+            cdp.evaluate(f"localStorage.setItem('theme', {json.dumps(theme)})")
+            cdp.navigate(BASE_HTTP + f"/symptoms/{aid}")
+            time.sleep(3.0)
+            errors, logs = cdp.drain(1.5)
+            body = (cdp.text() or "").lower()
+            bg = cdp.evaluate("getComputedStyle(document.body).backgroundColor")
+            js_errs = [e for e in errors + logs
+                       if "favicon" not in e.lower()
+                       and PREEXISTING not in e]
+            missing = [n for n in section_needles if n not in body]
+            return missing, bg, js_errs
+
+        light_missing, light_bg, light_errs = theme_snapshot("light")
+        dark_missing, dark_bg, dark_errs = theme_snapshot("dark")
+        cdp.evaluate("localStorage.setItem('theme', 'light')")
+        theme_ok = (not light_missing and not dark_missing
+                    and not light_errs and not dark_errs
+                    and light_bg != dark_bg)
+        print(f"[{'PASS' if theme_ok else 'FAIL'}] guidance sections in "
+              f"light + dark ({light_bg} -> {dark_bg})")
+        if not theme_ok:
+            print(f"        light missing: {light_missing}  "
+                  f"dark missing: {dark_missing}")
+            print(f"        js: {(light_errs + dark_errs)[:3]}")
+            failures.append("guidance sections light/dark")
 
         # Escalated assessment must render the safety panel, not conditions.
         esc = api("POST", "/api/symptom-assessments", {

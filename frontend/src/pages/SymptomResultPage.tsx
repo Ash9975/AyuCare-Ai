@@ -12,6 +12,7 @@ import { Badge } from '../components/ui/Badge';
 import {
   Assessment, ConditionCard, AssessmentResult,
   fetchAssessment, explainAssessment, saveFollowup,
+  GuidanceSource, DietItem, HerbItem, MedicineItem,
 } from '../lib/symptomApi';
 
 // ------------------------------------------------------------ expandable
@@ -241,11 +242,137 @@ function ConditionCardView({ card, expanded }: { card: ConditionCard; expanded: 
   );
 }
 
+// ------------------------------------------------- guidance source lines
+function SourceLine({ source }: { source?: GuidanceSource | null }) {
+  if (!source || !source.url) return null;
+  return (
+    <p className="mt-3 pt-2 border-t border-sage-100 text-xs text-sage-500 leading-relaxed">
+      Source:{' '}
+      <a
+        href={source.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-medium text-ayurveda-600 dark:text-ayurveda-400 hover:underline"
+      >
+        {source.name || source.url}
+      </a>
+      {source.section ? ` · ${source.section}` : ''}
+      {source.license ? ` · ${source.license}` : ''}
+      {source.reviewed ? ` · reviewed ${source.reviewed}` : ''}
+      {source.fetched ? ` · retrieved ${source.fetched}` : ''}
+    </p>
+  );
+}
+
+/** The honest empty state: either no source exists, or it names nothing. */
+function SectionEmpty({ note, sourced }: { note?: string | null; sourced?: boolean }) {
+  return (
+    <div className="p-3 rounded-xl bg-sage-50 dark:bg-sage-900/60 border border-sage-200 dark:border-sage-800">
+      <p className="text-sm text-sage-600 dark:text-sage-400 leading-relaxed">
+        {note
+          || (sourced
+            ? 'The source page for this condition lists nothing in this section.'
+            : 'No sourced information is available for this condition.')}
+      </p>
+    </div>
+  );
+}
+
+function HerbCard({ item }: { item: HerbItem }) {
+  const label = item.evidence_class.replace(/_/g, ' ');
+  return (
+    <div className="p-3 mb-2 rounded-xl border border-sage-200 dark:border-sage-800 bg-sage-50/60 dark:bg-sage-900/40">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+        <p className="font-medium text-sage-900 dark:text-sage-100">{item.herb}</p>
+        <span className="px-2 py-0.5 rounded-full bg-white dark:bg-sage-800 border border-sage-200 dark:border-sage-700 text-[11px] text-sage-600 dark:text-sage-300 capitalize">
+          {label}
+        </span>
+      </div>
+      {item.purpose_verbatim && (
+        <p className="text-sm text-sage-700 dark:text-sage-300 mb-1">{item.purpose_verbatim}</p>
+      )}
+      {item.evidence_verbatim && (
+        <p className="text-sm text-sage-600 dark:text-sage-400 mb-1">
+          <span className="font-medium text-sage-700 dark:text-sage-300">Evidence: </span>
+          {item.evidence_verbatim}
+        </p>
+      )}
+      {item.risks_verbatim && (
+        <p className="text-sm text-amber-800 dark:text-amber-300">
+          <span className="font-medium">Risks: </span>
+          {item.risks_verbatim}
+        </p>
+      )}
+      {item.contraindications_verbatim && (
+        <p className="text-sm text-amber-800 dark:text-amber-300 mt-1">
+          <span className="font-medium">Cautions: </span>
+          {item.contraindications_verbatim}
+        </p>
+      )}
+      {item.interactions_verbatim && (
+        <p className="text-sm text-amber-800 dark:text-amber-300 mt-1">
+          <span className="font-medium">Interactions: </span>
+          {item.interactions_verbatim}
+        </p>
+      )}
+      <p className="mt-2 text-xs text-sage-400">
+        <a
+          href={item.source_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-ayurveda-600 dark:text-ayurveda-400 hover:underline"
+        >
+          {item.source_name || 'Source page'}
+        </a>
+        {' · quoted verbatim — traditional use is not proof it works for you'}
+      </p>
+    </div>
+  );
+}
+
+function MedicineRow({ item }: { item: MedicineItem }) {
+  return (
+    <li className="p-3 rounded-xl border border-sage-200 dark:border-sage-800 bg-sage-50/60 dark:bg-sage-900/40">
+      <p className="font-medium text-sage-900 dark:text-sage-100">{item.name}</p>
+      {item.purpose_verbatim && (
+        <p className="text-sm text-sage-600 dark:text-sage-400 mt-0.5">{item.purpose_verbatim}</p>
+      )}
+      {item.warnings_verbatim && (
+        <p className="text-sm text-amber-800 dark:text-amber-300 mt-1">
+          <span className="font-medium">Warning: </span>
+          {item.warnings_verbatim}
+        </p>
+      )}
+    </li>
+  );
+}
+
+function WarningList({ title, items }: { title: string; items: string[] }) {
+  if (!items || items.length === 0) return null;
+  return (
+    <div className="mt-2 p-3 rounded-xl bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-900">
+      <p className="text-xs font-semibold text-amber-800 dark:text-amber-200 uppercase tracking-wide mb-1">
+        {title}
+      </p>
+      <Bullets items={items} />
+    </div>
+  );
+}
+
 // ------------------------------------------------------------ care guidance
 function CareGuidanceSection({ result }: { result: AssessmentResult }) {
   const guidance = result.guidance;
   if (!guidance) return null;
   const evaluation = guidance.medical_evaluation;
+  const precautions = guidance.precautions;
+  const diet = guidance.diet;
+  const lifestyle = guidance.lifestyle;
+  const herbs = guidance.ayurvedic;
+  const meds = guidance.medications;
+
+  const dietAdvice = diet.items.filter((i: DietItem) => i.kind === 'advice');
+  const dietInclude = diet.items.filter((i: DietItem) => i.kind === 'include');
+  const dietLimit = diet.items.filter((i: DietItem) => i.kind === 'limit');
 
   return (
     <motion.section
@@ -308,30 +435,145 @@ function CareGuidanceSection({ result }: { result: AssessmentResult }) {
             <Expandable title="General information" defaultOpen>
               <Bullets items={guidance.general_information} />
             </Expandable>
-            <Expandable title="Safe lifestyle steps">
-              <Bullets items={guidance.lifestyle} />
-            </Expandable>
-            <Expandable title="Diet & nutrition">
-              <Bullets items={guidance.diet} />
-            </Expandable>
-          </div>
-          <div>
             <Expandable title="Sleep & activity">
               <Bullets items={guidance.sleep_and_activity} />
             </Expandable>
+          </div>
+          <div>
             <Expandable title="What to monitor">
               <Bullets items={guidance.monitoring} />
             </Expandable>
-            {guidance.ayurvedic.included && (
-              <Expandable title="Ayurvedic complements (optional)">
-                <Bullets items={guidance.ayurvedic.tips} />
-                <p className="mt-3 text-xs text-sage-500 italic border-t border-sage-100 pt-2">
-                  {guidance.ayurvedic.disclaimer}
-                </p>
-              </Expandable>
-            )}
           </div>
         </div>
+
+        {/* The five condition-specific sections, each with its own source */}
+        <div className="mt-4 pt-3 border-t border-sage-100 dark:border-sage-800">
+          <p className="text-xs font-semibold uppercase tracking-wide text-sage-500 mb-1">
+            Condition-specific guidance
+            {guidance.condition ? ` for ${guidance.condition}` : ''}
+          </p>
+
+          <Expandable title="Precautions — see a professional if" defaultOpen count={precautions.items.length}>
+            {precautions.available && precautions.items.length > 0 ? (
+              <>
+                <Bullets items={precautions.items as string[]} />
+                <SourceLine source={precautions.source} />
+              </>
+            ) : (
+              <>
+                <SectionEmpty note={precautions.note} sourced={precautions.available} />
+                <SourceLine source={precautions.source} />
+              </>
+            )}
+          </Expandable>
+
+          <Expandable title="Diet & nutrition" count={diet.items.length}>
+            {diet.available && diet.items.length > 0 ? (
+              <>
+                {dietAdvice.length > 0 && <Bullets items={dietAdvice.map((i) => i.text)} />}
+                {dietInclude.length > 0 && (
+                  <div className="mt-2">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-sage-500 mb-1.5">
+                      The source says include
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {dietInclude.map((i, idx) => (
+                        <span key={idx} className="px-2 py-0.5 rounded-full bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-900 text-green-700 dark:text-green-300 text-xs">
+                          {i.text}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {dietLimit.length > 0 && (
+                  <div className="mt-2">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-sage-500 mb-1.5">
+                      The source says limit
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {dietLimit.map((i, idx) => (
+                        <span key={idx} className="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-900 text-amber-700 dark:text-amber-300 text-xs">
+                          {i.text}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                <SourceLine source={diet.source} />
+              </>
+            ) : (
+              <>
+                <SectionEmpty note={diet.note} sourced={diet.available} />
+                <SourceLine source={diet.source} />
+              </>
+            )}
+          </Expandable>
+
+          <Expandable title="Lifestyle changes" count={lifestyle.items.length}>
+            {lifestyle.available && lifestyle.items.length > 0 ? (
+              <>
+                <Bullets items={lifestyle.items as string[]} />
+                <SourceLine source={lifestyle.source} />
+              </>
+            ) : (
+              <>
+                <SectionEmpty note={lifestyle.note} sourced={lifestyle.available} />
+                <SourceLine source={lifestyle.source} />
+              </>
+            )}
+          </Expandable>
+
+          <Expandable title="Ayurvedic herbs (information only)" count={herbs.items.length}>
+            {!herbs.available ? (
+              <SectionEmpty note={herbs.note} />
+            ) : herbs.items.length === 0 ? (
+              <SectionEmpty note={herbs.note} sourced />
+            ) : (
+              <>
+                {herbs.items.map((item) => (
+                  <HerbCard key={item.herb} item={item} />
+                ))}
+                <WarningList title="Safety warnings from the source" items={herbs.warnings || []} />
+                <WarningList title="About Ayurveda in general" items={herbs.global_warnings || []} />
+                {herbs.consult_note && (
+                  <p className="mt-2 text-sm text-sage-600 dark:text-sage-400 italic">
+                    {herbs.consult_note}
+                  </p>
+                )}
+                <SourceLine source={herbs.source} />
+              </>
+            )}
+            {herbs.disclaimer && (
+              <p className="mt-3 text-xs text-sage-500 italic border-t border-sage-100 pt-2">
+                {herbs.disclaimer}
+              </p>
+            )}
+          </Expandable>
+
+          <Expandable title="Medicines the source mentions (not advice)" count={meds.items.length}>
+            {meds.never_a_prescription && (
+              <div className="mb-2 p-3 rounded-xl bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-900 text-sm text-red-800 dark:text-red-200">
+                {meds.never_a_prescription}
+              </div>
+            )}
+            {!meds.available ? (
+              <SectionEmpty note={meds.note} />
+            ) : meds.items.length === 0 ? (
+              <SectionEmpty note={meds.note} sourced />
+            ) : (
+              <>
+                <ul className="space-y-2">
+                  {meds.items.map((item) => (
+                    <MedicineRow key={item.name} item={item} />
+                  ))}
+                </ul>
+                <WarningList title="Warnings from the source" items={meds.warnings || []} />
+                <SourceLine source={meds.source} />
+              </>
+            )}
+          </Expandable>
+        </div>
+
         <p className="text-xs text-sage-400 border-t border-sage-100 pt-3 mt-1">
           {guidance.note}
         </p>

@@ -1,0 +1,626 @@
+{
+ "_meta": {
+  "source_name": "NHS",
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0",
+  "fetched_on": "2026-12-12",
+  "methodology": "One entry per AyuCare label. Quotes are copied verbatim from the NHS conditions/treatment page listed for that label (whitespace normalised only). Excluded by rule: any dose amount, unit, frequency or treatment duration; and any positive directive telling the reader to start, continue, finish or adjust a medicine. Included: medicine names/classes, what the source says they are for, and warnings about harm, contraindications, interactions and side effects. 'status' is 'not_found' where no NHS page was used for that label.",
+  "sections_covered": [
+   "medicines"
+  ],
+  "authored_fields": [
+   "authored_note",
+   "note_verbatim on records whose status is 'not_found'"
+  ],
+  "note": "Every string except the fields listed in authored_fields is quoted verbatim from the NHS page named in that record's url. Quotes were checked mechanically against the fetched page text."
+ },
+ "Arthritis": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/arthritis/",
+  "page_title": "Arthritis - NHS",
+  "page_last_reviewed": "19 January 2026",
+  "section": "Treatment for arthritis",
+  "note_verbatim": "There\u2019s currently no cure for arthritis but there are treatments that can help you manage your symptoms.",
+  "medicines": [],
+  "warnings_verbatim": [],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Benign paroxysmal positional vertigo (BPPV)": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/vertigo/treatment/",
+  "page_title": "Vertigo - NHS",
+  "page_last_reviewed": "02 May 2023",
+  "section": "Treatment for vertigo",
+  "note_verbatim": "Most people with vertigo get better without treatment.",
+  "medicines": [
+   {
+    "name": "antibiotics",
+    "purpose_verbatim": "A GP might prescribe antibiotics if it's caused by an infection.",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "antihistamines",
+    "purpose_verbatim": "Antihistamines can sometimes help with vertigo symptoms.",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Bronchial Asthma": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/asthma/treatment/",
+  "page_title": "Asthma - NHS",
+  "page_last_reviewed": "07 April 2025",
+  "section": "Other treatments for asthma",
+  "note_verbatim": "Your care team will explain how and when to use your medicines, how to monitor your asthma, ways to avoid triggers and reduce your symptoms, and what to do if your symptoms get worse.",
+  "medicines": [
+   {
+    "name": "montelukast",
+    "purpose_verbatim": "If inhalers are not enough to stop your symptoms, your care team may also recommend a stronger inhaler or tablets that make breathing easier, such as montelukast.",
+    "warnings_verbatim": "Your care team will discuss with you which treatment is right for you, including any possible side effects."
+   },
+   {
+    "name": "biological therapies",
+    "purpose_verbatim": "If you have severe asthma that's not controlled by inhalers and tablets, you may be offered other treatments, such as medicines that you inject, called biological therapies.",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [
+   "do not take medicines for other conditions without checking with a pharmacist or doctor \u2013 some medicines such as aspirin, ibuprofen and beta blockers can trigger asthma symptoms in some people"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Cervical spondylosis": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/cervical-spondylosis/treatment/",
+  "page_title": "Cervical spondylosis - NHS",
+  "page_last_reviewed": "02 August 2023",
+  "section": "How to ease cervical spondylosis symptoms",
+  "note_verbatim": "There are things you can do to help ease neck pain caused by cervical spondylosis.",
+  "medicines": [
+   {
+    "name": "paracetamol and ibuprofen",
+    "purpose_verbatim": "take painkillers, like paracetamol and ibuprofen, to ease any pain and stiffness",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "muscle relaxant",
+    "purpose_verbatim": "You may also be prescribed a muscle relaxant or other medicine if the pain has been coming and going for a long time (chronic pain).",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Chicken pox": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/chickenpox/treatment/",
+  "page_title": "Chickenpox - NHS",
+  "page_last_reviewed": "31 January 2025",
+  "section": "How you can treat chickenpox yourself",
+  "note_verbatim": "There are things you can do to treat chickenpox yourself at home without needing to see a GP.",
+  "medicines": [
+   {
+    "name": "paracetamol",
+    "purpose_verbatim": "paracetamol to help with any pain and discomfort",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "antihistamine medicine",
+    "purpose_verbatim": "speak to a pharmacist about using antihistamine medicine to help itching",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [
+   "do not use ibuprofen unless you're told to by a doctor, as it may cause serious skin infections",
+   "do not give aspirin to children under 16 years",
+   "Do not go near newborn babies or anyone who's pregnant or has a weakened immune system, as chickenpox can be dangerous for them."
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Common Cold": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/common-cold/treatment/",
+  "page_title": "Common cold - NHS",
+  "page_last_reviewed": "22 March 2024",
+  "section": "A pharmacist can help with cold medicines",
+  "note_verbatim": "You can usually treat a cold at home without seeing a GP.",
+  "medicines": [
+   {
+    "name": "paracetamol or ibuprofen",
+    "purpose_verbatim": "medicines like paracetamol or ibuprofen to ease aches or lower a temperature",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "decongestant nasal sprays, drops or tablets",
+    "purpose_verbatim": "decongestant nasal sprays, drops or tablets to unblock your nose",
+    "warnings_verbatim": "decongestants should not be used by children under 6"
+   },
+   {
+    "name": "vapour rubs",
+    "purpose_verbatim": "vapour rubs to help ease chesty coughs in babies and small children",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [
+   "Do not use other cough and cold medicines if you're also taking paracetamol and ibuprofen tablets as you may take more medicine than you should.",
+   "Some cough and cold medicines are also not suitable for babies, children and pregnant women.",
+   "There's little evidence that supplements such as vitamin C, echinacea or garlic prevent colds or help you get better more quickly.",
+   "GPs do not recommend antibiotics for colds because they will not relieve your symptoms or speed up your recovery."
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Dengue": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/dengue/",
+  "page_title": "Dengue - NHS",
+  "page_last_reviewed": "13 August 2026",
+  "section": "Treatments for dengue",
+  "note_verbatim": "There is no treatment for dengue, but you can help ease your symptoms by:",
+  "medicines": [
+   {
+    "name": "paracetamol",
+    "purpose_verbatim": "paracetamol to help bring down your temperature and ease any pain",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "anti-inflammatory painkillers like ibuprofen or aspirin",
+    "purpose_verbatim": "",
+    "warnings_verbatim": "Do not take anti-inflammatory painkillers like ibuprofen or aspirin. These can cause bleeding problems if you have dengue."
+   }
+  ],
+  "warnings_verbatim": [],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Diabetes": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/diabetes/",
+  "page_title": "Diabetes - NHS",
+  "page_last_reviewed": "26 June 2025",
+  "section": "Treatment for diabetes",
+  "note_verbatim": "The treatment you'll have depends on the type of diabetes you have.",
+  "medicines": [
+   {
+    "name": "insulin",
+    "purpose_verbatim": "Type 1 diabetes treatment includes taking a medicine called insulin",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "metformin or insulin",
+    "purpose_verbatim": "sometimes medicines, such as metformin or insulin",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Drug Reaction": {
+  "status": "not_found",
+  "url": "",
+  "page_title": "",
+  "page_last_reviewed": "",
+  "section": "",
+  "medicines": [],
+  "warnings_verbatim": [],
+  "source_license": "",
+  "source_attribution": "",
+  "authored_note": "No NHS conditions page was used for this label, so no sourced medicine information is available.",
+  "note_verbatim": ""
+ },
+ "GERD": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/treatment/",
+  "page_title": "Heartburn and acid reflux - NHS",
+  "page_last_reviewed": "20 November 2023",
+  "section": "Treatment for heartburn and acid reflux from a GP",
+  "note_verbatim": "Simple lifestyle changes can help stop or reduce heartburn.",
+  "medicines": [
+   {
+    "name": "antacids or alginates",
+    "purpose_verbatim": "They may recommend medicines called antacids or alginates that can help ease your symptoms.",
+    "warnings_verbatim": "Although antacids and alginates help symptoms in the short term, they will not cure the problem and should not be taken regularly for long periods."
+   },
+   {
+    "name": "proton pump inhibitors (omeprazole, lansoprazole)",
+    "purpose_verbatim": "If you have acid reflux, a GP may prescribe a medicine called a proton pump inhibitor (PPI) that reduces how much acid your stomach makes.",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "H2 receptor antagonist, such as famotidine",
+    "purpose_verbatim": "If a PPI does not help, your doctor may suggest trying a different type of medicine called an H2 receptor antagonist, such as famotidine.",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [
+   "do not stop taking any prescribed medicine without speaking to a doctor first"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Hemorrhoids": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/haemorrhoids/",
+  "page_title": "Piles (haemorrhoids) - NHS",
+  "page_last_reviewed": "01 April 2026",
+  "section": "How you can treat or prevent piles",
+  "note_verbatim": "There are things you can do to treat and prevent piles.",
+  "medicines": [
+   {
+    "name": "paracetamol",
+    "purpose_verbatim": "paracetamol if piles hurt",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "creams",
+    "purpose_verbatim": "creams to ease the pain, itching and swelling",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [
+   "do not take painkillers that contain codeine, as they can cause constipation",
+   "do not take ibuprofen if your piles are bleeding"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Hypertension": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/high-blood-pressure-hypertension/treatment/",
+  "page_title": "High blood pressure - NHS",
+  "page_last_reviewed": "19 July 2024",
+  "section": "Medicines for high blood pressure",
+  "note_verbatim": "The medicine recommended for you depends on things like how high your blood pressure is, your age and your ethnicity.",
+  "medicines": [],
+  "warnings_verbatim": [],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Hyperthyroidism": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/treatment/",
+  "page_title": "Overactive thyroid (hyperthyroidism) - Treatment - NHS",
+  "page_last_reviewed": "11 April 2023",
+  "section": "Medicine",
+  "note_verbatim": "An overactive thyroid (hyperthyroidism) is usually treatable.",
+  "medicines": [
+   {
+    "name": "thionamides (carbimazole and propylthiouracil)",
+    "purpose_verbatim": "Medicines called thionamides are commonly used to treat an overactive thyroid. They stop your thyroid producing excess hormones.",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "beta blocker",
+    "purpose_verbatim": "medicine called a beta blocker to help relieve some of your symptoms",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "carbimazole",
+    "purpose_verbatim": "",
+    "warnings_verbatim": "Make sure you use effective contraception while taking carbimazole. Taking carbimazole while pregnant can harm your unborn baby."
+   },
+   {
+    "name": "carbimazole",
+    "purpose_verbatim": "",
+    "warnings_verbatim": "A less common but more serious side effect is a sudden drop in your white blood cell count (agranulocytosis), which can make you very vulnerable to infections."
+   }
+  ],
+  "warnings_verbatim": [
+   "Contact your doctor immediately if you get symptoms of agranulocytosis, such as a high temperature, sore throat, or a persistent cough."
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Hypoglycemia": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/hypoglycaemia/",
+  "page_title": "Low blood sugar (hypoglycaemia) - NHS",
+  "page_last_reviewed": "03 August 2023",
+  "section": "Symptoms of low blood sugar",
+  "note_verbatim": "Low blood sugar usually affects people with diabetes who take insulin or some other diabetes medicines.",
+  "medicines": [],
+  "warnings_verbatim": [
+   "Do not give them any food or drink as they will not be able to swallow safely."
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Hypothyroidism": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/treatment/",
+  "page_title": "Underactive thyroid (hypothyroidism) - NHS",
+  "page_last_reviewed": "28 April 2025",
+  "section": "Treatment for an underactive thyroid",
+  "note_verbatim": "An underactive thyroid is usually treated with medicine to replace the thyroid hormone that your body cannot produce.",
+  "medicines": [
+   {
+    "name": "levothyroxine tablets",
+    "purpose_verbatim": "This medicine is usually levothyroxine tablets.",
+    "warnings_verbatim": "Being on the wrong dose can cause side effects, such as feeling or being sick, diarrhoea, headaches or problems sleeping."
+   }
+  ],
+  "warnings_verbatim": [],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Impetigo": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/impetigo/treatment/",
+  "page_title": "Impetigo - NHS",
+  "page_last_reviewed": "06 June 2024",
+  "section": "Treatment for impetigo",
+  "note_verbatim": "A pharmacist or GP will check if your symptoms are caused by a more serious skin infection, like cellulitis.",
+  "medicines": [
+   {
+    "name": "hydrogen peroxide cream",
+    "purpose_verbatim": "If it's impetigo, they may prescribe: hydrogen peroxide cream",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "antibiotic cream or tablets",
+    "purpose_verbatim": "Babies and people with a weakened immune system may need antibiotic tablets to stop the infection causing more serious problems.",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Malaria": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/malaria/treatment/",
+  "page_title": "Malaria - NHS",
+  "page_last_reviewed": "29 July 2025",
+  "section": "Treatments for malaria",
+  "note_verbatim": "Malaria is an emergency and needs to be treated quickly.",
+  "medicines": [
+   {
+    "name": "antimalarial medicines",
+    "purpose_verbatim": "It's treated with antimalarial medicines.",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "antimalarial tablets",
+    "purpose_verbatim": "antimalarial tablets to reduce the risk of getting malaria",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Migraine": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/migraine/treatment/",
+  "page_title": "Migraine - NHS",
+  "page_last_reviewed": "10 March 2026",
+  "section": "Treatment for migraine",
+  "note_verbatim": "The treatments available will depend on how severe your migraine is and how often you get migraine attacks.",
+  "medicines": [
+   {
+    "name": "ibuprofen and paracetamol",
+    "purpose_verbatim": "painkillers, such as ibuprofen and paracetamol",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "triptans and gepants",
+    "purpose_verbatim": "medicines called triptans and gepants",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "medicines that stop you feeling sick or being sick",
+    "purpose_verbatim": "medicines that stop you feeling sick or being sick",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "beta blockers, antidepressants and medicines for epilepsy",
+    "purpose_verbatim": "medicines that help prevent migraine attacks, such as beta blockers, antidepressants and medicines for epilepsy",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "vitamin B2",
+    "purpose_verbatim": "vitamin B2",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Osteoarthritis": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/osteoarthritis/treatment/",
+  "page_title": "Osteoarthritis - Treatment and support - NHS",
+  "page_last_reviewed": "20 March 2023",
+  "section": "Pain relief medicines",
+  "note_verbatim": "There's no cure for osteoarthritis, but the condition does not necessarily get any worse over time.",
+  "medicines": [
+   {
+    "name": "paracetamol",
+    "purpose_verbatim": "your GP might suggest you consider taking paracetamol",
+    "warnings_verbatim": "However, many people find that it doesn't work very well, and it is only normally tried if you can't take other medicines."
+   },
+   {
+    "name": "non-steroidal anti-inflammatory drugs (NSAIDs)",
+    "purpose_verbatim": "These are painkillers that work by reducing inflammation.",
+    "warnings_verbatim": "They may not be suitable for people with certain conditions, such as asthma, a stomach ulcer or angina, or if you have had a heart attack or stroke."
+   },
+   {
+    "name": "proton pump inhibitor (PPI)",
+    "purpose_verbatim": "they'll usually also prescribe a medicine called a proton pump inhibitor (PPI) to take at the same time",
+    "warnings_verbatim": "NSAIDs can break down the lining in your stomach that protects it against stomach acid."
+   },
+   {
+    "name": "opioids, such as codeine",
+    "purpose_verbatim": "Opioids, such as codeine, are another type of painkiller that may help relieve severe pain.",
+    "warnings_verbatim": "GPs will only usually prescribe opioids on a short-term basis because of side effects such as drowsiness, nausea and constipation."
+   },
+   {
+    "name": "capsaicin cream",
+    "purpose_verbatim": "Capsaicin cream works by blocking the nerves that send pain messages in the treated area.",
+    "warnings_verbatim": "Do not use capsaicin cream on broken or inflamed skin"
+   },
+   {
+    "name": "steroid injections",
+    "purpose_verbatim": "Steroids are a type of medication that contain manmade versions of the hormone cortisol, and are sometimes used to treat particularly painful musculoskeletal problems.",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Peptic ulcer disease": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/stomach-ulcer/treatment/",
+  "page_title": "Stomach ulcer - NHS",
+  "page_last_reviewed": "12 August 2025",
+  "section": "Treatment for a stomach ulcer",
+  "note_verbatim": "Treatment for a stomach ulcer depends on what's causing it.",
+  "medicines": [
+   {
+    "name": "antibiotics",
+    "purpose_verbatim": "antibiotics to treat H pylori infection",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "proton pump inhibitors",
+    "purpose_verbatim": "medicines to reduce the amount of acid in your stomach, such as proton pump inhibitors",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [
+   "do not take anti-inflammatory painkillers (such as ibuprofen) without speaking to a doctor first",
+   "do not have food or drink that triggers your symptoms, which can include fatty or spicy foods, coffee and chocolate"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Pneumonia": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/pneumonia/treatment/",
+  "page_title": "Pneumonia - NHS",
+  "page_last_reviewed": "17 July 2026",
+  "section": "Treatment for pneumonia",
+  "note_verbatim": "Pneumonia is usually caused by a bacterial or viral infection.",
+  "medicines": [
+   {
+    "name": "antibiotics",
+    "purpose_verbatim": "If you have pneumonia caused by bacteria, you'll usually be given antibiotics.",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "steroids",
+    "purpose_verbatim": "In hospital you'll usually be given antibiotics, and sometimes steroids, to treat the infection.",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [
+   "do not take cough medicine \u2013 coughing helps your body get rid of the infection"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Psoriasis": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/psoriasis/treatment/",
+  "page_title": "Psoriasis - NHS",
+  "page_last_reviewed": "10 March 2026",
+  "section": "Treatment for psoriasis",
+  "note_verbatim": "How your psoriasis is treated depends on the type of psoriasis you have, how severe it is, and where it is on your body.",
+  "medicines": [
+   {
+    "name": "vitamin D creams, lotions, ointments and gels",
+    "purpose_verbatim": "vitamin D creams, lotions, ointments and gels",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "moisturising creams and emollients",
+    "purpose_verbatim": "moisturising creams, lotions, ointments and gels for your skin and to wash with (emollients)",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "steroid creams, lotions or gels",
+    "purpose_verbatim": "steroid creams, lotions or gels",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "coal tar",
+    "purpose_verbatim": "other treatments for your skin or scalp, such as coal tar",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [
+   "do not put your fingers into a pot of emollient \u2013 use a spoon, spatula or pump dispenser instead",
+   "do not smoke or go near naked flames if you use an emollient \u2013 clothing and bedding that's been in contact with an emollient burns more easily"
+  ],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Tuberculosis": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/tuberculosis-tb/treatment/",
+  "page_title": "Tuberculosis (TB) - NHS",
+  "page_last_reviewed": "10 September 2026",
+  "section": "Treatment for tuberculosis (TB)",
+  "note_verbatim": "Tuberculosis (TB) is an infection that usually affects the lungs.",
+  "medicines": [
+   {
+    "name": "antibiotics",
+    "purpose_verbatim": "The main treatment for tuberculosis (TB) is to take antibiotics",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "steroid medicine",
+    "purpose_verbatim": "you may also need to take steroid medicine",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Typhoid": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/typhoid-fever/treatment/",
+  "page_title": "Typhoid fever - NHS",
+  "page_last_reviewed": "02 July 2025",
+  "section": "Treatment for typhoid fever",
+  "note_verbatim": "Typhoid fever is treated with antibiotics.",
+  "medicines": [
+   {
+    "name": "antibiotics",
+    "purpose_verbatim": "Typhoid fever is treated with antibiotics.",
+    "warnings_verbatim": ""
+   },
+   {
+    "name": "medicine to lower your temperature",
+    "purpose_verbatim": "You may also be given medicine to lower your temperature.",
+    "warnings_verbatim": ""
+   }
+  ],
+  "warnings_verbatim": [],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ },
+ "Varicose veins": {
+  "status": "ok",
+  "url": "https://www.nhs.uk/conditions/varicose-veins/treatment/",
+  "page_title": "Varicose veins - NHS",
+  "page_last_reviewed": "01 July 2024",
+  "section": "Treatment for varicose veins",
+  "note_verbatim": "Varicose veins do not always need treatment.",
+  "medicines": [],
+  "warnings_verbatim": [],
+  "source_license": "Open Government Licence v3.0",
+  "source_attribution": "NHS website, quoted verbatim under the Open Government Licence v3.0"
+ }
+}

@@ -15,18 +15,24 @@ app = Flask(__name__,
 # ============================================================
 # LOAD DATASETS
 # ============================================================
+# Only the long-form symptom list is still read here; it backs the legacy
+# free-text recognizer.  The unattributed reference CSVs that used to be
+# loaded alongside it (description, precautions_df, diets, workout_df,
+# ayurvedic, medications, Symptom-severity) were retired to
+# datasets/archive/v1_unattributed_originals/ because none of them carried a
+# licence, an author or a citation.  Reference text now comes from
+# datasets/reference/conditions.csv via backend.ml.knowledge, so this legacy
+# app and the API show exactly the same wording.
 sym_des = pd.read_csv("datasets/symtoms_df.csv")
-precautions = pd.read_csv("datasets/precautions_df.csv")
-workout = pd.read_csv("datasets/workout_df.csv")
-description = pd.read_csv("datasets/description.csv")
-medications = pd.read_csv('datasets/medications.csv')
-diets = pd.read_csv("datasets/diets.csv")
-ayurvedic = pd.read_csv("datasets/ayurvedic.csv")
 
 # ============================================================
 # LOAD MODEL
 # ============================================================
-svc = pickle.load(open('svc.pkl', 'rb'))
+# The rebuilt model lives in models/.  The root-level svc.pkl is the
+# pre-rebuild 41-class model, kept only as an archived original
+# (datasets/archive/v1_unattributed_originals/svc.pkl) and no longer loaded.
+_MODEL_PATH = 'models/svc.pkl' if Path('models/svc.pkl').exists() else 'svc.pkl'
+svc = pickle.load(open(_MODEL_PATH, 'rb'))
 
 # ============================================================
 # SYMPTOM DICTIONARY & DISEASES LIST
@@ -71,42 +77,49 @@ symptoms_dict = {
 }
 
 diseases_list = {
-    15: 'Fungal infection', 4: 'Allergy', 16: 'GERD', 9: 'Chronic cholestasis',
-    14: 'Drug Reaction', 33: 'Peptic ulcer diseae', 1: 'AIDS', 12: 'Diabetes ',
-    17: 'Gastroenteritis', 6: 'Bronchial Asthma', 23: 'Hypertension ', 30: 'Migraine',
-    7: 'Cervical spondylosis', 32: 'Paralysis (brain hemorrhage)', 28: 'Jaundice',
-    29: 'Malaria', 8: 'Chicken pox', 11: 'Dengue', 37: 'Typhoid', 40: 'hepatitis A',
-    19: 'Hepatitis B', 20: 'Hepatitis C', 21: 'Hepatitis D', 22: 'Hepatitis E',
-    3: 'Alcoholic hepatitis', 36: 'Tuberculosis', 10: 'Common Cold', 34: 'Pneumonia',
-    13: 'Dimorphic hemmorhoids(piles)', 18: 'Heart attack', 39: 'Varicose veins',
-    26: 'Hypothyroidism', 24: 'Hyperthyroidism', 25: 'Hypoglycemia', 31: 'Osteoarthristis',
-    5: 'Arthritis', 0: '(vertigo) Paroymsal  Positional Vertigo', 2: 'Acne',
-    38: 'Urinary tract infection', 35: 'Psoriasis', 27: 'Impetigo'
+    0: 'Arthritis', 1: 'Benign paroxysmal positional vertigo (BPPV)', 2: 'Bronchial Asthma',
+    3: 'Cervical spondylosis', 4: 'Chicken pox', 5: 'Common Cold', 6: 'Dengue', 7: 'Diabetes',
+    8: 'Drug Reaction', 9: 'GERD', 10: 'Hemorrhoids', 11: 'Hypertension',
+    12: 'Hyperthyroidism', 13: 'Hypoglycemia', 14: 'Hypothyroidism', 15: 'Impetigo',
+    16: 'Malaria', 17: 'Migraine', 18: 'Osteoarthritis', 19: 'Peptic ulcer disease',
+    20: 'Pneumonia', 21: 'Psoriasis', 22: 'Tuberculosis', 23: 'Typhoid', 24: 'Varicose veins'
 }
 
 # ============================================================
 # HELPER FUNCTIONS
 # ============================================================
+_knowledge = None
+
+
+def _reference_knowledge():
+    """Lazy handle on the shared reference layer.
+
+    Imported lazily so this legacy module still imports on its own, and so
+    both this app and backend/main.py serve identical wording.
+    """
+    global _knowledge
+    if _knowledge is None:
+        from backend.ml.knowledge import get_knowledge
+        _knowledge = get_knowledge()
+    return _knowledge
+
+
 def helper(dis):
-    desc = description[description['Disease'] == dis]['Description']
-    desc = " ".join([w for w in desc])
+    """Reference text for one condition, from ``datasets/reference/``.
 
-    pre = precautions[precautions['Disease'] == dis][[
-        'Precaution_1', 'Precaution_2', 'Precaution_3', 'Precaution_4']]
-    pre = [col for col in pre.values]
+    Returns the same 6-tuple the legacy callers unpack:
+    ``(description, precautions, medications, diet, workout, ayurvedic)``.
 
-    med = medications[medications['Disease'] == dis]['Medication']
-    med = [med for med in med.values]
-
-    die = diets[diets['Disease'] == dis]['Diet']
-    die = [die for die in die.values]
-
-    ayu = ayurvedic[ayurvedic['Disease'] == dis]['Ayurvedic Medicines']
-    ayu = [ayu for ayu in ayu.values]
-
-    wrkout = workout[workout['disease'] == dis]['workout']
-
-    return desc, pre, med, die, wrkout, ayu
+    The last four are deliberately always empty lists.  Their source files
+    were retired to ``datasets/archive/v1_unattributed_originals/`` because
+    none carried a licence, an author or a citation -- and the medication
+    slot in particular must stay empty, because filling it would amount to
+    prescribing.  ``precautions`` keeps its legacy shape (a list holding one
+    list) because both call sites index ``prec[0]``.
+    """
+    payload = _reference_knowledge().condition_payload(dis)
+    rows = [payload["precautions"]] if payload["precautions"] else []
+    return payload["description"], rows, [], [], [], []
 
 
 def get_predicted_value(patient_symptoms):
@@ -464,7 +477,7 @@ def home():
             if predicted_disease:
                 dis_des, precautions, medications_list, rec_diet, workout, ayu = helper(
                     predicted_disease['disease'])
-                my_precautions = [i for i in precautions[0]]
+                my_precautions = [i for i in precautions[0]] if precautions else []
                 return render_template('EnterSymptoms.html',
                     predicted_disease=predicted_disease['disease'],
                     dis_des=dis_des,

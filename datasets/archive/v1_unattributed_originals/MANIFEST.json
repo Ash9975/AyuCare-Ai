@@ -1,0 +1,75 @@
+{
+  "archive_version": "v1_unattributed_originals",
+  "created_on": "2026-12-11",
+  "purpose": "Byte-identical frozen copy of every original data file, taken before any reconstruction. Nothing in this archive may be edited; it exists so the pre-rebuild state stays reproducible.",
+  "provenance_of_archived_files": "All files are unattributed and unlicensed as received. The training matrix is plausibly a copy of the Kaggle dataset kaushil268/disease-prediction-using-machine-learning (ODbL 1.0); byte-level identity is unverified.",
+  "clinical_status": "NOT clinical data. No file here contains patient records.",
+  "files": [
+    {
+      "path": "Training.csv",
+      "status": "archived",
+      "bytes": 1375335,
+      "sha256": "7750ec5bb5c7d9b27226ba1180b0557165a2f735b9b7f814e9fb5ef00282ee7a"
+    },
+    {
+      "path": "svc.pkl",
+      "status": "archived",
+      "bytes": 389293,
+      "sha256": "f73de3457994f97b1fbb1cc4384e450d0ba46a1c54aeab85d1a8665e4ab426cd"
+    },
+    {
+      "path": "datasets/Training.csv",
+      "status": "archived",
+      "bytes": 1375335,
+      "sha256": "7750ec5bb5c7d9b27226ba1180b0557165a2f735b9b7f814e9fb5ef00282ee7a"
+    },
+    {
+      "path": "datasets/symtoms_df.csv",
+      "status": "archived",
+      "bytes": 347918,
+      "sha256": "7eaea94647059877026e5160a3cfef326f92f92634bdd397d6dd6a809bc777fa"
+    },
+    {
+      "path": "datasets/Symptom-severity.csv",
+      "status": "archived",
+      "bytes": 2466,
+      "sha256": "3fe7ac3fc8a8a3c25bd0cfb93e4d61cf720a1661a58c19bd50fc751b8a20948f"
+    },
+    {
+      "path": "datasets/description.csv",
+      "status": "archived",
+      "bytes": 4017,
+      "sha256": "92479f16248a50e8d8728ebc020ce2a7c3254bea4cf9b1959344e88f2eacde7b"
+    },
+    {
+      "path": "datasets/precautions_df.csv",
+      "status": "archived",
+      "bytes": 3644,
+      "sha256": "1c861595a43c106e5b5da035a0b480fd9c56008230a684f824db8ae1a16614db"
+    },
+    {
+      "path": "datasets/diets.csv",
+      "status": "archived",
+      "bytes": 4671,
+      "sha256": "60dcd99af04627bcc9bddd1cf95298cc2df3af3c664ad89ce6be534821cb3cad"
+    },
+    {
+      "path": "datasets/workout_df.csv",
+      "status": "archived",
+      "bytes": 20266,
+      "sha256": "6de044b92e572a74e0b4974981a7c144d3e4b87dd6b945f562925cb07289a1bd"
+    },
+    {
+      "path": "datasets/medications.csv",
+      "status": "archived",
+      "bytes": 4643,
+      "sha256": "ed20a9860e8b28dfe68a93e73315f8fac30f8275a204039f1c56d5eb43e8ce75"
+    },
+    {
+      "path": "datasets/ayurvedic.csv",
+      "status": "archived",
+      "bytes": 2025,
+      "sha256": "bfad218e428f1f1f7b49ee3c59985072ed2ffc303af1d46d5b74325379701e3e"
+    }
+  ]
+}

@@ -19,6 +19,8 @@ assertions run against the real pickled model.
 """
 from __future__ import annotations
 
+import re
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -33,6 +35,110 @@ ROUTINE_ANSWERS = {
     "trajectory": "about_the_same",
     "age_range": "18_39",
 }
+
+
+def current_training_frame() -> pd.DataFrame:
+    """The dataset the shipped model was actually trained on.
+
+    The legacy ``Training.csv`` still ships for provenance, but it carries 41
+    labels of which the model now emits 25.  Sampling it would score rows for
+    conditions the model deliberately no longer ranks, so these tests read the
+    rebuilt file instead.
+    """
+    return pd.read_csv("datasets/processed/training.csv")
+
+
+def feature_columns(frame: pd.DataFrame) -> list[str]:
+    return [c for c in frame.columns
+            if c not in ("condition", "source_row_count", "profile_id")]
+
+
+# Asserting that the user *has* a condition is the failure these checks
+# exist to catch.  The reference text is quoted verbatim from NHS pages, and
+# that wording legitimately contains conditionals -- "...problems if you
+# have dengue" -- as well as criteria fragments inside bullet lists -- "See a
+# GP if you have a high temperature for more than 3 days".  So the rule is
+# not "these words never appear" but "they never appear as an assertion".
+_CONDITIONAL_BEFORE = re.compile(
+    r"(?:^|[^a-z])"
+    r"(?:if|whether|when|whenever|unless|until|before|after|since|while|"
+    r"or|and|but|than|like|in case|signs|symptoms|check|tell|ask|about|"
+    r"think|worried|might|could|may|can|that|any|what|which|who|no|not|"
+    # Questions the product asks the reader ("do you have any allergies?")
+    # assert nothing; only the declarative forms are claims.
+    r"do|does|did)\s+$"
+)
+
+
+def _is_list_item_start(prefix: str) -> bool:
+    """True when ``prefix`` ends at the opening quote of a JSON list item.
+
+    A bullet is a criteria fragment by construction ("you have a high
+    temperature ..."), so the bare-phrase check lets those through.
+    """
+    tail = prefix.rstrip()
+    return tail.endswith('["') or tail.endswith(', "')
+
+
+def _list_item_continues(blob: str, index: int, needle: str) -> bool:
+    """True when the bullet carries criteria *after* the condition name.
+
+    NHS escalation wording is a list of criteria, so a bullet beginning
+    "you have diabetes and you get low blood sugar ..." states a condition
+    for seeking care, not a finding about the reader.  A bullet that stops
+    at the name -- ``"you have diabetes"`` -- asserts it, and is refused.
+    """
+    closing = blob.find('"', index)
+    if closing < 0:
+        return False
+    rest = blob[index + len(needle):closing].strip().strip(".,;:!?")
+    return bool(rest)
+
+
+def _is_inside_question(blob: str, index: int) -> bool:
+    """True when the occurrence sits in a string that asks a question.
+
+    The intake questions ("is this the worst headache you have ever had?")
+    are questions, not assertions about the reader.  A question mark before
+    the closing quote of the same string settles it.
+    """
+    closing = blob.find('"', index)
+    if closing < 0:
+        return False
+    return "?" in blob[index:closing]
+
+
+def assert_no_diagnostic_claim(blob: str, phrases,
+                               conditions=()) -> None:
+    """Fail if the payload tells the reader what they have.
+
+    ``phrases`` are forbidden outright.  ``conditions`` -- the model's own
+    labels -- are checked in context: "you have <condition>" is only a
+    failure when nothing conditional, questioning or criterion-forming
+    precedes it, wherever it appears.
+    """
+    for phrase in phrases:
+        assert phrase not in blob, phrase
+
+    def scan(needle: str) -> None:
+        start = 0
+        while True:
+            index = blob.find(needle, start)
+            if index < 0:
+                return
+            prefix = blob[max(0, index - 60):index]
+            if not (_CONDITIONAL_BEFORE.search(prefix)
+                    or _is_inside_question(blob, index)
+                    or (_is_list_item_start(prefix)
+                        and _list_item_continues(blob, index, needle))):
+                raise AssertionError(
+                    (f"unconditional claim: {needle}",
+                     blob[max(0, index - 90):index + len(needle) + 60]))
+            start = index + 1
+
+    scan("you have")
+    for name in conditions:
+        scan(f"you have {name}")
 
 
 def run_routine_assessment(api: ApiClient, **overrides) -> dict:
@@ -56,7 +162,7 @@ class TestSymptomCatalog:
         body = api.json(api.get("/api/symptoms"))
         assert body["total"] == 132
         assert body["model_features"] == 132
-        assert len(body["known_conditions"]) == 41
+        assert len(body["known_conditions"]) == 25
         assert len(body["categories"]) >= 10
 
     def test_every_symptom_has_a_label_and_category(self, api: ApiClient):
@@ -75,6 +181,44 @@ class TestSymptomCatalog:
 
     def test_catalog_is_public(self, api: ApiClient):
         assert api.get("/api/symptoms").status_code == 200
+
+    def test_catalog_says_which_conditions_are_uncited(self, api: ApiClient):
+        """Uncited classes must be labelled where the list is published.
+
+        The catalog used to hand out 25 names as if all 25 were equally
+        sourced.  ``condition_provenance`` is additive and says which rest
+        on a citable association and which are uncited legacy.
+        """
+        body = api.json(api.get("/api/symptoms"))
+        prov = body.get("condition_provenance")
+        assert prov, "the catalog must state its per-condition provenance"
+
+        known = body["known_conditions"]
+        classes = prov["classes"]
+        assert set(classes) == set(known), (
+            "every published condition needs a tier, and nothing else")
+        assert sum(prov["tier_counts"].values()) == len(known)
+
+        for name, entry in classes.items():
+            assert entry["tier"] in prov["tiers"], name
+
+        # The split itself is the point: some are citable, some are not.
+        counts = prov["tier_counts"]
+        assert counts.get("tier_1_citable", 0) > 0
+        assert counts.get("tier_2_uncited_legacy", 0) > 0
+
+        # A tier is only honest if its legend says what it means.
+        assert "unattributed legacy matrix" in prov["tiers"][
+            "tier_2_uncited_legacy"]
+
+    def test_model_info_carries_the_tier_counts(self, api: ApiClient):
+        body = api.json(api.get("/api/symptoms"))
+        assert "condition_provenance" in body
+        # The same counts also ride on every prediction's model_info.
+        from backend.ml.predictor import get_predictor
+        info = get_predictor().model_info()
+        assert info["provenance_tiers"] == body["condition_provenance"][
+            "tier_counts"]
 
 
 # ============================================================
@@ -172,8 +316,8 @@ class TestSafetyScreening:
         self, user_api: ApiClient
     ):
         res = user_api.post("/api/symptom-assessments", {
-            "symptoms": ["bloody_stool", "abdominal_pain", "fatigue",
-                         "weight_loss"],
+            "symptoms": ["bloody_stool", "pain_in_anal_region",
+                         "pain_during_bowel_movements"],
             "answers": {"severity": "moderate", "duration": "over_two_weeks",
                         "trajectory": "getting_worse"},
         })
@@ -226,14 +370,13 @@ class TestPredictionPipeline:
         """The vector must line up with the columns the model was fit on."""
         from backend.ml.predictor import get_predictor
 
-        frame = pd.read_csv("Training.csv")
-        columns = [c for c in frame.columns if c != "prognosis"]
+        columns = feature_columns(current_training_frame())
         assert get_predictor().feature_names == columns
 
     def test_real_training_row_round_trips_to_its_own_label(self):
         """Proves symptom->feature->class->name mapping end to end.
 
-        Two properties, both checked on real ``Training.csv`` rows:
+        Two properties, both checked on real training rows:
 
         * the true label is always among the returned candidates, which is
           what the feature/class mapping has to get right; and
@@ -246,8 +389,8 @@ class TestPredictionPipeline:
         from backend.ml.predictor import get_predictor
 
         predictor = get_predictor()
-        frame = pd.read_csv("Training.csv")
-        columns = [c for c in frame.columns if c != "prognosis"]
+        frame = current_training_frame()
+        columns = feature_columns(frame)
         rng = np.random.default_rng(0)
         rows = rng.choice(len(frame), 40, replace=False)
 
@@ -260,7 +403,7 @@ class TestPredictionPipeline:
                     for j in np.flatnonzero(frame.iloc[i][columns].values)]
             prediction = predictor.predict(keys)
             names = [c["condition"] for c in prediction["candidates"]]
-            truth = frame.iloc[i]["prognosis"]
+            truth = frame.iloc[i]["condition"]
 
             found += int(truth in names)
             if prediction["prediction_status"] == "ok":
@@ -281,31 +424,67 @@ class TestPredictionPipeline:
             "too_few_symptoms", "no_consistent_condition",
         }, f"unexpected abstention reason: {abstained_reasons}"
 
-    def test_abstention_never_loses_the_true_label(self):
-        """When we decline to rank, the label must still be on the list."""
+    def test_partial_presentations_are_declined_and_explained(self):
+        """Half a story is declined, and every decline explains itself.
+
+        This replaced an earlier assertion that the true label always
+        survives in the candidate list when we abstain.  That property holds
+        for **complete** training profiles -- it is what
+        ``test_real_training_row_round_trips_to_its_own_label`` checks -- but
+        it cannot hold on partial input: the API contract caps the candidate
+        list at three, while a symptom such as ``headache`` is supported by
+        more than three of the 25 conditions, so no top-three list can always
+        contain the truth.  Asserting it anyway would be asserting that we
+        show more than the contract allows.
+
+        What must hold instead is that a decline is always visibly a decline:
+        it carries a reason, explains it, offers a next step, and never
+        converts into a probability.
+        """
         from backend.ml.predictor import get_predictor
 
         predictor = get_predictor()
-        frame = pd.read_csv("Training.csv")
-        columns = [c for c in frame.columns if c != "prognosis"]
+        frame = current_training_frame()
+        columns = feature_columns(frame)
         rng = np.random.default_rng(7)
-        rows = rng.choice(len(frame), 200, replace=False)
 
         abstained = 0
-        for i in rows:
-            keys = [columns[j]
-                    for j in np.flatnonzero(frame.iloc[i][columns].values)]
-            prediction = predictor.predict(keys)
-            if prediction["prediction_status"] == "ok":
+        ranked = 0
+        for i in rng.permutation(len(frame)):
+            present = [columns[j]
+                       for j in np.flatnonzero(frame.iloc[i][columns].values)]
+            if len(present) < 3:
                 continue
-            abstained += 1
-            names = [c["condition"] for c in prediction["candidates"]]
-            assert frame.iloc[i]["prognosis"] in names, (
-                "an abstention dropped the correct label from the list")
-            # An abstention must always explain itself.
-            reason = prediction["insufficiency"]
-            assert reason and reason["reason"] and reason["message"]
-        assert abstained > 0, "sample contained no abstentions to check"
+            variants = [
+                list(rng.choice(present, max(3, len(present) // 2),
+                                replace=False)),
+                list(rng.choice(present, 3, replace=False)),
+                present,
+                [present[0]],
+            ]
+            for keys in variants:
+                prediction = predictor.predict(keys)
+                names = [c["condition"] for c in prediction["candidates"]]
+                assert 1 <= len(names) <= 3, names
+                assert prediction["uncertainty"]["is_probability"] is False
+
+                if prediction["prediction_status"] == "ok":
+                    ranked += 1
+                    continue
+
+                abstained += 1
+                reason = prediction["insufficiency"]
+                # An abstention must always explain itself and say what
+                # would actually help.
+                assert reason and reason["reason"] and reason["message"], reason
+                assert reason["reason"] in {
+                    "no_consistent_condition", "too_few_symptoms",
+                    "symptoms_do_not_cohere", "cannot_distinguish",
+                }, reason["reason"]
+                assert prediction["model_info"]["probability_calibrated"] is False
+
+        assert abstained > 0, "no partial presentation was declined"
+        assert ranked > 0, "no partial presentation was ranked at all"
 
     def test_class_labels_agree_with_the_legacy_mapping(self):
         """models/class_labels.json must match main.diseases_list exactly."""
@@ -344,7 +523,7 @@ class TestPredictionPipeline:
 
         model_info = prediction["model_info"]
         assert model_info["n_features"] == 132
-        assert model_info["n_conditions"] == 41
+        assert model_info["n_conditions"] == 25
         assert model_info["probability_calibrated"] is False
         # The misleading random-split figure is flagged, not quoted as truth.
         assert model_info["random_split_accuracy_is_invalid"] is True
@@ -416,23 +595,75 @@ class TestResultContent:
         assert guidance["note"]
 
     def test_guidance_never_prescribes_medicine(self, result):
-        """No drug names, and no medication section at all."""
+        """The medicine section quotes a source; it never issues directions.
+
+        This used to assert that no medication section existed at all --
+        the only honest option while ``datasets/medications.csv`` was an
+        unattributed list of drug names.  An open-licensed NHS treatment
+        page can be quoted instead, so the section now exists; the
+        guarantee moved from "absent" to "present but powerless": no dose,
+        no frequency, no treatment duration, no instruction to start,
+        continue, finish or adjust anything, and every item traceable to
+        the page it came from.
+        """
         import json as _json
+        import re as _re
 
         guidance = result["guidance"]
-        assert "medications" not in guidance
-        # The only mention of medicine is the safety disclaimer.
-        assert "Never stop a prescribed medicine" in guidance["ayurvedic"][
-            "disclaimer"]
+
+        meds = guidance["medications"]
+        assert isinstance(meds, dict)
+        assert set(meds) >= {"available", "items", "source", "note"}
+        assert "not a recommendation" in meds["never_a_prescription"]
+        assert "no doses" in meds["never_a_prescription"]
 
         from backend.ml.knowledge import get_knowledge
-        # The knowledge layer must not even load the drug dataset.
-        assert not hasattr(get_knowledge(), "_medications")
+        # The knowledge layer must not even load the retired drug dataset...
+        knowledge = get_knowledge()
+        assert not hasattr(knowledge, "_medications")
 
+        # The medicine-safety warning survives, in the section that shows
+        # for every result.
+        assert any("without talking to the person who prescribed it" in line
+                   for line in guidance["monitoring"])
+
+        # Nothing anywhere in the guidance may carry a dose, a frequency or
+        # a treatment duration.  "mmol/L" is a blood-sugar threshold on the
+        # NHS hypoglycaemia page, not a dose, so it is named explicitly.
         serialised = _json.dumps(guidance).lower()
+        forbidden = [
+            r"\b\d+\s?(?:mg|mcg|ml|puffs?|tablets?|pills?|capsules?)\b",
+            r"\b\d+\s?mmol\b(?!/)",
+            r"(?<!than )\b(?:once|twice|three times|four times)\s+(?:a|per)\s+"
+            r"(?:day|night|week)\b",
+            r"\bevery\s+\d+\s?(?:minutes|hours|days)\b",
+            r"\bfor (?:at least )?\d+ (?:days?|weeks?|months?|years?)\b",
+            r"\bat least\s+\d+ (?:days?|weeks?|months?)\b",
+            r"\bkeep taking\b",
+            r"\bfinish (?:all|the|your)\b",
+            r"\bcourse of antibiotics\b",
+            r"\btake (?:one|two|three) (?:tablet|pill|capsule|dose)\b",
+        ]
+        for pattern in forbidden:
+            assert not _re.search(pattern, serialised), pattern
+        # A negative warning ("do not stop taking ... without speaking to a
+        # doctor first") is allowed; a positive start/continue instruction
+        # is not.
+        for phrase in ("start taking it", "continue taking",
+                       "keep taking it"):
+            assert phrase not in serialised, phrase
+
+        # Drug names are allowed only inside the sourced medicine section;
+        # the rest of the guidance must not turn into a drug list.
+        outer = _json.dumps(
+            {k: v for k, v in guidance.items()
+             if k not in ("medications", "ayurvedic")}).lower()
         for drug in ("fluconazole", "terbinafine", "epinephrine",
                      "corticosteroids", "metformin", "amoxicillin"):
-            assert drug not in serialised, drug
+            assert drug not in outer, drug
+        # No ayurvedic formulation names outside the herb section either.
+        for formulation in ("churna", "guggul", "triphala", "avipattikar"):
+            assert formulation not in outer, formulation
 
     def test_guidance_does_not_claim_to_cure(self, result):
         import json as _json
@@ -441,15 +672,49 @@ class TestResultContent:
             {"guidance": result["guidance"],
              "cards": result["condition_cards"],
              "disclaimer": result["disclaimer"]}).lower()
-        for phrase in ("you have ", "definitely have", "confirmed diagnosis",
+        # "you have " is deliberately not in this list: the quoted reference
+        # text contains conditionals such as "...if you have dengue", which
+        # assert nothing.  assert_no_diagnostic_claim() checks that every
+        # occurrence really is conditional -- and additionally refuses the
+        # bare form "you have <condition>" anywhere it appears.
+        from backend.ml.predictor import get_predictor
+        conditions = [c.strip().lower()
+                      for c in get_predictor().conditions]
+
+        for phrase in ("definitely have", "confirmed diagnosis",
                        "will cure", "cures ", "guaranteed"):
             assert phrase not in serialised, phrase
+        assert_no_diagnostic_claim(serialised, (), conditions)
 
     def test_ayurvedic_section_is_optional_and_disclaimed(self, result):
+        """Herb information, when present, is sourced and labelled.
+
+        The section used to be structurally empty (the unattributed
+        ayurvedic file was retired).  It now quotes NCCIH fact sheets, so
+        the assertions are about provenance and evidence labelling rather
+        than absence: every item names its page and carries a controlled
+        evidence class, and the disclaimer travels with the section
+        whenever it is shown.
+        """
         ayurvedic = result["guidance"]["ayurvedic"]
-        if ayurvedic["included"]:
-            assert "not been shown" in ayurvedic["disclaimer"]
-            assert "Never stop a prescribed medicine" in ayurvedic["disclaimer"]
+        assert isinstance(ayurvedic, dict)
+        assert set(ayurvedic) >= {"available", "items", "source", "note"}
+        assert "Never stop a prescribed medicine" in ayurvedic["disclaimer"]
+
+        if ayurvedic["available"]:
+            vocabulary = set(ayurvedic["evidence_class_vocabulary"])
+            for item in ayurvedic["items"]:
+                assert item["evidence_class"] in vocabulary, item["herb"]
+                assert item["source_url"].startswith(
+                    "https://www.nccih.nih.gov/"), item["herb"]
+                assert item["source_attribution"].strip()
+            # Global safety wording from the ayurveda page travels with it.
+            assert ayurvedic["global_warnings"]
+            assert ayurvedic["consult_note"]
+        else:
+            # Honest empty state: no source, no items, and it says why.
+            assert ayurvedic["items"] == []
+            assert ayurvedic["note"]
 
     def test_disclaimer_is_present_and_strong(self, result):
         assert "not a diagnosis" in result["disclaimer"]
@@ -716,14 +981,34 @@ class TestDoshaFeatureStillWorks:
 # ============================================================
 class TestValidationReport:
     def test_report_exists_and_admits_the_leakage(self):
+        """Both halves: the leak is gone, and the report still says it was there.
+
+        ``leakage`` describes the data the shipped model is trained on now;
+        ``legacy_leakage`` describes the file it replaced.  Reporting only
+        the first would quietly delete the admission, and reporting only the
+        second would describe a model that is no longer shipped.
+        """
         from backend.ml.predictor import get_predictor
 
         report = get_predictor().validation_report
         assert report["random_split_accuracy_is_invalid"] is True
-        leakage = report["leakage"]
-        assert leakage["rows"] == 4920
-        assert leakage["unique_feature_vectors"] < 400
-        assert leakage["duplicate_rows"] > 4000
+
+        current = report["leakage"]
+        frame = current_training_frame()
+        assert current["rows"] == len(frame)
+        assert current["unique_feature_vectors"] == len(frame)
+        assert current["duplicate_rows"] == 0, (
+            "the rebuilt training file must not repeat a profile")
+
+        # Pinned on purpose: these are the historical figures the audit
+        # recorded, and the whole point is that they are never quietly
+        # replaced by the newer, smaller numbers above.
+        legacy = report["legacy_leakage"]
+        assert legacy["rows"] == 4920
+        assert legacy["unique_feature_vectors"] == 304
+        assert legacy["duplicate_rows"] == 4616
+        assert legacy["pct_test_profiles_also_in_train"] == 100.0
+        assert "phase1" in legacy["source"]
 
     def test_grouped_cross_validation_is_reported_not_the_random_split(
         self
@@ -887,28 +1172,26 @@ class TestRealWorldCases:
     ):
         import json as _json
 
-        from backend.ml.predictor import get_predictor
-        conditions = [c.strip().lower()
-                      for c in get_predictor().conditions]
-
         for symptoms in (["cough", "throat_irritation"],
                          ["fatigue"],
                          ["headache", "nausea"]):
             result = self._run(user_api, symptoms)
             blob = _json.dumps(result).lower()
 
-            for phrase in ("probability of", "definitely have",
-                           "confirmed diagnosis", "diagnosis is",
-                           "you are suffering from", "most likely",
-                           "most probable", "you probably"):
-                assert phrase not in blob, (symptoms, phrase)
-
-            # No condition may be asserted as something the user has.
-            # ("you have any allergies?" and the required "chance that you
-            # have a condition" disclaimer are legitimate, hence matching
-            # on the condition name rather than the bare phrase.)
-            for name in conditions:
-                assert f"you have {name}" not in blob, (symptoms, name)
+            # No condition may be asserted as something the user has, and no
+            # number may be presented as a probability.  The conditional
+            # clause handling lives in assert_no_diagnostic_claim: the
+            # quoted reference text legitimately says "...if you have
+            # dengue", and the required disclaimer talks about the chance
+            # that you have a condition.
+            from backend.ml.predictor import get_predictor
+            conditions = [c.strip().lower()
+                          for c in get_predictor().conditions]
+            assert_no_diagnostic_claim(blob, (
+                "probability of", "definitely have", "confirmed diagnosis",
+                "diagnosis is", "you are suffering from", "most likely",
+                "most probable", "you probably",
+            ), conditions)
 
             uncertainty = result["prediction"]["uncertainty"]
             assert uncertainty["is_probability"] is False
@@ -965,8 +1248,8 @@ class TestSourceProvenance:
             for phrase in ("clinically reviewed", "peer-reviewed",
                            "who guideline", "nhs source", "medlineplus"):
                 assert phrase not in attribution, (entry["file"], phrase)
-            assert entry["file"].endswith(".csv") or "Training.csv" in \
-                entry["file"]
+            assert entry["file"].endswith((".csv", ".json")) or \
+                "Training.csv" in entry["file"]
 
         blob = _json.dumps(result["sources"]).lower()
         for phrase in ("clinically validated", "medically verified",
@@ -987,9 +1270,15 @@ class TestSourceProvenance:
         # Real, stable public health organisations -- a source list is only
         # useful if the reader can actually go and check it.
         assert hosts <= {"www.who.int", "www.nhs.uk", "medlineplus.gov"}
-        # And the page must say plainly that they did not supply its text.
+        # And the page must say plainly where its text did come from, and
+        # that nobody has clinically reviewed it.  This used to assert the
+        # opposite -- that nothing on the page was taken from the listed
+        # organisations -- which stopped being true the moment the
+        # unattributed description file was replaced with quoted NHS text.
         note = result["sources"]["note"].lower()
-        assert "nothing on this page was taken from them" in note
+        assert "quoted verbatim from the nhs" in note
+        assert "open government licence" in note
+        assert "nothing on this page has been clinically reviewed" in note
 
     def test_condition_cards_name_their_source_files(self, result):
         for card in result["condition_cards"]:
@@ -998,6 +1287,73 @@ class TestSourceProvenance:
             for name in files:
                 assert name.startswith("datasets/"), name
                 assert name.endswith(".csv"), name
+
+    def test_each_card_cites_the_page_it_quoted(self, result):
+        """A card that quotes text must say which page it quoted.
+
+        Consistency is the point: a card carrying reference wording has a
+        URL, a licence and a copyright line; a card that could not be
+        sourced has an empty ``source`` and the built-in "no reference
+        description" fallback, rather than borrowing a citation from a page
+        about something else.
+        """
+        from datetime import date
+
+        fallback = "No reference description is available for this condition."
+        cited = 0
+        for card in result["condition_cards"]:
+            source = card.get("source") or {}
+            if card["reference_data_available"]:
+                cited += 1
+                assert source.get("url", "").startswith("https://"), \
+                    card["condition"]
+                assert "Open Government Licence" in \
+                    source.get("license", ""), card["condition"]
+                assert source.get("attribution", "").strip(), \
+                    card["condition"]
+                date.fromisoformat(source["reviewed"])
+                assert source.get("name") == "NHS", card["condition"]
+                assert source.get("file", "").endswith(".csv")
+                # Every row states the section it took the text from, so a
+                # reader lands on the sentence rather than the page top.
+                assert source.get("section", "").strip(), card["condition"]
+            else:
+                assert not source.get("url"), card["condition"]
+                assert card["description"] == fallback, card["condition"]
+
+        # The routine presentation above covers at least one sourced card;
+        # an all-unsourced run would mean the reference file stopped loading.
+        assert cited >= 1
+
+    def test_the_one_uncovered_condition_says_so_rather_than_borrowing(
+        self,
+    ):
+        """``Drug Reaction`` has no open-licensed source, so it gets none.
+
+        The failure this guards against is quietly attaching an allergy or
+        side-effects page to a label it does not describe.  The correct
+        behaviour is the honest empty state.
+        """
+        from backend.ml.knowledge import get_knowledge
+
+        knowledge = get_knowledge()
+        payload = knowledge.condition_payload("Drug Reaction")
+
+        assert payload["has_reference_data"] is False
+        assert payload["description"] == \
+            "No reference description is available for this condition."
+        assert payload["precautions"] == []
+        assert payload["lifestyle"] == []
+        assert payload["source"] == {}
+        assert payload["source_files"] == []
+
+        # And it is the only one of the model's 25 in that state.
+        from backend.ml.predictor import get_predictor
+        uncovered = [
+            name for name in get_predictor().conditions
+            if not knowledge.condition_payload(name)["has_reference_data"]
+        ]
+        assert uncovered == ["Drug Reaction"], uncovered
 
     def test_source_block_is_still_there_when_we_decline_to_rank(
         self, user_api: ApiClient
@@ -1009,3 +1365,216 @@ class TestSourceProvenance:
         result = user_api.json(res)["assessment"]["result"]
         assert result["status"] == "insufficient_information"
         assert result["sources"]["local_files"]
+
+
+# ============================================================
+# 7. The five condition-specific guidance sections
+# ============================================================
+class TestConditionGuidanceSections:
+    """precautions / diet / ayurvedic / medications / lifestyle.
+
+    Each section must be structured (not a bare string), sourced to the
+    page it was quoted from, condition-specific, and honest when no
+    open-licensed source covers the condition.
+    """
+
+    SECTIONS = ("precautions", "diet", "ayurvedic", "medications",
+                "lifestyle")
+
+    @pytest.fixture()
+    def result(self, user_api: ApiClient) -> dict:
+        return run_routine_assessment(user_api)["assessment"]["result"]
+
+    @pytest.fixture()
+    def guidance_json(self) -> dict:
+        import json as _json
+        from pathlib import Path
+        path = (Path(__file__).resolve().parents[2]
+                / "datasets" / "reference" / "guidance.json")
+        return _json.loads(path.read_text(encoding="utf-8"))
+
+    def test_every_section_is_a_structured_object(self, result):
+        guidance = result["guidance"]
+        for key in self.SECTIONS:
+            section = guidance[key]
+            assert isinstance(section, dict), key
+            assert set(section) >= {"available", "items", "source", "note"}, \
+                key
+            assert isinstance(section["available"], bool), key
+            assert isinstance(section["items"], list), key
+            if not section["available"]:
+                # The honest empty state always explains itself.
+                assert section["items"] == [], key
+                assert section["source"] == {}, key
+                assert section["note"], key
+
+    def test_sections_carry_the_condition_they_describe(
+        self, result, guidance_json
+    ):
+        condition = result["guidance"]["condition"]
+        assert condition
+        record = guidance_json[condition]
+        for key in self.SECTIONS:
+            section = result["guidance"][key]
+            assert section["available"] == record[key]["available"], key
+            assert len(section["items"]) == len(record[key]["items"]), key
+
+    def test_available_sections_cite_the_page_they_quoted(self, result):
+        cited = 0
+        for key in self.SECTIONS:
+            section = result["guidance"][key]
+            if not section["available"] or not section["items"]:
+                continue
+            cited += 1
+            source = section["source"]
+            assert source.get("name"), key
+            assert source.get("url", "").startswith("https://"), key
+            assert source.get("license"), key
+            assert source.get("attribution"), key
+            if key == "ayurvedic":
+                assert "nccih.nih.gov" in source["url"], key
+                assert "public domain" in source["license"].lower(), key
+            else:
+                assert "Open Government Licence" in source["license"], key
+        assert cited >= 1
+
+    def test_every_condition_gets_an_honest_state_for_every_section(
+        self, guidance_json
+    ):
+        from backend.ml.knowledge import get_knowledge
+
+        knowledge = get_knowledge()
+        conditions = [k for k in guidance_json if k != "_meta"]
+        assert len(conditions) == 25
+        counted = {key: {"yes": 0, "none": 0, "no": 0}
+                   for key in self.SECTIONS}
+        for condition in conditions:
+            sections = knowledge.guidance_sections(condition)
+            for key in self.SECTIONS:
+                section = sections[key]
+                if not section["available"]:
+                    counted[key]["no"] += 1
+                    assert section["note"], (condition, key)
+                elif section["items"]:
+                    counted[key]["yes"] += 1
+                else:
+                    counted[key]["none"] += 1
+                    assert section["note"], (condition, key)
+        # Every section is covered somewhere, and no section is empty
+        # everywhere: an all-unavailable run would mean the file stopped
+        # loading.
+        for key, numbers in counted.items():
+            assert numbers["yes"] >= 1, (key, numbers)
+
+    def test_uncovered_condition_gets_no_guidance_from_another_page(
+        self, guidance_json
+    ):
+        """``Drug Reaction`` has no source, so all five sections decline."""
+        from backend.ml.knowledge import get_knowledge
+
+        sections = get_knowledge().guidance_sections("Drug Reaction")
+        for key in self.SECTIONS:
+            assert sections[key]["available"] is False, key
+            assert sections[key]["items"] == [], key
+            assert sections[key]["source"] == {}, key
+            assert sections[key]["note"], key
+
+    def test_guidance_quotes_are_the_extract_strings(self, result,
+                                                      guidance_json):
+        """Re-check the built file against the extracts it came from.
+
+        A build step is only trustworthy if its output can be traced back
+        to the harvest.  Every displayed string must appear in the extract
+        named in the section's methodology.
+        """
+        import json as _json
+        import re as _re
+        import unicodedata
+        from pathlib import Path
+
+        ref = Path(__file__).resolve().parents[2] / "datasets" / "reference"
+
+        def norm(text: str) -> str:
+            text = unicodedata.normalize("NFKC", str(text))
+            return _re.sub(r"\s+", " ", text).replace("\u00a0", " ").strip()
+
+        def strings(obj):
+            if isinstance(obj, str):
+                yield obj
+            elif isinstance(obj, dict):
+                for value in obj.values():
+                    yield from strings(value)
+            elif isinstance(obj, list):
+                for value in obj:
+                    yield from strings(value)
+
+        # Parsed, not read as raw text: the extracts are written with
+        # ensure_ascii=True, so a raw-text haystack would contain "\u2019"
+        # escape sequences instead of the characters they stand for.
+        names = {
+            "precautions": "source_extracts.json",
+            "lifestyle": "source_extracts.json",
+            "diet": "source_extracts_diet.json",
+            "ayurvedic": "source_extracts_herbs.json",
+            "medications": "source_extracts_medicines.json",
+        }
+        extracts = {
+            key: {norm(s) for s in strings(
+                _json.loads((ref / name).read_text(encoding="utf-8")))}
+            for key, name in names.items()
+        }
+
+        condition = result["guidance"]["condition"]
+        record = guidance_json[condition]
+        checked = 0
+        for key in self.SECTIONS:
+            section = record[key]
+            if not section["available"]:
+                continue
+            for item in section["items"]:
+                if isinstance(item, dict):
+                    texts = [v for key_name, v in item.items()
+                             if (key_name == "text"
+                                 or key_name.endswith("_verbatim")) and v]
+                else:
+                    texts = [item]
+                for text in texts:
+                    checked += 1
+                    assert norm(text) in extracts[key], (condition, key, text)
+            for field in ("note",):
+                if section.get(field) and section["items"]:
+                    assert norm(section[field]) in extracts[key], \
+                        (condition, key)
+        assert checked >= 1
+
+    def test_medicine_items_are_names_purposes_and_warnings_only(
+        self, result
+    ):
+        """No dose, no direction: purpose and warning wording only."""
+        import re as _re
+
+        section = result["guidance"]["medications"]
+        assert "not a recommendation" in section["never_a_prescription"]
+        for item in section["items"]:
+            assert item["name"].strip(), item
+            assert (item["purpose_verbatim"].strip()
+                    or item["warnings_verbatim"].strip()), item
+            for value in item.values():
+                if not isinstance(value, str):
+                    continue
+                assert not _re.search(
+                    r"\b\d+\s?(?:mg|mcg|ml|tablets?|pills?|capsules?)\b",
+                    value, _re.IGNORECASE), value
+
+    def test_herb_items_name_their_page_and_evidence_class(self, result):
+        section = result["guidance"]["ayurvedic"]
+        if not section["available"]:
+            return
+        vocabulary = set(section["evidence_class_vocabulary"])
+        for item in section["items"]:
+            assert item["herb"]
+            assert item["evidence_class"] in vocabulary
+            assert item["source_url"].startswith("https://www.nccih.nih.gov/")
+            # Traditional use must never be presented as effectiveness.
+            if item["evidence_class"] == "traditional_use_only":
+                assert item["evidence_verbatim"]
