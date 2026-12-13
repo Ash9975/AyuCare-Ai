@@ -1,5 +1,48 @@
-flask
-gunicorn
-pandas
-numpy
-scikit-learn
+# ---------------------------------------------------------------------------
+# Production runtime dependencies for AyuCare AI.
+#
+# Render picks this file up automatically (`pip install -r requirements.txt`),
+# so it contains ONLY what the running application imports -- no linters, no
+# test runners, no migration tooling. Development extras live in
+# backend/requirements.txt.
+#
+# The scientific stack is pinned deliberately: models/svc.pkl is a pickled
+# scikit-learn SVC, and pickle is only reliably loadable by the same
+# scikit-learn/numpy versions that wrote it. Bumping numpy, pandas or
+# scikit-learn means re-running backend/ml/train.py + validate_model.py and
+# re-accepting the validation report first.
+#
+# Requires Python 3.11 - 3.14 (all pins ship wheels for those interpreters).
+# ---------------------------------------------------------------------------
+
+# --- Web framework ---
+flask==3.0.3
+flask-cors==6.0.5
+gunicorn==22.0.0
+
+# --- Database ---
+# SQLAlchemy is used with both SQLite (local development) and PostgreSQL
+# (production). psycopg2-binary ships manylinux wheels, so no libpq build
+# tools are needed on the Render instance.
+sqlalchemy==2.1.9
+psycopg2-binary==2.9.13
+python-dotenv==1.2.4
+
+# --- Authentication & security ---
+python-jose[cryptography]==3.5.0
+passlib==1.9.5
+bcrypt==5.0.0
+
+# --- Validation (schemas use pydantic EmailStr) ---
+pydantic==2.13.5
+email-validator==2.4.0
+
+# --- LLM providers (OpenRouter via the OpenAI-compatible API) ---
+openai==3.61.0
+anthropic==2.15.0
+httpx==0.28.1
+
+# --- ML inference + guidance/condition tables ---
+numpy==2.5.3
+pandas==3.1.1
+scikit-learn==1.9.1

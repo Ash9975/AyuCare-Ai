@@ -1,6 +1,7 @@
 """Authentication service with JWT tokens."""
 import hashlib
 import hmac
+import logging
 import os
 import secrets
 from datetime import datetime, timedelta
@@ -15,7 +16,21 @@ from backend.database import SessionLocal
 
 
 # Configuration
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", secrets.token_urlsafe(32))
+#
+# The secret signs every access and refresh token. Falling back to a random
+# value keeps local development working with no .env, but it is per-process:
+# each restart mints a new one (logging every user out) and each gunicorn
+# worker would mint its own (rejecting tokens issued by its siblings). So the
+# fallback stays, loudly flagged, and JWT_SECRET_KEY is a hard requirement for
+# deployment.
+SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+if not SECRET_KEY:
+    SECRET_KEY = secrets.token_urlsafe(32)
+    logging.getLogger(__name__).warning(
+        "JWT_SECRET_KEY is not set -- using an ephemeral secret. Sessions will "
+        "not survive a restart and tokens will not be shared between gunicorn "
+        "workers. Set JWT_SECRET_KEY before deploying."
+    )
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30"))
 REFRESH_TOKEN_EXPIRE_DAYS = int(os.getenv("REFRESH_TOKEN_EXPIRE_DAYS", "30"))

@@ -18,6 +18,20 @@ __pycache__/
 *.sqlite
 *.sqlite3
 
+# Test/tooling caches
+.pytest_cache/
+
+# Fetched third-party dumps (47 MB) -- downloaded, never edited, and not
+# needed to run or test the app: only the offline backend/ml build scripts
+# read them. Each directory's FETCH_MANIFEST.json stays tracked and records
+# the source URL, version and checksum, so a clone can restore them with:
+#   python -m backend.ml.fetch_hpo        # hp.obo + phenotype.hpoa
+#   python -m backend.ml.fetch_ddxplus    # release_*.json
+datasets/external/hpo/*.obo
+datasets/external/hpo/*.hpoa
+datasets/external/ddxplus/release_conditions.json
+datasets/external/ddxplus/release_evidences.json
+
 # Frontend build
 dist/
 

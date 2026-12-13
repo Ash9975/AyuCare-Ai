@@ -10,6 +10,22 @@ DATABASE_URL = os.getenv(
     "sqlite:///./ayucare.db"
 )
 
+# Render (and Heroku-style platforms) hand out `postgres://user:pass@host/db`.
+# Two things break on that string without help:
+#
+#   * SQLAlchemy 2.x does not recognise the legacy `postgres://` scheme at all
+#     and raises `ArgumentError: Could not parse SQLAlchemy URL`.
+#   * the bare `postgresql://` scheme resolves to the psycopg (v3) driver,
+#     while this application ships psycopg2-binary -- the first request would
+#     then die with `ModuleNotFoundError: No module named 'psycopg'`.
+#
+# So both are rewritten to the explicit psycopg2 driver here, which keeps the
+# same code path working for a local SQLite file and a managed Postgres URL.
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = "postgresql+psycopg2://" + DATABASE_URL[len("postgres://"):]
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = "postgresql+psycopg2://" + DATABASE_URL[len("postgresql://"):]
+
 # Engine configuration
 if DATABASE_URL.startswith("sqlite"):
     # StaticPool keeps ONE shared connection, which is required for in-memory

@@ -162,18 +162,39 @@ from backend.schemas.assessment import AssessmentSaveRequest, AssessmentScoreReq
 # HTML where it expected JavaScript and rendered a blank page.
 FRONTEND_DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
 
+# A skipped frontend build is the most common "the site is blank" failure on a
+# fresh deploy: every non-API route would fall through to a missing index.html
+# and answer 404. Say so at startup instead of letting it surface later.
+if not (FRONTEND_DIST / "index.html").is_file():
+    logger.warning(
+        "frontend/dist/index.html is missing (looked in %s). The React build "
+        "has not been produced, so / will answer 404 until `npm run build` "
+        "runs in frontend/.",
+        FRONTEND_DIST,
+    )
+
 # Initialize Flask app
 app = Flask(__name__,
             static_folder=str(FRONTEND_DIST),
             template_folder=str(FRONTEND_DIST))
 
 # Enable CORS
-CORS(app, supports_credentials=True, origins=[
+#
+# In production the SPA is served by this same process (frontend/dist), so
+# every request is same-origin and CORS never comes into play. The list below
+# only matters when the frontend is hosted somewhere else -- override it with
+# a comma-separated CORS_ORIGINS (e.g. https://myapp.onrender.com).
+_cors_origins = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "").split(",")
+    if origin.strip()
+] or [
     "http://localhost:3000",
     "http://localhost:5000",
     "http://127.0.0.1:3000",
     "http://127.0.0.1:5000",
-])
+]
+CORS(app, supports_credentials=True, origins=_cors_origins)
 
 # Initialize database on startup
 with app.app_context():

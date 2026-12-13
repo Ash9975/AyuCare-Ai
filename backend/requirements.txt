@@ -1,53 +1,62 @@
-# Flask & Web Framework
+# Development requirements for AyuCare AI.
+#
+# Production installs ../requirements.txt instead -- that is the file Render
+# reads. This file carries the SAME runtime pins as that one plus the test
+# runner, so a local virtualenv behaves exactly like the deployed app.
+#
+# Requires Python 3.12 - 3.14 (numpy 2.5.3 needs >=3.12; every other pin
+# ships wheels for 3.11-3.14).
+#
+# Packages that were listed here but are never imported anywhere in the repo
+# have been dropped: uvicorn (the app is Flask + gunicorn, not ASGI),
+# python-multipart (no Form/File/UploadFile route exists), pytz (pandas 3
+# uses zoneinfo), requests / types-requests (nothing imports it),
+# pydantic-settings (no BaseSettings), pytest-asyncio (no async tests).
+
+# --- Runtime (deliberately identical to ../requirements.txt) ---
 flask==3.0.3
-flask-cors==4.0.1
-gunicorn==21.2.0
+flask-cors==6.0.5
+gunicorn==22.0.0
 
-# Database
-sqlalchemy==2.0.30
-alembic==1.13.1
-python-dotenv==1.0.1
+# --- Database ---
+sqlalchemy==2.1.9
+python-dotenv==1.2.4
+psycopg2-binary==2.9.13
 
-# PostgreSQL (for production)
-psycopg2-binary==2.9.9
+# --- Authentication & security ---
+python-jose[cryptography]==3.5.0
+passlib==1.9.5
+bcrypt==5.0.0
 
-# Authentication & Security
-python-jose[cryptography]==3.3.0
-passlib[bcrypt]==1.7.4
-python-multipart==0.0.6
+# --- Validation ---
+pydantic==2.13.5
+email-validator==2.4.0
 
-# Data Processing
-pandas==2.2.1
-numpy==1.26.4
-scikit-learn==1.4.2
-scipy==1.13.0
+# --- LLM providers ---
+openai==3.61.0
+anthropic==2.15.0
+httpx==0.28.1
 
-# LLM Integration
-openai==1.12.0
-anthropic==0.25.0
-httpx==0.27.0
+# --- ML inference + guidance/condition tables ---
+# models/svc.pkl is a pickled scikit-learn SVC: bumping numpy / pandas /
+# scikit-learn means re-running backend/ml/train.py and validate_model.py.
+numpy==2.5.3
+pandas==3.1.1
+scikit-learn==1.9.1
+scipy==1.18.1
 
-# Validation
-pydantic==2.6.4
-pydantic-settings==2.2.1
-email-validator==2.1.0.post1
+# --- Schema migrations (backend/alembic; no versioned revisions yet) ---
+alembic==1.20.1
 
-# Async Support
-uvicorn==0.27.1
+# --- Tests (pytest.ini points at backend/tests) ---
+pytest==9.1.1
 
-# Utilities
-python-dateutil==2.9.0.post0
-pytz==2024.1
-requests==2.31.0
-
-# Development
-pytest==8.0.2
-pytest-asyncio==0.23.3
-pytest-cov==4.1.0
-black==24.1.1
-isort==5.13.2
-flake8==7.0.0
-mypy==1.8.0
-
-# Type Stubs
-types-requests==2.31.0.20240126
+# --- Optional tooling -----------------------------------------------
+# Nothing in this repo configures these (no pyproject/setup.cfg/.flake8/
+# mypy.ini), so they are commented out rather than pinned: uncomment what you
+# actually run.
+# black>=24.1.1
+# isort>=5.13.2
+# flake8>=7.0.0
+# mypy>=1.8.0
+# pytest-cov>=4.1.0

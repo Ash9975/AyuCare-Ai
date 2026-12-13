@@ -34,6 +34,12 @@ datasets/
 │   ├── ddxplus/               CC BY 4.0 figshare release + FETCH_MANIFEST.json
 │   └── hpo/                   HPO (CC BY 4.0) + FETCH_MANIFEST.json
 │
+│   Only the FETCH_MANIFEST.json files are committed: the dumps themselves
+│   (hp.obo 11 MB, phenotype.hpoa 36 MB, release_*.json) are 47 MB of raw
+│   third-party data that no runtime code and no test reads -- only the
+│   offline build scripts do. A clone restores them with
+│   `python -m backend.ml.fetch_hpo` / `python -m backend.ml.fetch_ddxplus`.
+│
 └── archive/
     └── v1_unattributed_originals/
         ├── MANIFEST.json      SHA-256 of every original
