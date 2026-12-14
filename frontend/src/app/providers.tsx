@@ -65,7 +65,7 @@ function apiErrorMessage(response: Response, data: any, fallback: string): strin
   if (data && typeof data.message === 'string' && data.message) return data.message;
   if (data && typeof data.error === 'string' && data.error) return data.error;
   if (response.status === 404) {
-    return `${fallback}: API endpoint not found (HTTP 404) — is the backend running on port 5000?`;
+    return `${fallback}: API endpoint not found (HTTP 404) — the server does not recognise this route.`;
   }
   if (!data) {
     return `${fallback}: the server returned an empty or invalid response (HTTP ${response.status})`;

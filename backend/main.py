@@ -2856,6 +2856,35 @@ def api_predict():
 # ============================================================
 # REACT APP SERVING
 # ============================================================
+def _spa_index_or_api_notice():
+    """Serve the React build when it exists, otherwise describe the API.
+
+    ``frontend/dist`` is gitignored, so a backend-only deploy (Render without
+    a frontend build step) has no ``index.html``. Calling
+    ``send_from_directory`` anyway raised ``NotFound``, which surfaced Flask's
+    bare "404 Not Found" HTML page at the site root even though the API was
+    healthy. Instead answer with a small JSON notice saying the SPA is served
+    elsewhere, so a bare backend URL is informative rather than a 404.
+    """
+    if (FRONTEND_DIST / "index.html").is_file():
+        return send_from_directory(str(FRONTEND_DIST), "index.html")
+
+    notice = {
+        "service": "AyuCare AI API",
+        "status": "running",
+        "message": (
+            "The React build (frontend/dist) is not present on this server, "
+            "so there is no site to serve here. This process is serving the "
+            "API only."
+        ),
+        "endpoints": {"health": "/api/health"},
+    }
+    frontend_url = os.getenv("FRONTEND_URL", "").strip()
+    if frontend_url:
+        notice["frontend"] = frontend_url
+    return jsonify(notice), 200
+
+
 @app.route('/', defaults={'path': ''})
 @app.route('/<path:path>')
 def serve_react(path):
@@ -2868,7 +2897,7 @@ def serve_react(path):
     if candidate and os.path.isfile(candidate):
         return send_from_directory(str(FRONTEND_DIST), path)
 
-    return send_from_directory(str(FRONTEND_DIST), 'index.html')
+    return _spa_index_or_api_notice()
 
 
 # ============================================================
@@ -2878,7 +2907,7 @@ def serve_react(path):
 def not_found(e):
     if request.path.startswith('/api/'):
         return jsonify({'error': 'not_found', 'message': 'Endpoint not found'}), 404
-    return send_from_directory(str(FRONTEND_DIST), 'index.html')
+    return _spa_index_or_api_notice()
 
 
 @app.errorhandler(400)
