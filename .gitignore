@@ -21,6 +21,12 @@ __pycache__/
 # Test/tooling caches
 .pytest_cache/
 
+# Local-only artifacts -- never staged
+.claude/
+PROJECT_AUDIT.md
+/reports/
+/ayucare.db
+
 # Fetched third-party dumps (47 MB) -- downloaded, never edited, and not
 # needed to run or test the app: only the offline backend/ml build scripts
 # read them. Each directory's FETCH_MANIFEST.json stays tracked and records
