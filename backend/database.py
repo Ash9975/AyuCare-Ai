@@ -1,6 +1,6 @@
 """Database configuration and session management."""
 import os
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import sessionmaker, declarative_base
 from sqlalchemy.pool import StaticPool
 
@@ -59,6 +59,37 @@ def get_db():
         db.close()
 
 
+def _ensure_varchar_length(table: str, column: str, length: int) -> None:
+    """Widen an already-created VARCHAR column that is narrower than the model.
+
+    ``create_all()`` only creates missing tables -- it never alters a column
+    that already exists -- so a column created before its declared length was
+    corrected stays narrow forever on an existing database. SQLite is not
+    affected because it does not enforce VARCHAR lengths at all, which is
+    exactly why such a mismatch is only ever noticed in production, where
+    PostgreSQL raises ``StringDataRightTruncation`` on INSERT.
+
+    No-op on SQLite, on databases where the table does not exist yet (it is
+    about to be created at the new, correct length), and where the column is
+    already wide enough.
+    """
+    if engine.dialect.name != "postgresql":
+        return
+    inspector = inspect(engine)
+    if table not in inspector.get_table_names():
+        return
+    columns = {c["name"]: c for c in inspector.get_columns(table)}
+    current = columns.get(column)
+    current_length = getattr(current["type"], "length", None) if current else None
+    if current_length is None or current_length >= length:
+        return
+    # Table and column are literals from our own models, never user input.
+    with engine.begin() as conn:
+        conn.execute(text(
+            f"ALTER TABLE {table} ALTER COLUMN {column} TYPE VARCHAR({int(length)})"
+        ))
+
+
 def init_db():
     """Initialize database - create all tables."""
     # Import all models to register them
@@ -82,6 +113,9 @@ def init_db():
         SymptomAssessment,
     )
     Base.metadata.create_all(bind=engine)
+    # Columns whose declared length was corrected after the table was first
+    # created in production (see _ensure_varchar_length).
+    _ensure_varchar_length("symptom_assessments", "status", 40)
 
 
 def drop_db():

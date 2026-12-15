@@ -48,7 +48,11 @@ class SymptomAssessment(Base):
     notes = Column(JSON, nullable=True)
 
     # --- screening + model output -----------------------------------------
-    status = Column(String(20), nullable=False,
+    # String(40), not String(20): "insufficient_information" is 24
+    # characters. SQLite does not enforce VARCHAR lengths, so a too-narrow
+    # column only ever failed on PostgreSQL, at INSERT time, with
+    # psycopg2 StringDataRightTruncation -- i.e. only in production.
+    status = Column(String(40), nullable=False,
                     default=SymptomAssessmentStatus.COMPLETED, index=True)
     safety = Column(JSON, nullable=False, default=dict)
     result = Column(JSON, nullable=True)

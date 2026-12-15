@@ -1578,3 +1578,46 @@ class TestConditionGuidanceSections:
             # Traditional use must never be presented as effectiveness.
             if item["evidence_class"] == "traditional_use_only":
                 assert item["evidence_verbatim"]
+
+
+class TestPersistenceColumnWidths:
+    """PostgreSQL enforces VARCHAR lengths; SQLite does not.
+
+    A column declared narrower than the longest value it can hold passes
+    every local test and then fails in production on INSERT with
+    ``StringDataRightTruncation`` -- which is what happened to
+    ``symptom_assessments.status`` once the service began writing
+    ``insufficient_information`` (24 characters) into a ``String(20)``
+    column.  These assertions check the declared widths directly, since no
+    SQLite-backed test can ever catch the mismatch.
+    """
+
+    def test_status_column_fits_every_status_value(self):
+        from backend.models.symptom_assessment import (
+            SymptomAssessment, SymptomAssessmentStatus, OUTCOME_CHOICES,
+        )
+
+        status_length = SymptomAssessment.__table__.c.status.type.length
+        assert status_length is not None, "status column has no length"
+        for value in (
+            SymptomAssessmentStatus.COMPLETED,
+            SymptomAssessmentStatus.ESCALATED,
+            "insufficient_information",  # set by symptom_assessment_service
+        ):
+            assert len(value) <= status_length, (value, status_length)
+
+        outcome_length = SymptomAssessment.__table__.c.outcome.type.length
+        for value in OUTCOME_CHOICES:
+            assert len(value) <= outcome_length, (value, outcome_length)
+
+    def test_existing_postgres_column_is_widened_at_startup(self):
+        """The widening step must be wired into init_db, not just defined."""
+        import inspect as _inspect
+
+        from backend import database
+
+        source = _inspect.getsource(database.init_db)
+        assert "_ensure_varchar_length" in source
+        # On SQLite (and on a database that does not have the table yet) it
+        # must be a harmless no-op.
+        database._ensure_varchar_length("symptom_assessments", "status", 40)
