@@ -249,6 +249,6 @@ twice with conflicting weights (6 and 4).
 * Not clinically validated. No clinician has reviewed these rows for this
   product.
 * Not evidence that the model is accurate. The model's own evidence is in
-  [`reports/model_evaluation.md`](../../reports/model_evaluation.md), which
-  states plainly that its headline accuracy is guaranteed by the shape of the
-  training data rather than by any demonstrated skill.
+  [`models/validation_report.json`](../../models/validation_report.json),
+  which states plainly that its headline accuracy is guaranteed by the shape
+  of the training data rather than by any demonstrated skill.

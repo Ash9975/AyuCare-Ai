@@ -9,6 +9,24 @@ The project combines Machine Learning, AI-powered explanations, symptom assessme
 
 ---
 
+## 🌐 Live Deployment
+
+| Service | URL |
+|---|---|
+| Frontend (Vercel) | https://ayu-care-ai-navy.vercel.app |
+| Backend API (Render) | https://ayucare-ai.onrender.com |
+| Health check | https://ayucare-ai.onrender.com/api/health |
+
+The frontend is a static build served by Vercel, and it proxies `/api/*`
+requests to the Render service through `frontend/vercel.json`. The browser
+therefore talks to a single origin and needs no CORS configuration.
+
+> Render's free tier puts the service to sleep after a period of inactivity.
+> The first request after that takes roughly **30–50 seconds** while it wakes
+> up; requests after that are answered normally.
+
+---
+
 ## 🚀 Key Features
 
 ### 🩺 Symptom Assessment

@@ -87,6 +87,12 @@ python -m backend.ml.evidence --build     # -> models/evidence_stats.json
 python -m backend.ml.validate_model       # -> models/validation_report.json
 ```
 
-What the resulting model does and does not establish is stated in
-[`reports/model_evaluation.md`](../reports/model_evaluation.md). It has not
-been clinically validated, and this repository does not claim otherwise.
+What the resulting model does and does not establish is recorded in
+[`models/validation_report.json`](../models/validation_report.json): the
+near-perfect score it reports is a consequence of how separable the data is,
+not evidence of skill. It has not been clinically validated, and this
+repository does not claim otherwise.
+
+`reports/` is regenerated locally by the two commands above and is kept out
+of version control, so the model artefacts that survive in the repository are
+the ones under `models/`.
